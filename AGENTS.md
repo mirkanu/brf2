@@ -54,6 +54,31 @@ Redirect rule (binding): redirects are only built **from `britishreformed.org` (
 - `src/assets/issue-covers/issue-NN.svg` — placeholder covers. Replace when real covers arrive.
 - PDFs and audio live on Cloudflare R2 under prefixes `pdfs/issues/` and `pdfs/articles/` (path documented in `scratch/phase-2/r2-upload.md`). Until R2 wiring lands, `pdfUrl` is `null` and the article/issue "Read PDF" button is rendered `disabled`.
 
+### Full-text pipeline
+
+Journal article bodies are generated from the article's PDF on R2 by the
+scripts in `docs/agent-handbook/skills/fulltext/scripts/`:
+
+    extract.py  →  normalize.py  →  llm_pass.py  →  validate.py
+
+Read `docs/agent-handbook/skills/fulltext/SKILL.md` before running or
+changing any of them. Two things in there are load-bearing and easy to
+get wrong:
+
+- `extract.py` uses `pdftotext -bbox-layout` and the PDF's geometry to
+  tell body prose, headings, footnotes, running heads, folios and
+  columns apart. **`pdftotext -layout` must not be used for the body
+  text** — on the two-column pages it interleaves the columns.
+- The LLM pass uses `gpt-4o` and puts the instruction to begin at the
+  first word *after* the text in the user message. Both choices are
+  measured; see `references/recipe.md` and `references/open-issues.md`.
+
+Requires `pdftotext` (`sudo apt-get install -y poppler-utils`) and
+`OPENAI_API_KEY` in the environment (`secret run --` on this box).
+
+The validator (`validate.py`) is what proves an article is shippable.
+Its seven rules, and their severities, are in the SKILL.md.
+
 ### Launch state — pre-cutover (private beta)
 
 `brf2.pages.dev` is **not** the live site and is not publicly indexed or shared. It is in private beta until phase 5 cutover. While in this state:
