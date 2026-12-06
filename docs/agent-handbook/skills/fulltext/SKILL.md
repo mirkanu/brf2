@@ -1,12 +1,12 @@
 ---
 name: fulltext
-description: Extract full-text Markdown bodies for British Reformed Journal articles from PDFs, normalise OCR, run the LLM pass to add headings and footnotes, and validate every article against the full-text checklist. Use when adding, fixing, or auditing the body of any article in src/content/journal/, when running the full-text pipeline over a new issue, or when checking that an article passes the seven checks (headings, footnote parity, no truncation, scripture ranges, author names, JSON-LD, typography). Scripts live alongside this SKILL.md and are runnable from the repo root.
+description: Extract full-text Markdown bodies for British Reformed Journal articles from PDFs, repair OCR damage, run the LLM pass to rebuild paragraphs and footnotes, and validate every article against the full-text checklist. Use when adding, fixing, or auditing the body of any article in src/content/journal/, when running the full-text pipeline over a new issue, or when checking that an article passes the seven checks (headings, footnote parity, no truncation, scripture ranges, author names, JSON-LD, typography). Scripts live alongside this SKILL.md and are runnable from the repo root.
 ---
 
 # fulltext
 
 Turn journal article PDFs into Markdown bodies that pass the seven
-full-text checks. The pipeline has five stages and the validator
+full-text checks. The pipeline has four stages, and the validator
 (`validate.py`) is what proves an article is shippable.
 
 ## When to use
@@ -21,20 +21,27 @@ full-text checks. The pipeline has five stages and the validator
 
 ## Pipeline stages
 
-1. **Extract.** `pdftotext -layout` for born-digital PDFs; Tesseract
-   fallback for scanned. One page per file in
-   `scratch/fulltext/raw/<issue>/<slug>/pNNN.txt`.
-2. **Normalise.** Strip headers/footers, de-hyphenate line breaks,
-   collapse whitespace, surface footnote definitions. Script:
-   `scripts/normalize.py`.
-3. **LLM pass.** Rebuild Markdown from the page-aligned chunks. Add
-   headings, restore footnote markers + definitions, normalise
-   scripture ranges, fix author names. Driver:
-   `scripts/run-pilot.ts`.
-4. **Validate.** `validate.py src/content/journal/<slug>.md` —
+1. **Extract.** `scripts/extract.py`. Downloads the PDF from R2 and
+   converts it with `pdftotext -bbox-layout`, so the page furniture,
+   the footnotes, the headings and the columns are told apart by the
+   PDF's own geometry rather than by guesswork. One page per file in
+   `scratch/fulltext/raw/issue-NN/<slug>/pNNN.{txt,json}`.
+2. **Normalize.** `scripts/normalize.py`. Headings become `##` markers,
+   footnotes become explicit `[^name]: text` definitions, superscript
+   markers are rewritten, and words hyphenated across a line break are
+   rejoined. Output: `scratch/fulltext/normalized/issue-NN/<slug>.txt`.
+3. **LLM pass.** `scripts/llm_pass.py`. Rebuilds the paragraphs, repairs
+   the OCR damage, and pairs the footnotes. Two pages per call; every
+   slice is checked against the source afterwards.
+4. **Validate.** `scripts/validate.py src/content/journal/<slug>.md` —
    mechanical check against the seven-rule checklist below.
-5. **Render check.** Spot-check `brf2.pages.dev/journal/issue/issue-NN/<slug>/`
-   on the Cloudflare Pages preview.
+
+## Requirements
+
+- `pdftotext` — `sudo apt-get install -y poppler-utils`. These PDFs are
+  born-digital, so no OCR fallback is needed.
+- `OPENAI_API_KEY` in the environment — on this box, `secret run --`.
+  The Anthropic key in the vault is out of credit.
 
 ## Seven-rule checklist
 
@@ -54,30 +61,54 @@ Each rule has a validator check and a default severity:
 Errors block; warnings are surfaced but allowed through. Override with
 `--strict` (warnings also block) or `--lenient` (errors become warnings).
 
+Rule 3 checks the prose, not the trailing block of footnote definitions:
+a body that ends `[^1]: Some citation` has ended properly even though
+the citation has no full stop.
+
 ## Quick start
 
 ```sh
-# Validate one article
-python3 docs/agent-handbook/skills/fulltext/scripts/validate.py \
-    src/content/journal/<slug>.md
-
-# Validate every journal article in the collection
+# One issue, end to end.
+python3 docs/agent-handbook/skills/fulltext/scripts/extract.py --issue 1
+python3 docs/agent-handbook/skills/fulltext/scripts/normalize.py --issue 1
+secret run -- python3 docs/agent-handbook/skills/fulltext/scripts/llm_pass.py --issue 1
 python3 docs/agent-handbook/skills/fulltext/scripts/validate.py \
     src/content/journal/*.md --summary
 
-# Re-run the LLM pass on a single article (assumes raw text already extracted)
-npx tsx docs/agent-handbook/skills/fulltext/scripts/run-pilot.ts --slug <slug>
+# One article.
+python3 docs/agent-handbook/skills/fulltext/scripts/extract.py --slug <slug>
+python3 docs/agent-handbook/skills/fulltext/scripts/normalize.py --slug <slug>
+secret run -- python3 docs/agent-handbook/skills/fulltext/scripts/llm_pass.py --slug <slug>
+python3 docs/agent-handbook/skills/fulltext/scripts/validate.py \
+    src/content/journal/<slug>.md -v
+
+# Check the pipeline's wiring without calling the model.
+python3 docs/agent-handbook/skills/fulltext/scripts/llm_pass.py --slug <slug> --dry-run
 ```
 
 ## Files
 
+- `scripts/extract.py` — PDF to structured text, using the PDF geometry.
+- `scripts/normalize.py` — headings, footnote definitions, markers,
+  de-hyphenation.
+- `scripts/llm_pass.py` — the LLM driver, the coverage check and the
+  assembler.
 - `scripts/validate.py` — the seven-rule checklist.
-- `scripts/normalize.py` — header/footer strip, de-hyphenation,
-  whitespace collapse, footnote surfacing.
-- `scripts/run-pilot.ts` — page-aligned chunker + LLM driver. Promotes
-  the prototype in `scratch/fulltext/{chunked,run-pilot}.ts`.
-- `references/recipe.md` — the verified 8-article pilot recipe.
-- `references/open-issues.md` — known failure modes and mitigations.
+- `references/recipe.md` — the verified recipe, with the measurements
+  behind each choice.
+- `references/open-issues.md` — the failure modes, what they look like
+  and what to do about them.
+
+## Read before changing the pipeline
+
+`references/open-issues.md` records the failures that have already
+happened. The two that bite hardest:
+
+- The instruction to begin at the first word must come **after** the
+  text in the user message. The model continues from the end of what it
+  is given.
+- `gpt-4o` is the model. `gpt-4.1` dropped a third of a slice while
+  still reporting `finish_reason: stop`.
 
 ## Out of scope
 

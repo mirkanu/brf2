@@ -1,5 +1,12 @@
 # Full-text HTML pipeline for journal articles
 
+> **The pipeline is now a working set of scripts.** See
+> `docs/agent-handbook/skills/fulltext/` — `SKILL.md` for how to run it,
+> `references/recipe.md` for the verified recipe and the measurements
+> behind each choice, and `references/open-issues.md` for the failure
+> modes. The prose below is the original design note and is kept for
+> history; where it disagrees with the scripts, the scripts are right.
+
 ## Goal
 
 Replace the per-article `.md` body placeholders (one-line links to PDFs)

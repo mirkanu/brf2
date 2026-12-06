@@ -182,7 +182,12 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
     a sentence that doesn't reach terminal punctuation. We treat
     unterminated '[...]' or trailing half-words as hard errors.
     """
-    s = body.rstrip()
+    # The trailing block of footnote definitions is not prose. A body that
+    # ends with `[^1]: Some citation` has ended properly even though the
+    # citation itself has no full stop, so the truncation check runs
+    # against the prose that precedes the definitions.
+    prose, definitions = _split_definitions(body)
+    s = prose.rstrip()
     if not s:
         return
 
@@ -213,13 +218,59 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
     # ("This article is also available in [X](...)_._"). Treat _._ as a
     # sentence terminator so the validator does not falsely flag the
     # translation-link suffix as a truncated body.
-    terminators = (".", "!", "?", "”", "\"", "]", ")", "*", "`", "_._", "_")
+    #
+    # The quote characters count as terminators: the BRJ sets long block
+    # quotations with a closing single quote on its own, so a body that
+    # ends "…for the sake of it. '" is complete, not truncated.
+    terminators = (
+        ".", "!", "?", "”", "\"", "'", "]", ")", "*", "`", "_._", "_",
+    )
     if len(s) > 200 and not last.endswith(terminators):
         rep.findings.append(Finding(
             rule="3",
             severity="error",
             message=f"body ends mid-sentence: ...'{last[-60:]}'",
         ))
+
+    # A definition with no text is a defect in its own right.
+    for marker, text in definitions:
+        if not text.strip():
+            rep.findings.append(Finding(
+                rule="3",
+                severity="error",
+                message=f"footnote definition [^{marker}] has no text",
+            ))
+
+
+def _split_definitions(body: str) -> tuple[str, list[tuple[str, str]]]:
+    """Split a body into its prose and its trailing footnote definitions.
+
+    The definitions are the run of `[^N]: text` lines at the end of the
+    file. Returns (prose, [(marker, text), ...]).
+    """
+    lines = body.splitlines()
+    first = None
+    for index, line in enumerate(lines):
+        if re.match(r"^\[\^([^\]]+)\]:", line):
+            first = index
+            break
+    if first is None:
+        return body, []
+
+    definitions: list[tuple[str, str]] = []
+    current: tuple[str, str] | None = None
+    for line in lines[first:]:
+        match = re.match(r"^\[\^([^\]]+)\]:\s*(.*)$", line)
+        if match:
+            current = (match.group(1), match.group(2))
+            definitions.append(current)
+            continue
+        if current is not None and line.strip():
+            marker, text = current
+            definitions[-1] = (marker, text + " " + line.strip())
+
+    prose = "\n".join(lines[:first])
+    return prose, definitions
 
 
 def check_scripture_ranges(body: str, rep: ArticleReport) -> None:

@@ -17,3 +17,7 @@ scratch/phase-2/ws-2.4/node_modules
 scratch/ios-safari-probe/
 tools/
 scratch/fulltext/
+
+# Python bytecode from the fulltext pipeline scripts
+__pycache__/
+*.pyc
