@@ -1,4 +1,13 @@
 ---
+/**
+ * Theme toggle — cycles auto → light → dark.
+ *
+ * This component is rendered twice in the header: once in the desktop
+ * bar and once in the mobile bar, because the header's layout differs
+ * above and below the `md` breakpoint. Astro bundles the script once, so
+ * it runs once, and it has to reach **every** instance on the page —
+ * binding only the first one left the mobile button dead (issue #2).
+ */
 ---
 <button
   type="button"
@@ -9,8 +18,7 @@
 >
   <svg data-theme-icon-auto xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"></circle>
-    <path d="M12 3v18"></path>
-    <path d="M3 12h18"></path>
+    <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
   </svg>
   <svg data-theme-icon-light xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
     <circle cx="12" cy="12" r="4"></circle>
@@ -46,19 +54,19 @@
     return t;
   }
 
+  // The toggle is rendered twice — once for the desktop bar, once for the
+  // mobile bar — so every instance has to be updated, not just the first.
   function apply() {
     const resolved = resolve();
     document.documentElement.dataset.theme = resolved;
-    const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-    if (!btn) return;
-    btn.dataset.theme = current();
-    btn.setAttribute('aria-label', `Theme: ${current()} (click to change)`);
-    const auto = document.querySelector<SVGElement>('[data-theme-icon-auto]');
-    const light = document.querySelector<SVGElement>('[data-theme-icon-light]');
-    const dark = document.querySelector<SVGElement>('[data-theme-icon-dark]');
-    auto?.classList.toggle('hidden', current() !== 'auto');
-    light?.classList.toggle('hidden', current() !== 'light');
-    dark?.classList.toggle('hidden', current() !== 'dark');
+    const theme = current();
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      btn.dataset.theme = theme;
+      btn.setAttribute('aria-label', `Theme: ${theme} (click to change)`);
+      btn.querySelector('[data-theme-icon-auto]')?.classList.toggle('hidden', theme !== 'auto');
+      btn.querySelector('[data-theme-icon-light]')?.classList.toggle('hidden', theme !== 'light');
+      btn.querySelector('[data-theme-icon-dark]')?.classList.toggle('hidden', theme !== 'dark');
+    }
   }
 
   function cycle() {
@@ -69,7 +77,9 @@
     apply();
   }
 
-  document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.addEventListener('click', cycle);
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    btn.addEventListener('click', cycle);
+  }
 
   // Follow OS when in auto mode.
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
