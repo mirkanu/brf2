@@ -1,0 +1,910 @@
+#!/usr/bin/env python3
+"""extract.py — stage 1 of the BRJ full-text pipeline.
+
+Downloads the source PDF for a journal article and converts it to text,
+using the PDF's own geometry rather than text heuristics to work out the
+page furniture.
+
+Why geometry
+------------
+
+The BRJ corpus spans four decades of typesetting, and the plain-text
+output of `pdftotext` is ambiguous in ways that cost real accuracy:
+
+  * **Running heads and folios.** Every page carries the journal name and
+    a page number. A folio sits alone on a line at the foot of the page,
+    which is indistinguishable from a footnote marker that happens to
+    be the last line. Position settles it: a folio is in the bottom margin.
+  * **Footnote text.** The BRJ prints footnotes at the foot of the page in
+    a smaller type. Their size is visible in the PDF and nowhere else.
+  * **Headings.** Section headings are set in a larger type than the body
+    prose, and on their own line.
+  * **Columns.** Some articles (the correspondence pages especially) are
+    set in two columns. `pdftotext -layout` renders the two columns side
+    by side on the same physical line, which interleaves the text and
+    destroys the reading order. The x-coordinate of each block says which
+    column it belongs to.
+
+`pdftotext -bbox-layout` gives us the bounding box of every block, so all
+four are decided by measurement rather than guesswork.
+
+Shared pages
+------------
+
+The journal prints several articles on the same page, and a reprinted
+article may resume many pages later on a page shared with two others.
+The article's own PDF therefore carries text that belongs to its
+neighbours. `ownership.py` decides which blocks are the article's, using
+the journal's own `[Continued on page N]` and `[Continued from page N]`
+furniture.
+
+Output
+------
+
+    scratch/fulltext/raw/issue-NN/<slug>/pNNN.txt   the page's text
+    scratch/fulltext/raw/issue-NN/<slug>/pNNN.json  the page's structure
+
+The JSON records, per page, the reading-order blocks with their class
+(`body`, `heading`, `footnote`, `head`, `folio`), the column each block
+came from, whether a line carries a superscript footnote marker, and
+the journal page number the page belongs to.
+
+Usage:
+    python3 scripts/extract.py --slug <slug>
+    python3 scripts/extract.py --issue 1
+    python3 scripts/extract.py --issue 1 --force
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import statistics
+import subprocess
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ownership  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[5]
+RAW_ROOT = REPO_ROOT / "scratch" / "fulltext" / "raw"
+PDF_CACHE = REPO_ROOT / "scratch" / "fulltext" / "pdfs"
+ISSUE_DIR = REPO_ROOT / "src" / "content" / "journal-issues"
+
+XHTML = "{http://www.w3.org/1999/xhtml}"
+
+# The journal name, in the shapes the corpus sets it.
+JOURNAL_HEAD_RE = re.compile(
+    r"^\s*(?:british\s+reformed\s+journ?a?l?|reformed\s+journal|brj)\b",
+    re.IGNORECASE,
+)
+
+# A bare number: a folio, or a footnote marker.
+BARE_NUMBER_RE = re.compile(r"^\s*(\d{1,4})\s*$")
+
+# A running folio with the rule that sometimes follows it, mistaken for
+# a row of underscores in the PDF's text layer.
+FOLIO_RULE_RE = re.compile(r"^\s*(\d{1,4})\s*_+\s*$")
+
+# The bottom margin, as a fraction of page height, that holds the folio.
+FOLIO_BAND = 0.90
+
+# The band at the top of the page that holds the running head.
+HEAD_BAND = 0.08
+
+# The band at the top of the page that holds a running folio — a page
+# number set on its own line. Some of the reprinted articles carry their
+# original journal's page numbers at the head of the page rather than at
+# the foot, and those numbers are set larger than the body prose, so they
+# would otherwise be mistaken for headings.
+TOP_FOLIO_BAND = 0.15
+
+# The type size below which a block is ornament rather than text: the
+# shaded title boxes in the early issues produce blocks of rules, dashes
+# and stray marks at a fraction of the body size.
+ORNAMENT_HEIGHT = 0.75
+
+# The type size of the article's own title box, as a multiple of the body
+# prose. The site supplies the title, so the box is page furniture.
+TITLE_HEIGHT = 1.40
+
+# A heading may run to two or three lines, so the test is on the block's
+# type size, not on the number of lines.
+HEADING_MAX_CHARS = 200
+
+# Footnotes sit in the lower part of the page.
+FOOTNOTE_BAND = 0.70
+
+# The notes the journal prints to say where an article resumes. They are
+# furniture, not prose.
+CONTINUED_CUE_RE = re.compile(r"\[Continued on page (\d+)\]", re.IGNORECASE)
+
+FURNITURE_LINE_RES = (
+    re.compile(r"^\s*\[Continued on page \d+\]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*\[To be continued\]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*\[Continued overleaf\]\s*$", re.IGNORECASE),
+)
+
+# A line with no word in it: a rule, a row of asterisks, a stray mark.
+# The scan leaves these in the text layer.
+EMPTY_LINE_RE = re.compile(r"^[^\w]*$", re.UNICODE)
+
+# The contents page of an issue names every article and the page it
+# starts on. It is the front matter the journal page numbers count from.
+CONTENTS_RE = re.compile(r"^\s*CONTENTS\s*$", re.IGNORECASE)
+
+
+class Block:
+    """One laid-out block of text on a page."""
+
+    def __init__(self, element: ET.Element):
+        self.x0 = float(element.get("xMin"))
+        self.y0 = float(element.get("yMin"))
+        self.x1 = float(element.get("xMax"))
+        self.y1 = float(element.get("yMax"))
+        self.lines: list[dict] = []
+        for line in element.iter(f"{XHTML}line"):
+            words = []
+            for word in line.iter(f"{XHTML}word"):
+                text = word.text or ""
+                if not text:
+                    continue
+                words.append(
+                    {
+                        "text": text,
+                        "height": float(word.get("yMax")) - float(word.get("yMin")),
+                        "x0": float(word.get("xMin")),
+                        "y0": float(word.get("yMin")),
+                    }
+                )
+            if not words:
+                continue
+            self.lines.append(
+                {
+                    "text": " ".join(w["text"] for w in words),
+                    "x0": float(line.get("xMin")),
+                    "y0": float(line.get("yMin")),
+                    "y1": float(line.get("yMax")),
+                    "height": float(line.get("yMax")) - float(line.get("yMin")),
+                    "words": words,
+                }
+            )
+        self.text = "\n".join(line["text"] for line in self.lines)
+        self.heights = [line["height"] for line in self.lines] or [0.0]
+
+    @property
+    def median_height(self) -> float:
+        return statistics.median(self.heights)
+
+    @property
+    def is_single_line(self) -> bool:
+        return len(self.lines) == 1
+
+    def to_json(self) -> dict:
+        return {
+            "text": self.text,
+            "x0": round(self.x0, 1),
+            "y0": round(self.y0, 1),
+            "x1": round(self.x1, 1),
+            "y1": round(self.y1, 1),
+            "median_height": round(self.median_height, 2),
+            "lines": [
+                {
+                    "text": line["text"],
+                    "height": round(line["height"], 2),
+                    "y0": round(line["y0"], 1),
+                    "y1": round(line["y1"], 1),
+                    "superscripts": [
+                        w["text"]
+                        for w in line["words"]
+                        if w["height"] < self._superscript_threshold()
+                    ],
+                }
+                for line in self.lines
+            ],
+        }
+
+    _threshold_cache: float | None = None
+
+    def _superscript_threshold(self) -> float:
+        if self._threshold_cache is None:
+            self._threshold_cache = self.median_height * 0.75
+        return self._threshold_cache
+
+
+def _parse_pdf(path: Path) -> list[dict]:
+    """Run pdftotext -bbox-layout and return one dict per page."""
+    result = subprocess.run(
+        ["pdftotext", "-bbox-layout", str(path), "-"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or "pdftotext failed")
+    root = ET.fromstring(result.stdout)
+
+    pages = []
+    for page in root.iter(f"{XHTML}page"):
+        height = float(page.get("height"))
+        width = float(page.get("width"))
+        blocks = [Block(element) for element in page.iter(f"{XHTML}block")]
+        blocks = [b for b in blocks if b.text.strip()]
+        pages.append({"width": width, "height": height, "blocks": blocks})
+    return pages
+
+
+def _body_median_height(page: dict) -> float:
+    """The dominant type size on the page.
+
+    Headings, footnotes and folios are all set at a different size from the
+    body, so the modal line height of the page is the body's size and
+    anything else is measured against it.
+    """
+    heights: list[float] = []
+    for block in page["blocks"]:
+        heights.extend(block.heights)
+    if not heights:
+        return 0.0
+    counter: dict[float, int] = {}
+    for height in heights:
+        key = round(height, 1)
+        counter[key] = counter.get(key, 0) + 1
+    return max(counter.items(), key=lambda item: (item[1], -item[0]))[0]
+
+
+def _detect_columns(pages: list[dict], body_height: float) -> list[tuple[float, float]]:
+    """Return the x-ranges of the text columns, decided document-wide.
+
+    A two-column page has two clusters of blocks that do not overlap
+    horizontally, each carrying several blocks, running down the page side
+    by side. A single-column page has one cluster.
+
+    The decision is made across the whole document rather than page by
+    page. A correspondence page can carry only one block in its left
+    column, and the running head and folio bridge the gutter — a
+    page-by-page test sees one column where there are two.
+
+    The test is deliberately strict. A heading is narrower than the body
+    prose around it, and a full-width title is wider, so naive
+    centre-splitting mistakes both for columns.
+    """
+    candidates: list[Block] = []
+    for page in pages:
+        height = page["height"]
+        for block in page["blocks"]:
+            # Skip the page furniture: the running head and the folio.
+            if block.y1 <= height * HEAD_BAND or block.y0 >= height * FOLIO_BAND:
+                continue
+            if block.median_height < body_height * 0.9:
+                continue
+            # Skip short blocks: a salutation or a signature is narrow
+            # enough to look like a column on its own.
+            if len(block.text) < 24:
+                continue
+            candidates.append(block)
+
+    if len(candidates) < 6:
+        return [(0.0, pages[0]["width"])]
+
+    # Cluster the blocks by horizontal overlap.
+    clusters: list[list[Block]] = []
+    for block in sorted(candidates, key=lambda b: b.x0):
+        placed = False
+        for cluster in clusters:
+            if any(
+                block.x0 < other.x1 and other.x0 < block.x1 for other in cluster
+            ):
+                cluster.append(block)
+                placed = True
+                break
+        if not placed:
+            clusters.append([block])
+
+    if len(clusters) != 2:
+        return [(0.0, pages[0]["width"])]
+
+    clusters.sort(key=lambda c: min(b.x0 for b in c))
+    left, right = clusters
+
+    # The columns must not overlap horizontally.
+    left_edge = max(b.x1 for b in left)
+    right_edge = min(b.x0 for b in right)
+    if left_edge >= right_edge - 2:
+        return [(0.0, pages[0]["width"])]
+
+    return [(0.0, right_edge), (right_edge, pages[0]["width"])]
+
+
+def _classify(
+    pages: list[dict],
+    title: str = "",
+) -> list[dict]:
+    """Label every block on every page.
+
+    The running head is found document-wide: a block in the top margin
+    that repeats on a later page is a running head. A head that appears
+    only on the first page is the article's title, which stays.
+    """
+    # Which top-margin blocks repeat?
+    top_texts: dict[str, int] = {}
+    for page in pages:
+        height = page["height"]
+        for block in page["blocks"]:
+            if block.y1 <= height * HEAD_BAND:
+                key = re.sub(r"\s+", " ", block.text).strip().lower()
+                top_texts[key] = top_texts.get(key, 0) + 1
+
+    title_key = re.sub(r"\s+", " ", title).strip().lower()
+
+    # The column geometry is a property of the document, not the page.
+    document_height = statistics.median(
+        [b.median_height for page in pages for b in page["blocks"]] or [0.0]
+    )
+    columns = _detect_columns(pages, document_height)
+
+    output = []
+    for page_index, page in enumerate(pages):
+        height = page["height"]
+        width = page["width"]
+        body_height = _body_median_height(page)
+
+        for block in page["blocks"]:
+            key = re.sub(r"\s+", " ", block.text).strip().lower()
+
+            # A folio: a bare number in the bottom margin.
+            if BARE_NUMBER_RE.match(block.text) and block.y0 >= height * FOLIO_BAND:
+                block_class = "folio"
+            # A running folio: a page number at the head of the page. The
+            # reprinted articles carry their original journal's page
+            # numbers up top, and they are set larger than the body prose,
+            # so without this they would be read as section headings.
+            elif (
+                block.y0 < height * TOP_FOLIO_BAND
+                and (
+                    BARE_NUMBER_RE.match(block.text)
+                    or FOLIO_RULE_RE.match(block.text)
+                )
+            ):
+                block_class = "folio"
+            # A running head: in the top margin, and either repeating across
+            # pages, naming the journal, or an abbreviation of the article
+            # title (the correspondence pages carry one of those).
+            elif block.y1 <= height * HEAD_BAND and (
+                top_texts.get(key, 0) > 1
+                or JOURNAL_HEAD_RE.match(block.text)
+                or (title_key and title_key.startswith(key) and len(key) >= 4)
+            ):
+                block_class = "head"
+            # A footnote: in the lower part of the page and set smaller
+            # than the body prose.
+            elif (
+                block.y0 >= height * FOOTNOTE_BAND
+                and block.median_height < body_height * 0.94
+            ):
+                block_class = "footnote"
+            # A footnote marked with an asterisk, in the early issues. These
+            # are set at the same size as the body, so the marker is the
+            # only thing that distinguishes them.
+            elif (
+                block.y0 >= height * FOOTNOTE_BAND
+                and block.text.lstrip().startswith("* ")
+            ):
+                block_class = "footnote"
+            # A heading. A heading may run to two or three lines, so the
+            # test is that every line of the block is set larger than the
+            # body prose — not that the block is one line.
+            elif (
+                block.median_height > body_height * 1.02
+                and all(line["height"] > body_height * 1.02 for line in block.lines)
+                and len(block.text) < HEADING_MAX_CHARS
+            ):
+                block_class = "heading"
+            else:
+                block_class = "body"
+
+            block._class = block_class  # type: ignore[attr-defined]
+
+        # A footnote may be set inside the body block rather than as its
+        # own block. The early issues print footnotes marked with an
+        # asterisk, and the PDF's text layer runs them straight on from
+        # the last paragraph of the page. Split them out here.
+        for block in page["blocks"]:
+            if getattr(block, "_class", "body") != "body":
+                continue
+            split_at = _asterisk_footnote_line(block, height)
+            if split_at is None:
+                continue
+            head, tail = block.lines[:split_at], block.lines[split_at:]
+            if not head or not tail:
+                continue
+            _rebuild_block(block, head)
+            footnote = _rebuild_block(Block.__new__(Block), tail)
+            footnote._class = "footnote"  # type: ignore[attr-defined]
+            page["blocks"].append(footnote)
+
+        # Reading order: by column, then top to bottom within the column.
+        # The running head and the folio are page furniture, not content,
+        # so they stay out of the column flow entirely.
+        ordered: list[Block] = []
+        for index, (left, right) in enumerate(columns):
+            column_blocks = [
+                b
+                for b in page["blocks"]
+                if _column_index(b, columns) == index
+                and getattr(b, "_class", "body") not in ("head", "folio")
+            ]
+            column_blocks.sort(key=lambda b: (b.y0, b.x0))
+            ordered.extend(column_blocks)
+
+        # A block that spans both columns (a full-width title) comes first.
+        full_width = [
+            b for b in ordered if b.x0 <= left + 2 and b.x1 >= right - 2
+        ]
+        spanning = [b for b in full_width if _spans_columns(b, columns)]
+        spanning.sort(key=lambda b: b.y0)
+        ordered = [b for b in ordered if b not in spanning] + spanning
+
+        output.append(
+            {
+                "number": len(output) + 1,
+                "width": round(width, 1),
+                "height": round(height, 1),
+                "body_height": round(body_height, 2),
+                "columns": len(columns),
+                "blocks": [
+                    {**b.to_json(), "class": getattr(b, "_class", "body")}
+                    for b in ordered
+                ],
+                "furniture": {
+                    "heads": [
+                        b.text
+                        for b in page["blocks"]
+                        if getattr(b, "_class", "body") == "head"
+                    ],
+                    "folios": [
+                        b.text
+                        for b in page["blocks"]
+                        if getattr(b, "_class", "body") == "folio"
+                    ],
+                },
+            }
+        )
+    return output
+
+
+def _asterisk_footnote_line(block: Block, page_height: float) -> int | None:
+    """The index of the line that starts an asterisked footnote, if any.
+
+    The early issues mark their footnotes with an asterisk. In the PDF's
+    text layer the footnote runs on directly from the last paragraph of
+    the page, with no block boundary, so it has to be found by the
+    asterisk and its position near the foot of the page.
+    """
+    for index, line in enumerate(block.lines):
+        if not line["text"].lstrip().startswith("* "):
+            continue
+        if line["y0"] < page_height * 0.80:
+            continue
+        # Only the tail of the block can be a footnote.
+        if index < len(block.lines) // 2:
+            continue
+        return index
+    return None
+
+
+def _rebuild_block(block: Block, lines: list[dict]) -> Block:
+    """Replace a block's geometry and text with that of a line subset."""
+    block.lines = lines
+    block.text = "\n".join(line["text"] for line in lines)
+    block.x0 = min(line["x0"] for line in lines)
+    block.x1 = max(line["x0"] + len(line["text"]) * 4 for line in lines)
+    block.y0 = lines[0]["y0"]
+    block.y1 = lines[-1]["y1"]
+    block.heights = [line["height"] for line in lines]
+    block._threshold_cache = None
+    return block
+
+
+def _column_index(block: Block, columns: list[tuple[float, float]]) -> int:
+    centre = (block.x0 + block.x1) / 2
+    for index, (left, right) in enumerate(columns):
+        if left <= centre < right:
+            return index
+    return 0
+
+
+def _spans_columns(block: Block, columns: list[tuple[float, float]]) -> bool:
+    if len(columns) < 2:
+        return False
+    left, right = columns[0][0], columns[-1][1]
+    return block.x0 <= left + 4 and block.x1 >= right - 4
+
+
+def _strip_furniture(page: dict) -> dict:
+    """Remove the page furniture and the scan's ornament from a page.
+
+    The folios, the notes that say where an article resumes, the rules
+    and the rows of asterisks the scan leaves behind, and the tiny blocks
+    of the shaded title boxes are all furniture. What is left is prose.
+    """
+    height = page["height"]
+    body_height = page["body_height"] or 1.0
+    folio: int | None = None
+    cues: list[int] = []
+
+    kept_blocks: list[dict] = []
+    for block in page["blocks"]:
+        block_class = block.get("class", "body")
+        if block_class == "head":
+            continue
+        if block_class == "folio":
+            # The folio itself: the page number the journal prints.
+            match = FOLIO_RULE_RE.match(block["text"].strip()) or BARE_NUMBER_RE.match(
+                block["text"].strip()
+            )
+            if match and folio is None:
+                folio = int(re.sub(r"\D", "", match.group(1)) or 0) or None
+            continue
+        # An ornament: type set far below the body's size. A footnote is
+        # set below the body's size too, so it is exempt.
+        if block_class != "footnote" and block["median_height"] < body_height * ORNAMENT_HEIGHT:
+            continue
+
+        kept_lines: list[dict] = []
+        for line in block["lines"]:
+            text = line["text"].strip()
+            if not text:
+                continue
+            # A folio: a bare number, at the head or the foot of the page.
+            if BARE_NUMBER_RE.match(text) or FOLIO_RULE_RE.match(text):
+                line_y = line.get("y0", 0.0)
+                if not (line_y < height * TOP_FOLIO_BAND or line_y > height * FOLIO_BAND):
+                    kept_lines.append(line)
+                    continue
+                number = int(re.sub(r"\D", "", text) or 0)
+                if number:
+                    if folio is None:
+                        folio = number
+                    continue
+            # The notes that say where an article resumes. The page
+            # number they name is kept: the ownership rules need it.
+            cue = CONTINUED_CUE_RE.search(text)
+            if cue:
+                cues.append(int(cue.group(1)))
+                continue
+            if any(pattern.match(text) for pattern in FURNITURE_LINE_RES):
+                continue
+            # A rule, a row of asterisks, a stray mark.
+            if EMPTY_LINE_RE.match(text):
+                continue
+            # Type set far below the body's size: ornament.
+            if line["height"] < body_height * ORNAMENT_HEIGHT:
+                continue
+            kept_lines.append(line)
+
+        if not kept_lines:
+            continue
+        if len(kept_lines) != len(block["lines"]):
+            block = dict(block)
+            block["text"] = "\n".join(line["text"] for line in kept_lines)
+            block["lines"] = kept_lines
+        kept_blocks.append(block)
+
+    page = dict(page)
+    page["blocks"] = kept_blocks
+    page["folio"] = folio
+    page["cues"] = cues
+    return page
+
+
+def _issue_pdf_url(issue_number: int) -> str | None:
+    """The URL of the whole issue's PDF, from the issue's own record."""
+    path = ISSUE_DIR / f"issue-{issue_number:02d}.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("pdfUrl")
+
+
+def _issue_pages(issue_number: int, force: bool = False) -> list[dict]:
+    """The extracted pages of a whole issue, cached on disk.
+
+    The issue PDF is the journal itself: it carries the contents page
+    that says which article starts on which page, and it carries the
+    pages an article's own PDF leaves out.
+    """
+    cache_dir = RAW_ROOT / f"issue-{issue_number:02d}" / "_issue"
+    meta_path = cache_dir / "meta.json"
+    if meta_path.exists() and not force:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("pages"):
+            return [
+                json.loads((cache_dir / name).read_text(encoding="utf-8"))
+                for name in sorted(meta["pages"])
+            ]
+
+    url = _issue_pdf_url(issue_number)
+    if not url:
+        return []
+    pdf_path = PDF_CACHE / f"issue-{issue_number:02d}.pdf"
+    if not _download(url, pdf_path):
+        return []
+
+    pages = _strip_furniture_all(_classify(_parse_pdf(pdf_path)))
+    pages = _number_pages(pages)
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    names = []
+    for page in pages:
+        name = f"p{page['pdf_page']:03d}.json"
+        (cache_dir / name).write_text(
+            json.dumps(page, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        names.append(name)
+    (cache_dir / "meta.json").write_text(
+        json.dumps({"issue": issue_number, "pages": names}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return pages
+
+
+def _strip_furniture_all(pages: list[dict]) -> list[dict]:
+    return [_strip_furniture(page) for page in pages]
+
+
+def _number_pages(pages: list[dict]) -> list[dict]:
+    """Give every page of an issue its journal page number.
+
+    The journal's page numbers count from the first page after the front
+    matter. The contents page is the front matter's last page, so the
+    first page after it is page 1.
+    """
+    offset = None
+    votes: dict[int, int] = {}
+    for index, page in enumerate(pages):
+        folio = page.get("folio")
+        if folio:
+            votes[index - folio] = votes.get(index - folio, 0) + 1
+    if votes:
+        offset = max(votes.items(), key=lambda item: item[1])[0]
+    if offset is None:
+        # No folio to count from: the contents page is the front
+        # matter's last page, so the page after it is page 1.
+        for index, page in enumerate(pages):
+            for block in page["blocks"]:
+                if any(
+                    CONTENTS_RE.match(line["text"].strip()) for line in block["lines"]
+                ):
+                    offset = index
+                    break
+            else:
+                continue
+            break
+    if offset is None:
+        offset = 2
+
+    numbered = []
+    for index, page in enumerate(pages):
+        number = max(0, index - offset)
+        page = dict(page)
+        page["number"] = number
+        page["pdf_page"] = index + 1
+        numbered.append(page)
+    return numbered
+
+
+def _word_set(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def _page_key(page: dict) -> str:
+    """A key that identifies a page by its text."""
+    text = "\n".join(block.get("text", "") for block in page.get("blocks", []))
+    return re.sub(r"\s+", " ", text).strip()[:80]
+
+
+def _match_issue_pages(
+    article_pages: list[dict], issue_pages: list[dict]
+) -> list[int]:
+    """The journal page number of each page of an article's own PDF.
+
+    The pages are matched to the issue by their words. The two renders
+    are not identical — the article's PDF drops the author line under
+    the title, and the scans differ in places — so the match is by
+    similarity rather than by exact text. A page that matches nothing
+    is reported as unknown.
+    """
+    issue_words = [_word_set(page_text_of(page)) for page in issue_pages]
+
+    numbers: list[int] = []
+    for page in article_pages:
+        words = _word_set(page_text_of(page))
+        if not words:
+            numbers.append(0)
+            continue
+        best_number = 0
+        best_score = 0.0
+        for candidate, candidate_words in zip(issue_pages, issue_words):
+            if not candidate_words:
+                continue
+            union = len(words | candidate_words)
+            if not union:
+                continue
+            score = len(words & candidate_words) / union
+            if score > best_score:
+                best_score = score
+                best_number = candidate["number"]
+        numbers.append(best_number if best_score >= 0.35 else 0)
+    return numbers
+
+
+def page_text_of(page: dict) -> str:
+    """All the text of a page, blocks joined."""
+    return "\n".join(block.get("text", "") for block in page.get("blocks", []))
+
+
+def _download(url: str, dest: Path) -> bool:
+    if dest.exists() and dest.stat().st_size > 0:
+        return True
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": "brf2-fulltext/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            if resp.status != 200:
+                return False
+            dest.write_bytes(resp.read())
+    except Exception as exc:  # noqa: BLE001 - network errors are expected
+        print(f"    download failed: {exc}", file=sys.stderr)
+        return False
+    return True
+
+
+def extract(article: dict, force: bool = False) -> dict:
+    slug = article["slug"]
+    data = article["data"]
+    pdf_link = data.get("pdfLink")
+    issue_number = data.get("issueNumber")
+    issue_dir = (
+        f"issue-{issue_number:02d}" if isinstance(issue_number, int) else "issue-unknown"
+    )
+    out_dir = RAW_ROOT / issue_dir / slug
+
+    if out_dir.exists() and any(out_dir.glob("p*.json")) and not force:
+        meta_path = out_dir / "meta.json"
+        if meta_path.exists():
+            return {**json.loads(meta_path.read_text(encoding="utf-8")), "skipped": True}
+
+    if not pdf_link:
+        return {"slug": slug, "status": "skipped", "reason": "no pdfLink"}
+
+    pdf_path = PDF_CACHE / f"{slug}.pdf"
+    if not _download(pdf_link, pdf_path):
+        return {"slug": slug, "status": "skipped", "reason": "download failed"}
+
+    title = data.get("title", "")
+    pages = _strip_furniture_all(_classify(_parse_pdf(pdf_path), title=title))
+
+    # The journal page number of each page, so that the ownership rules
+    # can tell the article's own pages from its neighbours'.
+    issue_pages: list[dict] = []
+    if isinstance(issue_number, int):
+        issue_pages = _issue_pages(issue_number, force=force)
+    numbers = _match_issue_pages(pages, issue_pages)
+    for page, number in zip(pages, numbers):
+        page["number"] = number or page.get("pdf_page", 0)
+        page["folio"] = page.get("folio")
+
+    # Trim the pages to the blocks that belong to this article.
+    issue_by_number = {page["number"]: page for page in issue_pages}
+    trimmed, notes = ownership.trim_article(pages, title, issue_by_number)
+
+    # The article's own title box is page furniture: the site supplies
+    # the title.
+    if trimmed:
+        first = trimmed[0]
+        body_height = first.get("body_height") or 1.0
+        kept = []
+        for block in first["blocks"]:
+            if (
+                block["median_height"] > body_height * TITLE_HEIGHT
+                and len(block["text"]) < 200
+            ):
+                continue
+            kept.append(block)
+        trimmed[0] = {**first, "blocks": kept}
+
+    if out_dir.exists():
+        for old in list(out_dir.glob("p*.txt")) + list(out_dir.glob("p*.json")):
+            old.unlink()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    counts = {"body": 0, "heading": 0, "footnote": 0, "head": 0, "folio": 0}
+    for index, page in enumerate(trimmed, start=1):
+        number = index
+        body_text = "\n\n".join(
+            block["text"]
+            for block in page["blocks"]
+            if block["class"] in ("body", "heading")
+        )
+        (out_dir / f"p{number:03d}.txt").write_text(body_text, encoding="utf-8")
+        (out_dir / f"p{number:03d}.json").write_text(
+            json.dumps(page, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        for block in page["blocks"]:
+            counts[block["class"]] = counts.get(block["class"], 0) + 1
+        counts["head"] += len(page["furniture"]["heads"])
+        counts["folio"] += len(page["furniture"]["folios"])
+
+    meta = {
+        "slug": slug,
+        "status": "ok",
+        "pdf": str(pdf_path.relative_to(REPO_ROOT)),
+        "pages": len(trimmed),
+        "journal_pages": [page["number"] for page in trimmed],
+        "notes": notes,
+        "columns": sorted({page["columns"] for page in trimmed}),
+        "blocks": counts,
+        "chars": sum(len(b["text"]) for p in trimmed for b in p["blocks"]),
+    }
+    (out_dir / "meta.json").write_text(
+        json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+    )
+    return meta
+
+
+def _load_articles() -> list[dict]:
+    out = []
+    for path in sorted((REPO_ROOT / "src" / "content" / "journal").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        out.append({"slug": path.stem, "path": path, "data": data})
+    return out
+
+
+def _pick(articles: list[dict], slug: str | None, issue: int | None) -> list[dict]:
+    if slug:
+        hits = [a for a in articles if a["slug"] == slug]
+        if not hits:
+            sys.exit(f"extract: no article with slug {slug!r}")
+        return hits
+    if issue is not None:
+        hits = [a for a in articles if a["data"].get("issueNumber") == issue]
+        if not hits:
+            sys.exit(f"extract: no articles in issue {issue}")
+        return hits
+    return articles
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slug")
+    parser.add_argument("--issue", type=int)
+    parser.add_argument("--force", action="store_true", help="re-extract even if cached")
+    args = parser.parse_args(argv)
+
+    articles = _pick(_load_articles(), args.slug, args.issue)
+    failures = 0
+    for article in articles:
+        result = extract(article, force=args.force)
+        status = result.get("status", "ok")
+        if status != "ok":
+            failures += 1
+            print(f"  {article['slug']}: {status} ({result.get('reason', '')})")
+            continue
+        extra = " (cached)" if result.get("skipped") else ""
+        blocks = result["blocks"]
+        print(
+            f"  {article['slug']}: {result['pages']} pages "
+            f"(journal {result.get('journal_pages')}), "
+            f"cols={result['columns']}, "
+            f"body={blocks['body']} head={blocks['heading']} "
+            f"fn={blocks['footnote']} folio={blocks['folio']}{extra}"
+        )
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
