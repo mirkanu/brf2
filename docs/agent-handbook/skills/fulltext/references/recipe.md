@@ -39,6 +39,23 @@ two-column pages (the correspondence sections especially) it renders the
 columns side by side on the same physical line, which interleaves the
 text and destroys the reading order.
 
+**Whose text is it?** The journal prints several articles on one page,
+so the extractor also decides which blocks belong to the article being
+extracted. It uses the journal's own furniture:
+
+| The journal prints | The extractor reads it as |
+| --- | --- |
+| `[Continued on page N]` at the foot of an article's last page | the article resumes on page N |
+| `[Continued from page N]` as a heading | the text under it is the article that ran on page N |
+| a run of consecutive journal page numbers | the article's own pages |
+| a page number that breaks the run | another article's page |
+
+Where the article's continuation page is not in the article's own PDF,
+the page is taken from the issue PDF. The issue PDF is downloaded once
+per issue and cached in `scratch/fulltext/raw/issue-NN/_issue/`; the
+journal page number of every page comes from it, because the reprints
+carry the page numbers of the journal they were taken from.
+
 Output, per article:
 
 ```
@@ -49,7 +66,8 @@ scratch/fulltext/raw/issue-NN/<slug>/meta.json   the summary
 
 The JSON records each block's class (`body`, `heading`, `footnote`,
 `head`, `folio`), its position, and the words set smaller than the body
-type — the superscript footnote markers.
+type — the superscript footnote markers. `meta.json` records the pages
+kept and, in `notes`, the decision taken for each page.
 
 ### 2. Normalize
 
@@ -116,13 +134,32 @@ The seven-rule checklist. Errors block; warnings are surfaced.
 
 ## Measured results — journal issue 1
 
+Run 2026-12-12, after the ownership rules were added.
+
 | Article | Pages | Calls | Body | Result |
 | --- | --- | --- | --- | --- |
-| Calvinism and Preaching (1): Total Depravity | 5 | 3 | 9637 chars | clean |
-| Who Was John Calvin? | 5 | 3 | 9737 chars | clean |
-| Why Another Reformed Journal? | 3 | 2 | 5436 chars | clean |
-| Why Another Reformed Journal? (2) | 8 | 4 | 14734 chars | clean |
+| Calvinism and Preaching (1): Total Depravity | 5 | 3 | 9639 chars | clean |
+| Who Was John Calvin? | 5 | 3 | 9739 chars | clean |
+| Why Another Reformed Journal? | 3 | 2 | 4840 chars | 1 warning (no heading — the article has none) |
+| Why Another Reformed Journal? (2) | 8 | 4 | 14740 chars | clean |
 | The Blessed Name "Jesus" | 1 | 1 | 1710 chars | 1 warning (no heading — the article has none) |
+
+## Measured results — journal issue 2
+
+Run 2026-12-12. Every article here is a reprint, and three of them
+share journal page 32.
+
+| Article | Pages | Calls | Body | Result |
+| --- | --- | --- | --- | --- |
+| Sin and Its Consequences | 2 | 1 | 1995 chars | 1 warning (no heading) |
+| Who Was John Knox? | 5 | 3 | 8819 chars | clean |
+| Calvinism and Preaching (2): Unconditional Election | 6 | 3 | 10552 chars | 1 warning (no heading) |
+| Westminster Confession of Faith Ch. 2 | 7 | 4 | 12995 chars | clean |
+| The Development of the Covenant of Grace (1) | 8 | 4 | 14506 chars | clean |
+| The Work of the Measbro Dyke Congregation in Barnsley | 5 | 3 | 8051 chars | clean |
+
+Without the ownership rules these bodies were 40% longer: they carried
+the neighbouring articles' text off the shared page.
 
 All five build, render their headings into the table of contents, and
 carry their footnotes into the rendered page.

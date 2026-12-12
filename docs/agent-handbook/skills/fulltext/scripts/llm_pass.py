@@ -58,6 +58,13 @@ REPO_ROOT = Path(__file__).resolve().parents[5]
 NORM_ROOT = REPO_ROOT / "scratch" / "fulltext" / "normalized"
 CONTENT_DIR = REPO_ROOT / "src" / "content" / "journal"
 
+# The typography helper lives beside this script. It is imported rather
+# than duplicated so that the fixer (typography.fix_scripture_ranges) and
+# the checker (validate.py rule 4) can never disagree about what a
+# scripture range looks like.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import typography  # noqa: E402
+
 MODEL = os.environ.get("FULLTEXT_MODEL", "gpt-4o")
 API_URL = "https://api.openai.com/v1/chat/completions"
 
@@ -271,6 +278,11 @@ def run_article(slug: str, dry_run: bool = False) -> dict:
             rendered.append(_call_model(chunk))
 
     text = _assemble(rendered)
+    # Scripture ranges are normalised mechanically. The prompt asks for an
+    # en dash and the model usually complies, but "usually" is not a rule:
+    # a range that came back with an ASCII hyphen is corrected here rather
+    # than left to the next run of the model.
+    text = typography.fix_scripture_ranges(text)
     target = CONTENT_DIR / f"{slug}.md"
     frontmatter = _frontmatter(target)
     target.write_text(f"{frontmatter}\n{text}", encoding="utf-8")

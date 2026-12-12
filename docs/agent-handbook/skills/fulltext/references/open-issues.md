@@ -109,6 +109,75 @@ the same physical line.
 **Fix:** the extractor uses `pdftotext -bbox-layout` and orders the
 blocks by column, then by position within the column.
 
+## The article carries its neighbours' text
+
+**Looks like:** the body changes subject half way through. A paragraph
+about a congregation's building sits in the middle of an article about
+the covenant of grace, and the article ends with a sentence that belongs
+to neither.
+
+**Cause:** the journal prints several articles on the same page, and an
+article PDF downloaded from R2 carries the whole page. A reprint makes
+it worse: the article resumes many pages later, on a page shared with
+two other articles (issue 2, journal page 32, carries the tail of one
+article and the openings of two more).
+
+**Fix:** `scripts/ownership.py` decides the owner of every block, using
+the journal's own furniture — `[Continued on page N]` at the foot of an
+article's last page, `[Continued from page N]` as a heading. The text
+before the first continued heading on a page belongs to the article that
+ran onto that page; the text under a heading belongs to the article
+that ran on the page the heading names.
+
+**Check it:** the extractor records the decision it made for every page
+in `scratch/fulltext/raw/issue-NN/<slug>/meta.json` under `notes`. A
+page that says "not this article's page — dropped" was dropped on
+purpose.
+
+## The article's continuation page is missing from its own PDF
+
+**Looks like:** the body stops a page or two early, with no obvious
+break — the article simply ends.
+
+**Cause:** the article PDF on R2 does not always carry the page the
+article resumes on. "Who Was John Knox?" in issue 2 ends on journal
+page 7 with `[Continued on page 13]`, and its own PDF carries journal
+page 12 — a page that belongs to another article — instead of page 13.
+
+**Fix:** the continuation page is taken from the issue PDF and trimmed
+the same way. The issue PDF is downloaded once per issue and cached in
+`scratch/fulltext/raw/issue-NN/_issue/`.
+
+## The printed page number is not the journal's
+
+**Looks like:** the ownership rules drop pages that belong to the
+article, or keep pages that do not.
+
+**Cause:** the reprints carry the page numbers of the journal they were
+taken from, at the head of the page. Those are not the BRJ's page
+numbers, and the BRJ's own folio may be absent from the page.
+
+**Fix:** the journal page number of every page comes from the issue
+PDF, not from the number printed on the page. The article's pages are
+matched to the issue's pages by their words, not by exact text: the
+two renders differ (the issue prints the author under the title, the
+article PDF does not), so the match is by similarity.
+
+## Furniture in the body text
+
+**Looks like:** the body contains a row of asterisks, a rule of
+underscores, a page number, or the note that says where the article
+resumes.
+
+**Cause:** the scan leaves ornament in the text layer, and the journal's
+own furniture is in the text layer too.
+
+**Fix:** the extractor drops it — the folios, the `[Continued on page
+N]` and `[To be continued]` notes, the rules and the rows of asterisks,
+and any block set in type far below the body's size. The continuation
+note is kept as metadata (the page it names), because the ownership
+rules need it.
+
 ## `pdftotext` is missing
 
 **Looks like:** `FileNotFoundError` from the extractor.

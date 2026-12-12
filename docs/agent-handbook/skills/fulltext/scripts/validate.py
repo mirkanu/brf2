@@ -22,6 +22,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
+# The typography helper lives beside this script. It is imported rather
+# than duplicated so that the fixer (typography.fix_scripture_ranges) and
+# the checker (rule 4) can never disagree about what a scripture range
+# looks like.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import typography  # noqa: E402
+
 
 # --- canonical data --------------------------------------------------------
 
@@ -187,7 +194,12 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
     # citation itself has no full stop, so the truncation check runs
     # against the prose that precedes the definitions.
     prose, definitions = _split_definitions(body)
-    s = prose.rstrip()
+    # A trailing reference list is apparatus, not prose. Its entries are
+    # citations — "A A Hodge: Outlines of Theology" — and a citation does
+    # not end in a full stop, so checking the last line of one for
+    # terminal punctuation is a false positive, not a truncation. The
+    # check runs against the prose that precedes it.
+    s = _strip_trailing_references(prose).rstrip()
     if not s:
         return
 
@@ -242,6 +254,37 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
             ))
 
 
+REFERENCE_HEADINGS = (
+    "bibliography",
+    "references",
+    "works cited",
+    "further reading",
+    "books cited",
+)
+
+
+def _strip_trailing_references(prose: str) -> str:
+    """Drop a trailing reference list from the prose.
+
+    The journal's articles sometimes end with a short list of the works
+    they cite, under a heading like `## Bibliography`. The entries are
+    citations, not sentences, so the truncation check — which looks for
+    terminal punctuation on the last line of prose — must not be applied
+    to them.
+    """
+    lines = prose.splitlines()
+    for index in range(len(lines) - 1, -1, -1):
+        line = lines[index].strip()
+        match = re.match(r"^#{1,6}\s+(.*)$", line)
+        if not match:
+            continue
+        heading = match.group(1).strip().rstrip(":").lower()
+        if heading in REFERENCE_HEADINGS:
+            return "\n".join(lines[:index])
+        break
+    return prose
+
+
 def _split_definitions(body: str) -> tuple[str, list[tuple[str, str]]]:
     """Split a body into its prose and its trailing footnote definitions.
 
@@ -280,10 +323,7 @@ def check_scripture_ranges(body: str, rep: ArticleReport) -> None:
     be an en-dash (–). Conservative: only flags explicit book-chapter
     ranges with a single hyphen.
     """
-    pat = re.compile(
-        r"\b(" + "|".join(re.escape(b) for b in SCRIPTURE_BOOKS) + r")\s+\d+:\d+\s*-\s*\d+",
-    )
-    hits = pat.findall(body)
+    hits = typography.find_scripture_ranges(body)
     if hits:
         rep.findings.append(Finding(
             rule="4",

@@ -26,6 +26,9 @@ full-text checks. The pipeline has four stages, and the validator
    the footnotes, the headings and the columns are told apart by the
    PDF's own geometry rather than by guesswork. One page per file in
    `scratch/fulltext/raw/issue-NN/<slug>/pNNN.{txt,json}`.
+   The journal prints several articles on the same page, so the
+   extractor also decides **which blocks belong to the article** —
+   that is `scripts/ownership.py`, and it is load-bearing.
 2. **Normalize.** `scripts/normalize.py`. Headings become `##` markers,
    footnotes become explicit `[^name]: text` definitions, superscript
    markers are rewritten, and words hyphenated across a line break are
@@ -86,13 +89,41 @@ python3 docs/agent-handbook/skills/fulltext/scripts/validate.py \
 python3 docs/agent-handbook/skills/fulltext/scripts/llm_pass.py --slug <slug> --dry-run
 ```
 
+## Shared pages — the rule that catches everyone
+
+The BRJ prints several articles on one page, and a reprint resumes many
+pages later on a page shared with two others:
+
+    journal page 32
+      - the tail of "The Work of the Measbro Dyke Congregation"
+      - "SIN AND ITS CONSEQUENCES [Continued from page 1]"
+      - "THE COVENANT OF GRACE [Continued from page 27]"
+
+An article's own PDF from R2 carries all three. The journal's own
+furniture says what belongs where — `[Continued on page N]` at the foot
+of an article's last page, `[Continued from page N]` as a heading —
+and `scripts/ownership.py` reads it:
+
+- the text before the first continued heading on a page belongs to the
+  article that ran onto that page;
+- the text under a continued heading belongs to the article that ran on
+  the page the heading names;
+- an article's own pages are a run of consecutive journal page numbers,
+  and a page that breaks the run belongs to another article.
+
+Where an article's continuation page is not in its own PDF at all, the
+page is taken from the issue PDF and trimmed the same way.
+
 ## Files
 
 - `scripts/extract.py` — PDF to structured text, using the PDF geometry.
+- `scripts/ownership.py` — which blocks on a page belong to the article.
 - `scripts/normalize.py` — headings, footnote definitions, markers,
   de-hyphenation.
 - `scripts/llm_pass.py` — the LLM driver, the coverage check and the
   assembler.
+- `scripts/typography.py` — scripture ranges in en dashes, shared by the
+  pass and the validator.
 - `scripts/validate.py` — the seven-rule checklist.
 - `references/recipe.md` — the verified recipe, with the measurements
   behind each choice.
