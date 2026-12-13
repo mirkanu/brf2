@@ -226,6 +226,12 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
     # Last non-empty line: if it doesn't end in a sentence terminator and
     # the article is non-trivial, flag.
     last = [ln for ln in s.splitlines() if ln.strip()][-1].rstrip()
+    # A closing citation is apparatus, not prose: "Westminster
+    # Confession of Faith 1:6". An article that ends with the citation
+    # of the quotation it closes with has ended properly, and the
+    # citation has no full stop.
+    if CITATION_LINE_RE.match(last):
+        return
     # Recognised translation-link phrase boilerplate used by the editor
     # ("This article is also available in [X](...)_._"). Treat _._ as a
     # sentence terminator so the validator does not falsely flag the
@@ -260,6 +266,12 @@ REFERENCE_HEADINGS = (
     "works cited",
     "further reading",
     "books cited",
+)
+
+# A closing citation: the source of the quotation the article ends with
+# — "Westminster Confession of Faith 1:6", "Institutes, 11:8:28-33".
+CITATION_LINE_RE = re.compile(
+    r"^[^.]{0,80}\d+:\d+(?:-[\d:]+)?$"
 )
 
 

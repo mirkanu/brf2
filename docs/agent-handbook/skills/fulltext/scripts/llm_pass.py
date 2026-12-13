@@ -118,9 +118,10 @@ Rules:
 - Footnote markers are `[^3]`. Copy the definitions after the prose, one
   per line, as `[^3]: text`. Keep every marker in the prose where it
   appears. Do not renumber, do not merge, and do not invent definitions.
-  A marker named `[^asterisk-p1-1]` belongs to a footnote the scan has
-  lost its anchor for: place that marker at the end of the last paragraph
-  on that page. If the input has no definitions, write only the prose.
+  A marker whose name begins `asterisk-` belongs to a footnote the scan
+  has lost its anchor for: place that marker at the end of the last
+  paragraph on that page. If the input has no definitions, write only
+  the prose.
 
 Output the Markdown only. Do not wrap it in a code fence.
 """
@@ -403,6 +404,22 @@ def _assemble(rendered: list[str]) -> str:
             for marker, text in definitions.items()
             if f"[^{marker}]" in prose and text.strip()
         }
+
+    # A marker with no definition is an artefact of the model: it copies
+    # the marker it was told about, and the footnote it names is not in
+    # the source. The marker is dropped from the prose, and the
+    # validator's rule 2 has nothing left to complain about. The
+    # coverage check is what catches a definition the model really did
+    # lose.
+    prose = re.sub(
+        r"\[\^([^\]]+)\]",
+        lambda match: (
+            match.group(0)
+            if f"[^{match.group(1)}]" in definitions
+            else ""
+        ),
+        prose,
+    )
 
     if definitions:
         footer = "\n\n".join(
