@@ -113,9 +113,18 @@ together, so the block's lines alternate between the columns.
 **Fix:** the extractor uses `pdftotext -bbox-layout` and orders the
 blocks by column, then by position within the column. A block that
 gathered two columns is split into its lanes by the left edges of its
-lines, and a line that carries both columns' words is cut at the gutter.
-Where a page carries a full-width section above the columns, that
-section comes first.
+lines, and a line that carries both columns' words is cut at the
+gutter. Where a page carries a full-width section above the columns,
+that section comes first.
+
+**When every line of the block opens with the same word.** Some pages
+are merged so thoroughly that every line of the block begins with the
+left column's first word, and the lines carry no sign of the columns
+at all. The words carry it: each column's lines start at the column's
+margin, so the words start there again and again. The two margins are
+the places where the most words begin, and the gutter is the second of
+them. A word belongs to the column it *ends* in — the tail of a
+hyphenated word hangs into the gutter and ends in the right column.
 
 **The other half of the fault is the article's own PDF.** The
 per-article PDFs on R2 are re-rendered at A4 with their own line breaks,
@@ -215,6 +224,19 @@ which the printer set among the other articles' notes.
 
 **Fix:** the trimmed pages are ordered by the article's own run first
 and the continuation page last, whatever page number it carries.
+
+## A bracket the journal left open
+
+**Looks like:** `rule 3 [error] body ends with unterminated '['`.
+
+**Cause:** the editor's insertions — "[Italics mine - RH" — are printed
+without their closing bracket in some issues, and the body carries the
+journal's own typography.
+
+**Fix:** the check is on the last line of the body, because that is
+where a truncation shows: the body stops with a bracket open. A body
+whose brackets are unbalanced further up is carrying the journal's own
+typography.
 
 ## `pdftotext` is missing
 

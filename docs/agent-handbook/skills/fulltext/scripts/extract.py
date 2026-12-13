@@ -384,6 +384,90 @@ LANE_GAP = 60.0
 # a single indented line is not a column.
 LANE_MIN_LINES = 3
 
+# How close together two words must start to count as the same margin.
+EDGE_WINDOW = 4.0
+
+
+def _word_lanes(block: Block) -> tuple[list[dict], list[dict], float] | None:
+    """The lanes of a block whose lines are all merged with each other.
+
+    When every line of the block opens with the left column's first
+    word, the lines carry no sign of the columns — but the words do.
+    Each column's lines start at the column's margin, so the words
+    start there again and again: the margins are the places where the
+    most words begin.
+
+    The gutter is the second margin, and every line is cut at it.
+    """
+    words = [word for line in block.lines for word in line.get("words", [])]
+    if not words:
+        return None
+
+    edges = sorted({round(word["x0"], 1) for word in words})
+
+    # The margins: the places where the most words begin. A column's
+    # lines all begin at the column's margin, so the margin carries a
+    # word for every line of the column.
+    groups: list[list[float]] = []
+    for edge in edges:
+        if groups and edge - groups[-1][-1] <= EDGE_WINDOW * 1.5:
+            groups[-1].append(edge)
+            continue
+        groups.append([edge])
+
+    total = len(words)
+    margins = []
+    for group in groups:
+        low, high = group[0] - EDGE_WINDOW, group[-1] + EDGE_WINDOW
+        count = sum(1 for word in words if low <= word["x0"] <= high)
+        margins.append((count, group[0]))
+
+    strongest = max(margins, key=lambda item: item[0])
+    second = None
+    for count, edge in sorted(margins, key=lambda item: item[0], reverse=True):
+        if abs(edge - strongest[1]) >= LANE_GAP and (second is None or count > second[0]):
+            second = (count, edge)
+    if second is None:
+        return None
+
+    # Two columns, and not a single column of prose: both margins carry
+    # a good share of the words, and the gutter falls between the
+    # margins of the page.
+    if strongest[0] < total * 0.05 or second[0] < total * 0.05:
+        return None
+    width = block.x1
+    gutter = max(strongest[1], second[1]) - 4.0
+    if not width * 0.25 < gutter < width * 0.75:
+        return None
+
+    left_lines: list[dict] = []
+    right_lines: list[dict] = []
+    for line in block.lines:
+        line_words = line.get("words", [])
+        if not line_words:
+            continue
+        # A word belongs to the column it ends in: a word that hangs
+        # into the gutter — the tail of a hyphenated word — ends in the
+        # right column even though it begins before the gutter.
+        left = [word for word in line_words if word["x1"] <= gutter]
+        right = [word for word in line_words if word["x1"] > gutter]
+        if left:
+            left_lines.append(
+                {**line, "text": " ".join(w["text"] for w in left), "words": left}
+            )
+        if right:
+            right_lines.append(
+                {**line, "text": " ".join(w["text"] for w in right), "words": right}
+            )
+
+    if len(left_lines) < LANE_MIN_LINES or len(right_lines) < LANE_MIN_LINES:
+        return None
+    left_count = sum(len(line["words"]) for line in left_lines)
+    right_count = sum(len(line["words"]) for line in right_lines)
+    if min(left_count, right_count) < total * 0.2:
+        return None
+    return left_lines, right_lines, gutter
+
 
 def _split_lanes(block: Block) -> list[Block]:
     """Split a block whose lines come from two columns.
@@ -408,29 +492,56 @@ def _split_lanes(block: Block) -> list[Block]:
     if len(lines) < LANE_MIN_LINES * 2:
         return [block]
 
+    lanes = _line_lanes(lines)
+    if len(lanes) >= 2:
+        split = _split_at_gutter(lines, lanes)
+    else:
+        # Every line of the block starts at the same edge, which happens
+        # when the two columns' lines are merged one into another and
+        # each of them opens with the left column's first word. The
+        # lanes are then found in the words.
+        split = _word_lanes(block)
+    if split is None:
+        return [block]
+
+    left_lines, right_lines, gutter = split
+    if len(left_lines) < LANE_MIN_LINES or len(right_lines) < LANE_MIN_LINES:
+        return [block]
+
+    out: list[Block] = []
+    region = f"{id(block)}"
+    for number, lane_lines in enumerate((left_lines, right_lines)):
+        new_block = _rebuild_block(Block.__new__(Block), lane_lines)
+        new_block._class = getattr(block, "_class", "body")  # type: ignore[attr-defined]
+        new_block._lane = number  # type: ignore[attr-defined]
+        new_block._region = region  # type: ignore[attr-defined]
+        new_block._gutter = gutter  # type: ignore[attr-defined]
+        out.append(new_block)
+    return out
+
+
+def _line_lanes(lines: list[dict]) -> list[list[dict]]:
+    """The lanes of a block, by the left edges of its lines."""
     lanes: list[list[dict]] = []
     for line in sorted(lines, key=lambda l: l["x0"]):
         if lanes and line["x0"] - lanes[-1][-1]["x0"] <= LANE_GAP:
             lanes[-1].append(line)
             continue
         lanes.append([line])
+    return lanes
 
-    if len(lanes) < 2 or min(len(lane) for lane in lanes) < LANE_MIN_LINES:
-        return [block]
 
-    left_words = [word for line in lanes[0] for word in line.get("words", [])]
-    right_words = [word for line in lanes[1] for word in line.get("words", [])]
-    if not left_words or not right_words:
-        return [block]
+def _column_edge(edges: list[float]) -> float:
+    """The left edge of a column, from the left edges of its lines.
 
-    # The gutter is the right column's left edge. The right lane holds
-    # the column's lines and, now and then, a line of the left column
-    # that is set further in; the edge is the largest cluster of the
-    # lane's left edges, not the smallest.
-    right_edges = sorted(line["x0"] for line in lanes[1])
-    cluster = [right_edges[0]]
+    The edge is the largest cluster of the edges, not the smallest: a
+    column's lines mostly start at its margin, and now and then one is
+    set further in.
+    """
+    ordered = sorted(edges)
+    cluster = [ordered[0]]
     largest = cluster
-    for edge in right_edges[1:]:
+    for edge in ordered[1:]:
         if edge - cluster[-1] <= 20:
             cluster.append(edge)
             continue
@@ -439,7 +550,14 @@ def _split_lanes(block: Block) -> list[Block]:
         cluster = [edge]
     if len(cluster) > len(largest):
         largest = cluster
-    gutter = largest[0] - 8.0
+    return largest[0]
+
+
+def _split_at_gutter(
+    lines: list[dict], lanes: list[list[dict]]
+) -> tuple[list[dict], list[dict], float] | None:
+    """Cut a block's lines into the two columns they carry."""
+    gutter = _column_edge([line["x0"] for line in lanes[1]]) - 8.0
 
     left_lines: list[dict] = []
     right_lines: list[dict] = []
@@ -455,20 +573,7 @@ def _split_lanes(block: Block) -> list[Block]:
             right_lines.append(
                 {**line, "text": " ".join(w["text"] for w in right), "words": right}
             )
-
-    if len(left_lines) < LANE_MIN_LINES or len(right_lines) < LANE_MIN_LINES:
-        return [block]
-
-    out: list[Block] = []
-    region = f"{id(block)}"
-    for number, lane_lines in enumerate((left_lines, right_lines)):
-        new_block = _rebuild_block(Block.__new__(Block), lane_lines)
-        new_block._class = getattr(block, "_class", "body")  # type: ignore[attr-defined]
-        new_block._lane = number  # type: ignore[attr-defined]
-        new_block._region = region  # type: ignore[attr-defined]
-        new_block._gutter = gutter  # type: ignore[attr-defined]
-        out.append(new_block)
-    return out
+    return left_lines, right_lines, gutter
 
 
 def _reading_order(blocks: list[Block], columns: list[tuple[float, float]]) -> list[Block]:

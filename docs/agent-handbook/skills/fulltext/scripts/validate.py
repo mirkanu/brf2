@@ -203,14 +203,20 @@ def check_truncation(body: str, rep: ArticleReport) -> None:
     if not s:
         return
 
-    # Unterminated markdown link
-    opens = s.count("[")
-    closes = s.count("]")
-    if opens > closes:
+    # Unterminated markdown link.
+    #
+    # The check is on the last line of the body, because that is where
+    # a truncation shows: the body stops with a bracket open. A body
+    # whose brackets are unbalanced further up is carrying the
+    # journal's own typography — the editor's insertions, such as
+    # "[Italics mine - RH", are printed without their closing bracket
+    # in some issues.
+    last_line = [ln for ln in s.splitlines() if ln.strip()][-1]
+    if last_line.count("[") > last_line.count("]"):
         rep.findings.append(Finding(
             rule="3",
             severity="error",
-            message=f"body ends with unterminated '[' ({opens - closes} more)",
+            message="body ends with unterminated '['",
         ))
         return
 
