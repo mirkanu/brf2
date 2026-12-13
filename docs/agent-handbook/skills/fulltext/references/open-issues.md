@@ -17,6 +17,22 @@ reply from the end of that text.
 **Fix:** put the instruction to begin at the first word **after** the
 text, in the user message. See `recipe.md` for the measurements.
 
+## The model drops the first paragraph of a page
+
+**Looks like:** a page's first paragraph is missing from the body, and
+the page's coverage check fails every time.
+
+**Cause:** a page that carries on from the page before it begins with
+the tail of a sentence. The model reads those words as words it has
+already transcribed — the slice before it ended there — and begins at
+the first sentence that stands whole.
+
+**Fix:** the instruction says that the text may begin in the middle of
+a sentence, and that those words are to be transcribed as they stand.
+Measured 2026-12-13: page 24 of "The Inspiration of Scripture" returned
+433 of 1030 characters every attempt without the sentence in the
+instruction, and 986 of 1030 with it.
+
 ## The model drops a third of a slice
 
 **Looks like:** the article is missing a page, or a run of paragraphs.
@@ -237,6 +253,73 @@ journal's own typography.
 where a truncation shows: the body stops with a bracket open. A body
 whose brackets are unbalanced further up is carrying the journal's own
 typography.
+
+## Every word is marked as a footnote marker
+
+**Looks like:** the source text is `[^that] [^in] [^the] [^hundred]
+[^years] [^prior] [^to]` — every word carries a marker.
+
+**Cause:** the marker is found by comparing a word's height with the
+height of its line. The line box carries the leading, so the line is
+taller than its words, and on a page set in a small type every word
+falls below the line's height and is read as a superscript.
+
+**Fix:** the marker is found by comparing a word's height with the
+height of the *words* around it — the type the block is set in — not
+with the height of the line.
+
+## The article resumes on a page its own PDF carries
+
+**Looks like:** the body stops mid-sentence at the end of a page, and
+the rest of the article is missing.
+
+**Cause:** the journal prints the continuation of an article on a page
+it shares with other articles, and the article's own PDF carries that
+page. The page's text before the continued heading belongs to the
+article that ran onto the page; the text under the heading belongs to
+the article that resumes there.
+
+**Fix:** the ownership rules look for the continued heading that names
+the article's own last page, and keep the segment under it. The heading
+must name that page: a heading that names another page belongs to
+another article, however much its title resembles this one's.
+
+## The note that says where the article resumes is in brackets or in parentheses
+
+**Looks like:** the article stops early and the note that should have
+pointed to its continuation was never seen.
+
+**Cause:** the journal prints the note as `(Continued on page 24)` as
+well as `[Continued on page 24]`, and the pattern only knew the
+brackets.
+
+**Fix:** both are read. The note is kept as metadata — the page it
+names — because the ownership rules need it, and the article's own PDF
+is a re-render that drops it, so the note is taken from the issue's
+page.
+
+## The journal's notice is printed after the article
+
+**Looks like:** the body ends with "Bring own refreshments - cups of
+tea provided", and the validator says the body ends mid-sentence.
+
+**Cause:** the journal prints its announcement of a convention on the
+page the article ends on, in headings and short lines.
+
+**Fix:** the notice is dropped from the article's last page. The
+article's prose ends with a sentence; what follows it, in headings, is
+the journal's, not the article's.
+
+## A page carries matter that is not the article's
+
+**Looks like:** the body carries a paragraph that belongs to another
+article, or the text of a notice.
+
+**Cause:** an article PDF downloaded from R2 carries the whole journal
+page, and the journal prints other matter on that page.
+
+**Fix:** the article's own PDF is the article. A block whose words the
+article's own PDF does not carry is not the article's, and is dropped.
 
 ## `pdftotext` is missing
 

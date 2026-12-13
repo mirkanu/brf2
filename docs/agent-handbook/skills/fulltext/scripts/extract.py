@@ -123,15 +123,15 @@ FOOTNOTE_BAND = 0.70
 # furniture, not prose. The word is shortened in the later issues —
 # "[Cont. on page 37]" — so the pattern is tolerant of the spelling.
 CONTINUED_CUE_RE = re.compile(
-    r"\[\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
-    r"(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    r"[\[(]\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
+    r"(?:page\s+|p\.?\s*)?(\d+)\s*[\])]?",
     re.IGNORECASE,
 )
 
 FURNITURE_LINE_RES = (
-    re.compile(r"^\s*\[Continued on page \d+\]\s*$", re.IGNORECASE),
-    re.compile(r"^\s*\[To be cont[a-z]*\]\s*$", re.IGNORECASE),
-    re.compile(r"^\s*\[Continued overleaf\]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*[\[(]Continued on page \d+[\])]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*[\[(]To be cont[a-z]*[\])]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*[\[(]Continued overleaf[\])]\s*$", re.IGNORECASE),
 )
 
 # A line with no word in it: a rule, a row of asterisks, a stray mark.
@@ -187,6 +187,20 @@ class Block:
         return statistics.median(self.heights)
 
     @property
+    def median_word_height(self) -> float:
+        """The size of the type the block is set in.
+
+        The line box carries the leading, so the line is taller than its
+        words; a word's height is the size of the type itself.
+        """
+        heights = [
+            word["height"] for line in self.lines for word in line["words"]
+        ]
+        if not heights:
+            return 0.0
+        return statistics.median(heights)
+
+    @property
     def is_single_line(self) -> bool:
         return len(self.lines) == 1
 
@@ -218,7 +232,7 @@ class Block:
 
     def _superscript_threshold(self) -> float:
         if self._threshold_cache is None:
-            self._threshold_cache = self.median_height * 0.75
+            self._threshold_cache = self.median_word_height * 0.75
         return self._threshold_cache
 
 
@@ -469,6 +483,98 @@ def _word_lanes(block: Block) -> tuple[list[dict], list[dict], float] | None:
     return left_lines, right_lines, gutter
 
 
+def _balanced(
+    split: tuple[list[dict], list[dict], float], block: Block
+) -> bool:
+    """Whether a split gives the two columns a fair share of the words.
+
+    A split that puts almost every word on one side is not a pair of
+    columns: it is a heading or a short line that the lanes took for
+    the second column.
+
+    The two lanes of a page of two columns stand side by side: every
+    line of one has a line of the other at the same height. The side
+    headings of a single-column page — the journal sets them in the
+    margin, beside the paragraph they belong to — do not: they are a
+    handful of lines spread down the page, and no line of the prose has
+    a counterpart at its height.
+    """
+    left_lines, right_lines, gutter = split
+    total = sum(len(line.get("words", [])) for line in block.lines)
+    if not total:
+        return False
+    left = sum(len(line["words"]) for line in left_lines)
+    right = sum(len(line["words"]) for line in right_lines)
+    if min(left, right) < total * 0.2:
+        return False
+
+    # The gutter is a gutter: the measure on one side ends at it. The
+    # side headings of a single-column page stand in the margin, a long
+    # way from the prose they label, and they are not a column.
+    left_edge = max(
+        (word["x1"] for line in left_lines for word in line["words"]),
+        default=0.0,
+    )
+    if abs(gutter - left_edge) > 30:
+        return False
+
+    # The two lanes are two columns: their measures do not overlap. The
+    # side headings of a single-column page stand in the margin beside
+    # the prose, and the measures of the two overlap.
+    left_min = min(
+        (word["x0"] for line in left_lines for word in line["words"]),
+        default=0.0,
+    )
+    left_max = max(
+        (word["x1"] for line in left_lines for word in line["words"]),
+        default=0.0,
+    )
+    right_min = min(
+        (word["x0"] for line in right_lines for word in line["words"]),
+        default=0.0,
+    )
+    right_max = max(
+        (word["x1"] for line in right_lines for word in line["words"]),
+        default=0.0,
+    )
+    if left_max > right_min + 10 or right_max < left_min - 10:
+        return False
+
+    return _side_by_side(left_lines, right_lines) and _side_by_side(
+        right_lines, left_lines
+    )
+
+
+def _measure_width(lines: list[dict]) -> float:
+    """The width of the measure a set of lines is set to."""
+    lefts = [
+        word["x0"] for line in lines for word in line.get("words", [])
+    ]
+    rights = [
+        word["x1"] for line in lines for word in line.get("words", [])
+    ]
+    if not lefts or not rights:
+        return 0.0
+    return max(rights) - min(lefts)
+
+
+def _side_by_side(lines: list[dict], others: list[dict]) -> bool:
+    """Whether the lines have counterparts at their own height."""
+    if not lines or not others:
+        return False
+    heights = [(line.get("y0", 0.0), line.get("y1", 0.0)) for line in others]
+    matched = 0
+    for line in lines:
+        y0 = line.get("y0", 0.0)
+        y1 = line.get("y1", 0.0)
+        if any(
+            not (other_y1 < y0 - 3 or other_y0 > y1 + 3)
+            for other_y0, other_y1 in heights
+        ):
+            matched += 1
+    return matched >= len(lines) * 0.6
+
+
 def _split_lanes(block: Block) -> list[Block]:
     """Split a block whose lines come from two columns.
 
@@ -493,14 +599,18 @@ def _split_lanes(block: Block) -> list[Block]:
         return [block]
 
     lanes = _line_lanes(lines)
+    split = None
     if len(lanes) >= 2:
-        split = _split_at_gutter(lines, lanes)
-    else:
-        # Every line of the block starts at the same edge, which happens
-        # when the two columns' lines are merged one into another and
-        # each of them opens with the left column's first word. The
-        # lanes are then found in the words.
+        candidate = _split_at_gutter(lines, lanes)
+        if candidate is not None and _balanced(candidate, block):
+            split = candidate
+    if split is None:
+        # The lines do not carry two columns, or the split they give is
+        # lopsided: every line of the block opens with the left
+        # column's first word, and the lanes are found in the words.
         split = _word_lanes(block)
+        if split is not None and not _balanced(split, block):
+            split = None
     if split is None:
         return [block]
 
@@ -707,10 +817,13 @@ def _classify(
             ):
                 block_class = "head"
             # A footnote: in the lower part of the page and set smaller
-            # than the body prose.
+            # than the body prose. A block of prose is exempt: a shared
+            # page may carry an article's continuation at the foot of
+            # the page, in a smaller type than the rest of it.
             elif (
                 block.y0 >= height * FOOTNOTE_BAND
                 and block.median_height < body_height * 0.94
+                and not (len(block.lines) >= 4 and len(block.text) >= 120)
             ):
                 block_class = "footnote"
             # A footnote marked with an asterisk, in the early issues. These
@@ -880,8 +993,15 @@ def _strip_furniture(page: dict) -> dict:
                 folio = int(re.sub(r"\D", "", match.group(1)) or 0) or None
             continue
         # An ornament: type set far below the body's size. A footnote is
-        # set below the body's size too, so it is exempt.
-        if block_class != "footnote" and block["median_height"] < body_height * ORNAMENT_HEIGHT:
+        # set below the body's size too, so it is exempt. So is a block
+        # of prose: a shared page may carry an article's continuation in
+        # a smaller type than the rest of the page.
+        prose_block = len(block["lines"]) >= 3 and len(block["text"]) >= 60
+        if (
+            block_class != "footnote"
+            and block["median_height"] < body_height * ORNAMENT_HEIGHT
+            and not prose_block
+        ):
             continue
 
         kept_lines: list[dict] = []
@@ -911,8 +1031,10 @@ def _strip_furniture(page: dict) -> dict:
             # A rule, a row of asterisks, a stray mark.
             if EMPTY_LINE_RE.match(text):
                 continue
-            # Type set far below the body's size: ornament.
-            if line["height"] < body_height * ORNAMENT_HEIGHT:
+            # Type set far below the body's size: ornament. A block of
+            # prose is exempt: a shared page may carry an article's
+            # continuation in a smaller type than the rest of the page.
+            if not prose_block and line["height"] < body_height * ORNAMENT_HEIGHT:
                 continue
             kept_lines.append(line)
 
@@ -1077,6 +1199,64 @@ def page_text_of(page: dict) -> str:
     return "\n".join(block.get("text", "") for block in page.get("blocks", []))
 
 
+def _blocks_of_the_article(
+    page: dict, article_words: dict[int, set[str]]
+) -> list[dict]:
+    """The blocks of a page that the article's own PDF carries.
+
+    A page of the issue may carry matter that is not the article's: an
+    announcement of a convention, a letter to the editor, the text of
+    the article that shares the page. The article's own PDF is the
+    article, so a block whose words the PDF does not carry is dropped.
+    """
+    words = article_words.get(page.get("number") or 0)
+    if not words:
+        return list(page.get("blocks", []))
+    kept = []
+    for block in page.get("blocks", []):
+        block_words = [
+            word
+            for word in re.findall(r"[a-z0-9']+", block.get("text", "").lower())
+            if len(word) > 2
+        ]
+        if len(block_words) >= 5:
+            shared = sum(1 for word in block_words if word in words)
+            if shared < len(block_words) * 0.5:
+                continue
+        kept.append(block)
+    return kept
+
+
+def _ends_a_sentence(text: str) -> bool:
+    """Whether a block's text ends a sentence."""
+    stripped = text.rstrip()
+    return bool(stripped) and stripped[-1] in ".!?\"'"
+
+
+def _drop_the_trailing_notice(blocks: list[dict]) -> list[dict]:
+    """Drop the journal's announcement that follows an article.
+
+    The journal prints its notices for a convention on the same page as
+    the article that ends there. The notice is set in headings and
+    short lines, it comes after the article's prose has finished, and
+    it is not the article's.
+    """
+    last_prose = None
+    for index, block in enumerate(blocks):
+        if block.get("class") != "body":
+            continue
+        if _ends_a_sentence(block.get("text", "")):
+            last_prose = index
+    if last_prose is None or last_prose == len(blocks) - 1:
+        return blocks
+    trailing = blocks[last_prose + 1 :]
+    if sum(len(block.get("text", "")) for block in trailing) > 600:
+        return blocks
+    if not any(block.get("class") == "heading" for block in trailing):
+        return blocks
+    return blocks[: last_prose + 1]
+
+
 def _download(url: str, dest: Path) -> bool:
     if dest.exists() and dest.stat().st_size > 0:
         return True
@@ -1124,13 +1304,42 @@ def extract(article: dict, force: bool = False) -> dict:
     if isinstance(issue_number, int):
         issue_pages = _issue_pages(issue_number, force=force)
     numbers = _match_issue_pages(pages, issue_pages)
+    issue_by_number = {page["number"]: page for page in issue_pages}
     for page, number in zip(pages, numbers):
         page["number"] = number or page.get("pdf_page", 0)
         page["folio"] = page.get("folio")
+        # The article's own PDF is a re-render and it drops the note
+        # that says where the article resumes; the issue's page has it.
+        if not page.get("cues"):
+            source = issue_by_number.get(page["number"])
+            if source is not None:
+                page["cues"] = list(source.get("cues", []))
 
     # Trim the pages to the blocks that belong to this article.
-    issue_by_number = {page["number"]: page for page in issue_pages}
     trimmed, notes = ownership.trim_article(pages, title, issue_by_number)
+
+    # The article's own PDF is the article; the issue's page may carry
+    # other matter beside it — a notice of a convention, a letter to the
+    # editor. A block whose words the article's own PDF does not carry
+    # is not the article's.
+    article_words = {
+        page["number"]: _word_set(page_text_of(page))
+        for page in pages
+        if page.get("number")
+    }
+    trimmed = [
+        {**page, "blocks": _blocks_of_the_article(page, article_words)}
+        for page in trimmed
+    ]
+
+    # The journal's notices for a convention are printed on the page
+    # the article ends on. They are not the article's.
+    if trimmed:
+        last = trimmed[-1]
+        trimmed[-1] = {
+            **last,
+            "blocks": _drop_the_trailing_notice(last.get("blocks", [])),
+        }
 
     # The article's own title box is page furniture: the site supplies
     # the title.

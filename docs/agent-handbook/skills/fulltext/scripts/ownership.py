@@ -57,19 +57,23 @@ from typing import Iterable
 # shortens the word in the later issues — "[Cont. from page 35]" — so
 # the spelling varies and the pattern has to be tolerant of it.
 CONTINUED_HEADING_RE = re.compile(
-    r"\[\s*Cont(?:inued|inue|\.|'d|d)?\.?\s*from\s+(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    r"[\[(]\s*Cont(?:inued|inue|\.|'d|d)?\.?\s*from\s+(?:page\s+|p\.?\s*)?(\d+)\s*[\])]?",
     re.IGNORECASE,
 )
 
 # A note at the foot of an article's last page saying where it resumes.
 CONTINUED_CUE_RE = re.compile(
-    r"\[\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
-    r"(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    r"[\[(]\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
+    r"(?:page\s+|p\.?\s*)?(\d+)\s*[\])]?",
     re.IGNORECASE,
 )
 
 # A note at the foot of an article's last page in a different wording.
-TO_BE_CONTINUED_RE = re.compile(r"\[To be continued\]", re.IGNORECASE)
+TO_BE_CONTINUED_RE = re.compile(r"[\[(]To be continued[\])]", re.IGNORECASE)
+
+# How well a continued heading has to name the article before it is
+# taken for the article's own text, when there is no cue to go by.
+HEADING_MATCH = 0.3
 
 # The words of a title, for matching a heading against an article title.
 _WORD_RE = re.compile(r"[a-z0-9']+")
@@ -200,6 +204,44 @@ def _cue(pages: list[dict], own: Iterable[int]) -> tuple[int, int] | None:
     return None
 
 
+def _owner_segment_index(
+    page: dict,
+    cue_page_number: int | None,
+    title: str,
+) -> int | None:
+    """Which segment of a page carries the article's own text.
+
+    The page may carry one or more continued headings. The one that names
+    the article's own last page is the article's; failing that, the one
+    whose title matches the article's title best is.
+    """
+    best: tuple[float, int] | None = None
+    for index, (heading, _) in enumerate(segments(page)):
+        if heading is None:
+            continue
+        match = CONTINUED_HEADING_RE.search(heading.get("text", ""))
+        if not match:
+            continue
+        source_page = int(match.group(1))
+        if cue_page_number is not None:
+            # The article resumes from a page it names; a heading that
+            # names another page belongs to another article, however
+            # much its title resembles this one's.
+            if source_page != cue_page_number:
+                continue
+            score = 10.0 + heading_match_score(heading.get("text", ""), title)
+        else:
+            # No cue to go by: the heading has to name the article.
+            score = heading_match_score(heading.get("text", ""), title)
+            if score < HEADING_MATCH:
+                continue
+        if best is None or score > best[0]:
+            best = (score, index)
+    if best is None:
+        return None
+    return best[1]
+
+
 def _continuation_owner(
     page: dict,
     cue_page_number: int | None,
@@ -211,23 +253,10 @@ def _continuation_owner(
     the article's own last page is the article's; failing that, the one
     whose title matches the article's title best is.
     """
-    best: tuple[float, int, tuple[dict | None, list[dict]]] | None = None
-    for heading, blocks in segments(page):
-        if heading is None:
-            continue
-        match = CONTINUED_HEADING_RE.search(heading.get("text", ""))
-        if not match:
-            continue
-        source_page = int(match.group(1))
-        score = heading_match_score(heading.get("text", ""), title)
-        if cue_page_number is not None and source_page == cue_page_number:
-            score += 10.0
-        candidate = (score, source_page, (heading, blocks))
-        if best is None or candidate[0] > best[0]:
-            best = candidate
-    if best is None or best[0] <= 0:
+    index = _owner_segment_index(page, cue_page_number, title)
+    if index is None:
         return None
-    return best[2]
+    return segments(page)[index]
 
 
 def _without_heading(blocks: list[dict]) -> list[dict]:
@@ -267,6 +296,27 @@ def trim_article(
     for index, page in enumerate(pages):
         number = page.get("number") or 0
 
+        if index in chain:
+            # The article's own page. The text before the first
+            # continued heading is the article's; the rest belongs to
+            # the article that resumes there. But when the article
+            # resumes on this very page — the journal prints its
+            # continuation under a heading that names it — that
+            # segment is the article's own.
+            page_segments = segments(page)
+            head, first = page_segments[0]
+            kept = first
+            if len(page_segments) > 1:
+                owner_index = _owner_segment_index(
+                    page, cue_page_number, title
+                )
+                if owner_index is not None and owner_index > 0:
+                    kept = page_segments[owner_index][1]
+                    notes.append(f"page {number}: own continuation segment")
+            trimmed.append({**page, "blocks": list(kept)})
+            notes.append(f"page {number}: own page")
+            continue
+
         if cue_target is not None and number == cue_target:
             # A page the article resumes on. It is shared with other
             # articles, and the article's own text is the segment under
@@ -278,15 +328,6 @@ def trim_article(
             heading, kept = owner
             trimmed.append({**page, "blocks": _without_heading(kept), "_continuation": True})
             notes.append(f"page {number}: continuation segment kept")
-            continue
-
-        if index in chain:
-            # The article's own page. The text before the first
-            # continued heading is the article's; the rest belongs to
-            # the article that resumes there.
-            head, first = segments(page)[0]
-            trimmed.append({**page, "blocks": list(first)})
-            notes.append(f"page {number}: own page")
             continue
 
         notes.append(f"page {number}: not this article's page — dropped")

@@ -230,11 +230,21 @@ def run_article(slug: str, dry_run: bool = False) -> dict:
         # through the source and stops early (measured 2026-12-06: 1436
         # characters of a 4334-character slice, every attempt). With the
         # instruction last the same slice transcribes in full.
+        #
+        # The instruction also says that the text may begin in the
+        # middle of a sentence. A page that carries on from the page
+        # before it begins with the tail of a sentence, and the model
+        # treats those words as already transcribed and begins at the
+        # first sentence that stands whole (measured 2026-12-13: page 24
+        # of "The Inspiration of Scripture" lost its first paragraph,
+        # every attempt).
         chunks.append(
             "\n\n".join(prompt_parts)
-            + "\n\nBegin at the very first word of the first page above and "
-            "transcribe every word through to the last word of the last "
-            "page."
+            + "\n\nTranscribe the text above exactly, from its very first "
+            "word to its very last word. The text may begin in the middle "
+            "of a sentence, because the sentence began on an earlier page; "
+            "transcribe those words as they stand, and do not leave "
+            "anything out."
         )
 
     if dry_run:

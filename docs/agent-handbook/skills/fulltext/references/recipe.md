@@ -108,6 +108,21 @@ the source and stops early. Measured on the same 2-page slice
 | Instruction in the system prompt | 1385 |
 | **Instruction after the text** | **4334** |
 
+**The instruction also says that the text may begin in the middle of a
+sentence.** A page that carries on from the page before it begins with
+the tail of a sentence, and the model reads those words as words it has
+already transcribed and begins at the first sentence that stands whole.
+Measured on page 24 of "The Inspiration of Scripture" (2026-12-13): the
+model returned 433 of 1030 characters, every attempt, and the article's
+conclusion lost its first paragraph. With the sentence named in the
+instruction the same page returned 986 of 1030 characters. The
+instruction is now:
+
+> Transcribe the text above exactly, from its very first word to its
+> very last word. The text may begin in the middle of a sentence, because
+> the sentence began on an earlier page; transcribe those words as they
+> stand, and do not leave anything out.
+
 **`gpt-4o` is the model.** `gpt-4.1` was measured dropping a third of the
 source on the same slice while still reporting `finish_reason: stop`
 (622 completion tokens against gpt-4o's 1245). `gpt-5-mini` is not
