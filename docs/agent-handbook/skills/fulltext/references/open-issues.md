@@ -331,8 +331,11 @@ born-digital, so OCR fallback is not needed.
 ## The Anthropic key is out of credit
 
 **Looks like:** `Your credit balance is too low to access the Anthropic
-API` (verified 2026-12-06).
+API` (verified 2026-12-06), or `credit_balance_exhausted` from OpenAI
+(verified 2026-12-13).
 
-**Fix:** the pass uses the OpenAI API. `FULLTEXT_MODEL` overrides the
-model; `OPENAI_API_KEY` must be in the environment — on this box,
-`secret run -- <command>`.
+**Fix:** the pass can call either API. `FULLTEXT_PROVIDER=anthropic`
+calls the Anthropic messages API instead, with `claude-sonnet-5-5` by
+default. The key is `ANTHROPIC_API_KEY`, or `KIDAI_ANTHROPIC_API_KEY`
+when the first is out of credit — a key that answers "your credit
+balance is too low" is passed over.

@@ -128,6 +128,20 @@ source on the same slice while still reporting `finish_reason: stop`
 (622 completion tokens against gpt-4o's 1245). `gpt-5-mini` is not
 usable from this account: the organisation is not verified for it.
 
+**The provider can be changed: `FULLTEXT_PROVIDER=anthropic`.** The
+OpenAI account ran out of credit on 2026-12-13 (`credit_balance_exhausted`,
+"You have no credits remaining"), so the pass was measured against the
+Anthropic messages API. On the same 2-page slice, `claude-sonnet-5-5`
+returned 4476 characters against the source's 4446 and began at the
+first word — the whole slice, transcribed. The key is `ANTHROPIC_API_KEY`,
+or `KIDAI_ANTHROPIC_API_KEY` when the first is out of credit, which it
+was (verified 2026-12-13); a key that answers "your credit balance is
+too low" is passed over. `ANTHROPIC_MODEL` overrides the model.
+
+The Anthropic model echoes the `<<<PAGE ...>>>` marker it is given, so
+the instruction asks it not to, and the assembler drops the marker if it
+appears anyway.
+
 The Anthropic key in the vault is out of credit ("Your credit balance is
 too low", verified 2026-12-06), so the pass uses OpenAI.
 

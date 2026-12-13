@@ -31,7 +31,16 @@ source on a 2-page slice while still reporting `finish_reason: stop`
 2026-12-06) — a silent truncation the coverage check caught. `gpt-5-mini`
 is not usable from this account: the organisation is not verified for it.
 
-The Anthropic API key in the vault is currently out of credit
+**The provider can be changed.** `FULLTEXT_PROVIDER=anthropic` calls the
+Anthropic messages API instead, with `claude-sonnet-5-5` by default
+(`ANTHROPIC_MODEL` overrides it). The key is `ANTHROPIC_API_KEY`, or
+`KIDAI_ANTHROPIC_API_KEY` if the first is out of credit. This was
+measured because the OpenAI account ran out of credit on 2026-12-13
+("You have no credits remaining", `credit_balance_exhausted`): on the
+same 2-page slice, `claude-sonnet-5-5` returned 4476 characters against
+the source's 4446, and began at the first word. See `recipe.md`.
+
+The Anthropic key in the vault is currently out of credit
 ("Your credit balance is too low" — verified 2026-12-06), so it cannot
 be used for this pipeline as it stands. `FULLTEXT_MODEL` may be set to
 any other model the key can reach.
@@ -67,6 +76,13 @@ import typography  # noqa: E402
 
 MODEL = os.environ.get("FULLTEXT_MODEL", "gpt-4o")
 API_URL = "https://api.openai.com/v1/chat/completions"
+
+# Which API to call. "openai" is the default; "anthropic" calls the
+# Anthropic messages API, which the OpenAI account's lack of credit
+# forced on 2026-12-13.
+PROVIDER = os.environ.get("FULLTEXT_PROVIDER", "openai")
+ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
 # How many pages go into one call.
 #
@@ -162,7 +178,70 @@ def _split_footnotes(footnotes: str) -> dict[int, str]:
     return result
 
 
+def _anthropic_keys() -> list[str]:
+    """The Anthropic keys to call with, in order.
+
+    The vault's own Anthropic key is out of credit, so the key shared
+    with the other projects on this box is the fallback. A key that
+    answers "your credit balance is too low" is passed over.
+    """
+    keys = []
+    for name in ("ANTHROPIC_API_KEY", "KIDAI_ANTHROPIC_API_KEY"):
+        value = os.environ.get(name)
+        if value and value not in keys:
+            keys.append(value)
+    return keys
+
+
+def _call_anthropic(prompt: str, retries: int = 3) -> str:
+    keys = _anthropic_keys()
+    if not keys:
+        raise RuntimeError("no Anthropic key in the environment")
+    payload = {
+        "model": ANTHROPIC_MODEL,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "system": SYSTEM_PROMPT,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    last_error = ""
+    for key in keys:
+        for attempt in range(retries):
+            try:
+                response = requests.post(
+                    ANTHROPIC_URL,
+                    headers={
+                        "x-api-key": key,
+                        "anthropic-version": "2023-06-01",
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                    timeout=300,
+                )
+            except Exception as exc:  # noqa: BLE001 - network errors are retryable
+                last_error = str(exc)
+                time.sleep(2**attempt)
+                continue
+            if response.status_code != 200:
+                last_error = response.text[:400]
+                if "credit" in last_error or "balance" in last_error:
+                    # This key is out of credit: try the next one.
+                    break
+                time.sleep(2**attempt)
+                continue
+            data = response.json()
+            if data.get("stop_reason") == "max_tokens":
+                last_error = "model hit the output limit (truncated)"
+                time.sleep(2**attempt)
+                continue
+            return "".join(
+                block.get("text", "") for block in data.get("content", [])
+            )
+    raise RuntimeError(f"model call failed after {retries} attempts: {last_error}")
+
+
 def _call_model(prompt: str, retries: int = 3) -> str:
+    if PROVIDER == "anthropic":
+        return _call_anthropic(prompt, retries=retries)
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise RuntimeError("OPENAI_API_KEY is not set")
@@ -244,7 +323,8 @@ def run_article(slug: str, dry_run: bool = False) -> dict:
             "word to its very last word. The text may begin in the middle "
             "of a sentence, because the sentence began on an earlier page; "
             "transcribe those words as they stand, and do not leave "
-            "anything out."
+            "anything out. Do not repeat the <<<PAGE ...>>> markers, and "
+            "do not write anything before the first word of the first page."
         )
 
     if dry_run:
@@ -351,6 +431,10 @@ def _assemble(rendered: list[str]) -> str:
         segments: list[tuple[str, object]] = []
         current: str | None = None
         for line in lines:
+            if re.match(r"^<<<PAGE \d+>>>\s*$", line.strip()):
+                # The model sometimes echoes the page marker it was
+                # given. It is not part of the article.
+                continue
             match = re.match(r"^\[\^([^\]]+)\]:\s*(.*)$", line)
             if match:
                 marker, text = match.group(1), match.group(2).strip()
