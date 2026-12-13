@@ -423,11 +423,23 @@ def _split_lanes(block: Block) -> list[Block]:
     if not left_words or not right_words:
         return [block]
 
-    # The gutter is the right column's left edge. The right lane's
-    # lines start at the column's margin, some of them indented, so
-    # the edge is the smallest of them.
-    right_edge = min(word["x0"] for word in right_words)
-    gutter = right_edge - 8.0
+    # The gutter is the right column's left edge. The right lane holds
+    # the column's lines and, now and then, a line of the left column
+    # that is set further in; the edge is the largest cluster of the
+    # lane's left edges, not the smallest.
+    right_edges = sorted(line["x0"] for line in lanes[1])
+    cluster = [right_edges[0]]
+    largest = cluster
+    for edge in right_edges[1:]:
+        if edge - cluster[-1] <= 20:
+            cluster.append(edge)
+            continue
+        if len(cluster) > len(largest):
+            largest = cluster
+        cluster = [edge]
+    if len(cluster) > len(largest):
+        largest = cluster
+    gutter = largest[0] - 8.0
 
     left_lines: list[dict] = []
     right_lines: list[dict] = []
