@@ -510,9 +510,17 @@ def _balanced(
 
     # The gutter is a gutter: the measure on one side ends at it. The
     # side headings of a single-column page stand in the margin, a long
-    # way from the prose they label, and they are not a column.
+    # way from the prose they label, and they are not a column. The
+    # measure is taken from the words that begin on that side: the tail
+    # of a hyphenated word hangs across the gutter and ends in the
+    # column it belongs to.
     left_edge = max(
-        (word["x1"] for line in left_lines for word in line["words"]),
+        (
+            word["x1"]
+            for line in left_lines
+            for word in line["words"]
+            if word["x0"] <= gutter
+        ),
         default=0.0,
     )
     if abs(gutter - left_edge) > 30:
@@ -525,24 +533,58 @@ def _balanced(
         (word["x0"] for line in left_lines for word in line["words"]),
         default=0.0,
     )
-    left_max = max(
-        (word["x1"] for line in left_lines for word in line["words"]),
-        default=0.0,
-    )
+    left_max = left_edge
     right_min = min(
-        (word["x0"] for line in right_lines for word in line["words"]),
+        (
+            word["x0"]
+            for line in right_lines
+            for word in line["words"]
+            if word["x0"] > gutter
+        ),
         default=0.0,
     )
     right_max = max(
         (word["x1"] for line in right_lines for word in line["words"]),
         default=0.0,
     )
-    if left_max > right_min + 10 or right_max < left_min - 10:
+    if not right_min or left_max > right_min + 10 or right_max < left_min - 10:
+        return False
+
+    # Each column has its own margin: the lines of a lane begin at that
+    # lane's margin, again and again. A lane whose lines begin here and
+    # there is not a column — it is the tail of a line, cut at an
+    # arbitrary point.
+    if min(_margin_score(left_lines), _margin_score(right_lines)) < 0.55:
+        return False
+
+    # The second column's margin is to the right of the first's. A lane
+    # that begins further left than the other is not a column: it is the
+    # rest of a line whose first words have been taken away.
+    left_margin = min(
+        (word["x0"] for line in left_lines for word in line["words"]),
+        default=0.0,
+    )
+    right_margin = min(
+        (word["x0"] for line in right_lines for word in line["words"]),
+        default=0.0,
+    )
+    if right_margin < left_margin + 20:
         return False
 
     return _side_by_side(left_lines, right_lines) and _side_by_side(
         right_lines, left_lines
     )
+
+
+def _margin_score(lines: list[dict]) -> float:
+    """The share of a lane's lines that begin at the lane's margin."""
+    starts = [
+        line["words"][0]["x0"] for line in lines if line.get("words")
+    ]
+    if not starts:
+        return 0.0
+    margin = min(starts)
+    return sum(1 for start in starts if start <= margin + 6) / len(starts)
 
 
 def _measure_width(lines: list[dict]) -> float:
