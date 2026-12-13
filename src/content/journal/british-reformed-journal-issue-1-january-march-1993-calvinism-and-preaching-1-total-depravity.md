@@ -14,7 +14,9 @@ A "Calvinist" is one who maintains the truths of the Reformed faith as summarise
 
 ## Total Depravity and the Reformed Confessions
 
-Total depravity is an essential part of the Reformed faith and it is clearly taught in our confessions. The Heidelberg Catechism states that "our nature is so corrupt, that we are all conceived and born in sin," and that we are "so corrupt that we are wholly incapable of any good, and inclined to all wickedness" (Q 7,8). Man’s will is active and free to desire, but it is able to desire only evil. The Belgic Confession declares that:
+Total depravity is an essential part of the Reformed faith and it is clearly taught in our confessions. The Heidelberg Catechism states that "our nature is so corrupt, that we are all conceived and born in sin," and that we are "so corrupt that we are wholly
+
+incapable of any good, and inclined to all wickedness" (Q 7,8). Man’s will is active and free to desire, but it is able to desire only evil. The Belgic Confession declares that:
 
 "... through the disobedience of Adam original sin is extended to all mankind; which is a corruption of the whole nature, and an hereditary disease, wherewith infants themselves are infected even in their mother's womb, and which produceth in man all sorts of sin, being in him as a root thereof; and therefore is so vile and abominable in the sight of God, that it is sufficient to condemn all mankind." [Article 15.]
 
