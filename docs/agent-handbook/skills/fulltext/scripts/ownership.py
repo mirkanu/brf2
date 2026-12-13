@@ -53,11 +53,20 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-# A heading that announces the continuation of an article.
-CONTINUED_HEADING_RE = re.compile(r"\[Continued from page (\d+)\]", re.IGNORECASE)
+# A heading that announces the continuation of an article. The journal
+# shortens the word in the later issues — "[Cont. from page 35]" — so
+# the spelling varies and the pattern has to be tolerant of it.
+CONTINUED_HEADING_RE = re.compile(
+    r"\[\s*Cont(?:inued|inue|\.|'d|d)?\.?\s*from\s+(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    re.IGNORECASE,
+)
 
 # A note at the foot of an article's last page saying where it resumes.
-CONTINUED_CUE_RE = re.compile(r"\[Continued on page (\d+)\]", re.IGNORECASE)
+CONTINUED_CUE_RE = re.compile(
+    r"\[\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
+    r"(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    re.IGNORECASE,
+)
 
 # A note at the foot of an article's last page in a different wording.
 TO_BE_CONTINUED_RE = re.compile(r"\[To be continued\]", re.IGNORECASE)
@@ -91,6 +100,45 @@ def page_text(page: dict) -> str:
     return "\n".join(block.get("text", "") for block in page.get("blocks", []))
 
 
+def _split_blocks(blocks: list[dict]) -> list[dict]:
+    """Split the blocks at a continued heading that shares a block.
+
+    In the later issues the continued heading is set in the body's own
+    type and runs on into the paragraph it introduces, so the heading
+    and the prose under it are one block in the PDF's text layer. The
+    block is cut at the line where the heading is.
+    """
+    out: list[dict] = []
+    for block in blocks:
+        lines = block.get("lines", [])
+        index = None
+        for position, line in enumerate(lines):
+            if CONTINUED_HEADING_RE.search(line["text"]):
+                index = position
+                break
+        if index is None:
+            out.append(block)
+            continue
+        head_lines = lines[: index + 1]
+        tail_lines = lines[index + 1 :]
+        out.append(
+            {
+                **block,
+                "text": "\n".join(line["text"] for line in head_lines),
+                "lines": head_lines,
+            }
+        )
+        if tail_lines:
+            out.append(
+                {
+                    **block,
+                    "text": "\n".join(line["text"] for line in tail_lines),
+                    "lines": tail_lines,
+                }
+            )
+    return out
+
+
 def segments(page: dict) -> list[tuple[dict | None, list[dict]]]:
     """Split a page's blocks into segments at the continued headings.
 
@@ -100,7 +148,7 @@ def segments(page: dict) -> list[tuple[dict | None, list[dict]]]:
     result: list[tuple[dict | None, list[dict]]] = []
     current_heading: dict | None = None
     current: list[dict] = []
-    for block in page.get("blocks", []):
+    for block in _split_blocks(page.get("blocks", [])):
         text = block.get("text", "")
         if CONTINUED_HEADING_RE.search(text):
             result.append((current_heading, current))
@@ -228,7 +276,7 @@ def trim_article(
                 notes.append(f"page {number}: continuation found no owner")
                 continue
             heading, kept = owner
-            trimmed.append({**page, "blocks": _without_heading(kept)})
+            trimmed.append({**page, "blocks": _without_heading(kept), "_continuation": True})
             notes.append(f"page {number}: continuation segment kept")
             continue
 
@@ -254,11 +302,22 @@ def trim_article(
                 if owner is not None:
                     heading, kept = owner
                     trimmed.append(
-                        {**page, "blocks": _without_heading(kept)}
+                        {
+                            **page,
+                            "blocks": _without_heading(kept),
+                            "_continuation": True,
+                        }
                     )
                     notes.append(
                         f"page {cue_target}: continuation taken from the issue PDF"
                     )
 
-    trimmed.sort(key=lambda page: page.get("number") or 0)
+    # The reading order: the article's own pages in order, then the
+    # continuation page, wherever in the journal it falls.
+    trimmed.sort(
+        key=lambda page: (
+            1 if page.get("_continuation") else 0,
+            page.get("number") or 0,
+        )
+    )
     return [page for page in trimmed if page.get("blocks")], notes

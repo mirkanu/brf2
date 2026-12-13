@@ -56,6 +56,34 @@ HYPHEN_BREAK_RE = re.compile(r"([A-Za-z\u00c0-\u024f])[-‐‑]\s*\n\s*")
 # A superscript marker rendered as its own word.
 MARKER_RE = re.compile(r"(?<![\w.])([^\s]{1,12})(?=\s|$)")
 
+# The section of notes at the foot of an article: the article's
+# footnotes, printed as a list.
+NOTES_HEADING_RE = re.compile(r"^#{0,6}\s*(?:notes|footnotes)\s*$", re.IGNORECASE)
+
+# One entry of that list: "1. The text of the note."
+NOTE_ENTRY_RE = re.compile(r"^\s*(\d{1,3})[.)]\s+(.*)$")
+
+
+def _note_definitions(text: str) -> list[str]:
+    """Render a list of notes as `[^N]: text` definitions."""
+    definitions: list[str] = []
+    current: str | None = None
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        match = NOTE_ENTRY_RE.match(stripped)
+        if match:
+            current = f"[^{match.group(1)}]: {match.group(2).strip()}"
+            definitions.append(current)
+            continue
+        if current is not None:
+            # The note carries on to the next line.
+            definitions[-1] += " " + stripped
+            continue
+        current = None
+    return definitions
+
 
 def _dehyphenate(text: str) -> str:
     """Rejoin words that were hyphenated across a line break."""
@@ -149,6 +177,7 @@ def normalize_article(slug: str) -> dict:
 
     body_pages: list[str] = []
     footnote_pages: list[str] = []
+    in_notes = False
 
     for page_path in sorted(raw_dir.glob("p*.json")):
         page = json.loads(page_path.read_text(encoding="utf-8"))
@@ -172,14 +201,37 @@ def normalize_article(slug: str) -> dict:
 
         body = "\n\n".join(part for part in body_parts if part)
         body = _dehyphenate(body)
-        body_pages.append(f"<<<PAGE {number}>>>\n{body}\n")
 
-        if footnotes:
-            joined = "\n\n".join(footnotes)
-            joined = _footnote_definitions(joined, number)
-            footnote_pages.append(
-                f"<<<FOOTNOTES PAGE {number}>>>\n{joined}\n"
-            )
+        # A section of notes at the foot of the article is the article's
+        # footnotes, printed as a list rather than at the foot of the
+        # page they belong to. They are moved to the definitions, where
+        # the markers in the prose can find them.
+        parts = body.split("\n\n")
+        notes_index = None
+        for index, part in enumerate(parts):
+            if NOTES_HEADING_RE.match(part.strip()):
+                notes_index = index
+                break
+        if notes_index is not None:
+            prose = "\n\n".join(parts[:notes_index])
+            notes = "\n\n".join(parts[notes_index + 1 :])
+            in_notes = True
+        elif in_notes:
+            prose = ""
+            notes = body
+        else:
+            prose = body
+            notes = ""
+
+        if prose:
+            body_pages.append(f"<<<PAGE {number}>>>\n{prose}\n")
+
+        if notes:
+            definitions = _note_definitions(notes)
+            if definitions:
+                footnote_pages.append(
+                    f"<<<FOOTNOTES PAGE {number}>>>\n" + "\n".join(definitions) + "\n"
+                )
 
     out_dir = NORM_ROOT / issue_dir
     out_dir.mkdir(parents=True, exist_ok=True)

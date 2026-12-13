@@ -120,12 +120,17 @@ HEADING_MAX_CHARS = 200
 FOOTNOTE_BAND = 0.70
 
 # The notes the journal prints to say where an article resumes. They are
-# furniture, not prose.
-CONTINUED_CUE_RE = re.compile(r"\[Continued on page (\d+)\]", re.IGNORECASE)
+# furniture, not prose. The word is shortened in the later issues —
+# "[Cont. on page 37]" — so the pattern is tolerant of the spelling.
+CONTINUED_CUE_RE = re.compile(
+    r"\[\s*(?:To be\s+)?Cont(?:inued|inue|\.|'d|d)?\.?\s*(?:on|over)\s+"
+    r"(?:page\s+|p\.?\s*)?(\d+)\s*\]?",
+    re.IGNORECASE,
+)
 
 FURNITURE_LINE_RES = (
     re.compile(r"^\s*\[Continued on page \d+\]\s*$", re.IGNORECASE),
-    re.compile(r"^\s*\[To be continued\]\s*$", re.IGNORECASE),
+    re.compile(r"^\s*\[To be cont[a-z]*\]\s*$", re.IGNORECASE),
     re.compile(r"^\s*\[Continued overleaf\]\s*$", re.IGNORECASE),
 )
 
@@ -158,6 +163,7 @@ class Block:
                         "text": text,
                         "height": float(word.get("yMax")) - float(word.get("yMin")),
                         "x0": float(word.get("xMin")),
+                        "x1": float(word.get("xMax")),
                         "y0": float(word.get("yMin")),
                     }
                 )
@@ -256,43 +262,28 @@ def _body_median_height(page: dict) -> float:
     return max(counter.items(), key=lambda item: (item[1], -item[0]))[0]
 
 
-def _detect_columns(pages: list[dict], body_height: float) -> list[tuple[float, float]]:
-    """Return the x-ranges of the text columns, decided document-wide.
-
-    A two-column page has two clusters of blocks that do not overlap
-    horizontally, each carrying several blocks, running down the page side
-    by side. A single-column page has one cluster.
-
-    The decision is made across the whole document rather than page by
-    page. A correspondence page can carry only one block in its left
-    column, and the running head and folio bridge the gutter — a
-    page-by-page test sees one column where there are two.
-
-    The test is deliberately strict. A heading is narrower than the body
-    prose around it, and a full-width title is wider, so naive
-    centre-splitting mistakes both for columns.
-    """
+def _candidate_blocks(page: dict, body_height: float) -> list[Block]:
+    """The blocks of a page that could carry body prose."""
+    height = page["height"]
     candidates: list[Block] = []
-    for page in pages:
-        height = page["height"]
-        for block in page["blocks"]:
-            # Skip the page furniture: the running head and the folio.
-            if block.y1 <= height * HEAD_BAND or block.y0 >= height * FOLIO_BAND:
-                continue
-            if block.median_height < body_height * 0.9:
-                continue
-            # Skip short blocks: a salutation or a signature is narrow
-            # enough to look like a column on its own.
-            if len(block.text) < 24:
-                continue
-            candidates.append(block)
+    for block in page["blocks"]:
+        # Skip the page furniture: the running head and the folio.
+        if block.y1 <= height * HEAD_BAND or block.y0 >= height * FOLIO_BAND:
+            continue
+        if block.median_height < body_height * 0.9:
+            continue
+        # Skip short blocks: a salutation or a signature is narrow
+        # enough to look like a column on its own.
+        if len(block.text) < 24:
+            continue
+        candidates.append(block)
+    return candidates
 
-    if len(candidates) < 6:
-        return [(0.0, pages[0]["width"])]
 
-    # Cluster the blocks by horizontal overlap.
+def _cluster(blocks: list[Block]) -> list[list[Block]]:
+    """Group blocks by horizontal overlap."""
     clusters: list[list[Block]] = []
-    for block in sorted(candidates, key=lambda b: b.x0):
+    for block in sorted(blocks, key=lambda b: b.x0):
         placed = False
         for cluster in clusters:
             if any(
@@ -303,20 +294,237 @@ def _detect_columns(pages: list[dict], body_height: float) -> list[tuple[float, 
                 break
         if not placed:
             clusters.append([block])
+    return clusters
 
+
+def _gutter_of(clusters: list[list[Block]]) -> float | None:
+    """The x of the gutter between two clusters, if they are two columns.
+
+    The test is deliberately strict. A heading is narrower than the body
+    prose around it, and a full-width title is wider, so naive
+    centre-splitting mistakes both for columns.
+    """
     if len(clusters) != 2:
-        return [(0.0, pages[0]["width"])]
-
-    clusters.sort(key=lambda c: min(b.x0 for b in c))
+        return None
     left, right = clusters
-
-    # The columns must not overlap horizontally.
     left_edge = max(b.x1 for b in left)
     right_edge = min(b.x0 for b in right)
     if left_edge >= right_edge - 2:
-        return [(0.0, pages[0]["width"])]
+        return None
+    return right_edge
 
-    return [(0.0, right_edge), (right_edge, pages[0]["width"])]
+
+def _detect_gutters(pages: list[dict], body_height: float) -> list[float]:
+    """The gutters of the document's two-column pages.
+
+    A two-column page has two clusters of blocks that do not overlap
+    horizontally, each carrying several blocks, running down the page
+    side by side. A single-column page has one cluster.
+
+    The decision is made across the whole document rather than page by
+    page, because a page can carry only one block in its left column —
+    the running head and the folio bridge the gutter, and a page-by-page
+    test sees one column where there are two. The gutters found this way
+    are then used on the pages the per-page test is not sure about.
+    """
+    gutters: list[float] = []
+    for page in pages:
+        candidates = _candidate_blocks(page, body_height)
+        if len(candidates) < 6:
+            continue
+        clusters = _cluster(candidates)
+        if len(clusters) != 2:
+            continue
+        if min(len(cluster) for cluster in clusters) < 3:
+            continue
+        gutter = _gutter_of(clusters)
+        if gutter is not None:
+            gutters.append(gutter)
+    return gutters
+
+
+def _page_columns(
+    page: dict, body_height: float, gutters: list[float]
+) -> list[tuple[float, float]]:
+    """The x-ranges of the text columns on one page.
+
+    The page decides for itself: two clusters of blocks that do not
+    overlap horizontally, each carrying at least two blocks, is two
+    columns. Failing that, the document's gutters are tried: a page
+    that carries blocks wholly to the left of a gutter and none across
+    it is two columns on that gutter.
+    """
+    width = page["width"]
+    candidates = _candidate_blocks(page, body_height)
+    clusters = _cluster(candidates) if candidates else []
+    if len(clusters) == 2 and min(len(cluster) for cluster in clusters) >= 2:
+        gutter = _gutter_of(clusters)
+        if gutter is not None:
+            return [(0.0, gutter), (gutter, width)]
+
+    for gutter in gutters:
+        left = [b for b in candidates if b.x1 <= gutter + 2]
+        right = [b for b in candidates if b.x0 >= gutter - 2]
+        across = [
+            b for b in candidates if b.x0 < gutter - 2 and b.x1 > gutter + 2
+        ]
+        if left and right and not across:
+            return [(0.0, gutter), (gutter, width)]
+
+    return [(0.0, width)]
+
+
+# The distance, in points, that separates two columns' left edges. An
+# indent is a few points in from the margin, and a line of the right
+# column can start further in than the first, so the lanes are split on
+# a gap this wide rather than on a fixed tolerance.
+LANE_GAP = 60.0
+
+# A block is split into lanes only when each lane carries several lines:
+# a single indented line is not a column.
+LANE_MIN_LINES = 3
+
+
+def _split_lanes(block: Block) -> list[Block]:
+    """Split a block whose lines come from two columns.
+
+    `pdftotext -bbox-layout` sometimes gathers the two columns of a
+    page into one block, because the lines are close enough together.
+    The block's text then interleaves: the left column's first line,
+    the right column's first line, the left column's second line, and
+    so on.
+
+    The lanes are decided by the lines' left edges. A block whose lines
+    all share one edge is left alone, and so is one where a lane holds
+    only a line or two — an indented first line is not a column.
+
+    Where a line of the left column and a line of the right column sit
+    at the same height, the PDF's text layer joins them into one line.
+    Such a line is cut at the gutter: the words to the left of it are
+    the left column's and the words to the right are the right
+    column's.
+    """
+    lines = block.lines
+    if len(lines) < LANE_MIN_LINES * 2:
+        return [block]
+
+    lanes: list[list[dict]] = []
+    for line in sorted(lines, key=lambda l: l["x0"]):
+        if lanes and line["x0"] - lanes[-1][-1]["x0"] <= LANE_GAP:
+            lanes[-1].append(line)
+            continue
+        lanes.append([line])
+
+    if len(lanes) < 2 or min(len(lane) for lane in lanes) < LANE_MIN_LINES:
+        return [block]
+
+    left_words = [word for line in lanes[0] for word in line.get("words", [])]
+    right_words = [word for line in lanes[1] for word in line.get("words", [])]
+    if not left_words or not right_words:
+        return [block]
+
+    # The gutter is the right column's left edge. The right lane's
+    # lines start at the column's margin, some of them indented, so
+    # the edge is the smallest of them.
+    right_edge = min(word["x0"] for word in right_words)
+    gutter = right_edge - 8.0
+
+    left_lines: list[dict] = []
+    right_lines: list[dict] = []
+    for line in lines:
+        words = line.get("words", [])
+        left = [word for word in words if word["x0"] < gutter]
+        right = [word for word in words if word["x0"] >= gutter]
+        if left:
+            left_lines.append(
+                {**line, "text": " ".join(w["text"] for w in left), "words": left}
+            )
+        if right:
+            right_lines.append(
+                {**line, "text": " ".join(w["text"] for w in right), "words": right}
+            )
+
+    if len(left_lines) < LANE_MIN_LINES or len(right_lines) < LANE_MIN_LINES:
+        return [block]
+
+    out: list[Block] = []
+    region = f"{id(block)}"
+    for number, lane_lines in enumerate((left_lines, right_lines)):
+        new_block = _rebuild_block(Block.__new__(Block), lane_lines)
+        new_block._class = getattr(block, "_class", "body")  # type: ignore[attr-defined]
+        new_block._lane = number  # type: ignore[attr-defined]
+        new_block._region = region  # type: ignore[attr-defined]
+        new_block._gutter = gutter  # type: ignore[attr-defined]
+        out.append(new_block)
+    return out
+
+
+def _reading_order(blocks: list[Block], columns: list[tuple[float, float]]) -> list[Block]:
+    """Put a page's blocks in the order a reader would.
+
+    A page that carries two columns is read down the left column and
+    then down the right. A page whose columns the PDF's text layer
+    gathered into one block is read the same way: the block was split
+    into its lanes, and the lanes are read in turn.
+
+    Where a page carries a full-width section above the columns, that
+    section comes first.
+    """
+    regions: dict[str, dict] = {}
+    plain: list[Block] = []
+    for block in blocks:
+        region_id = getattr(block, "_region", None)
+        if region_id is None:
+            plain.append(block)
+            continue
+        region = regions.setdefault(
+            region_id,
+            {"y0": block.y0, "y1": block.y1, "gutter": 0.0, "lanes": {}},
+        )
+        region["y0"] = min(region["y0"], block.y0)
+        region["y1"] = max(region["y1"], block.y1)
+        region["gutter"] = getattr(block, "_gutter", 0.0)
+        region["lanes"].setdefault(getattr(block, "_lane", 0), []).append(block)
+
+    if not regions:
+        ordered: list[Block] = []
+        for index, (left, right) in enumerate(columns):
+            column_blocks = [
+                b
+                for b in blocks
+                if _column_index(b, columns) == index
+                and getattr(b, "_class", "body") not in ("head", "folio")
+            ]
+            column_blocks.sort(key=lambda b: (b.y0, b.x0))
+            ordered.extend(column_blocks)
+        return ordered
+
+    # A block that is not part of a region but sits inside one belongs
+    # to the lane it is set in.
+    assigned: set[int] = set()
+    for block in plain:
+        for region in regions.values():
+            if region["y0"] - 2 <= block.y0 <= region["y1"] + 2:
+                lane = 0 if block.x0 < region["gutter"] else 1
+                region["lanes"].setdefault(lane, []).append(block)
+                assigned.add(id(block))
+                break
+
+    items: list[tuple[float, int, list[Block]]] = []
+    for region in regions.values():
+        for lane, lane_blocks in region["lanes"].items():
+            lane_blocks.sort(key=lambda b: (b.y0, b.x0))
+            items.append((region["y0"], lane, lane_blocks))
+    for block in plain:
+        if id(block) in assigned:
+            continue
+        items.append((block.y0, -1, [block]))
+    items.sort(key=lambda item: (item[0], item[1]))
+
+    ordered = []
+    for _, _, item_blocks in items:
+        ordered.extend(item_blocks)
+    return ordered
 
 
 def _classify(
@@ -340,11 +548,13 @@ def _classify(
 
     title_key = re.sub(r"\s+", " ", title).strip().lower()
 
-    # The column geometry is a property of the document, not the page.
+    # The column geometry is a property of the document as a whole, but
+    # each page decides for itself: an issue carries one-column pages
+    # and two-column pages side by side.
     document_height = statistics.median(
         [b.median_height for page in pages for b in page["blocks"]] or [0.0]
     )
-    columns = _detect_columns(pages, document_height)
+    gutters = _detect_gutters(pages, document_height)
 
     output = []
     for page_index, page in enumerate(pages):
@@ -408,6 +618,13 @@ def _classify(
 
             block._class = block_class  # type: ignore[attr-defined]
 
+        # A block that gathers two columns is split into its lanes, so
+        # that the reading order can put one column before the other.
+        expanded: list[Block] = []
+        for block in page["blocks"]:
+            expanded.extend(_split_lanes(block))
+        page["blocks"] = expanded
+
         # A footnote may be set inside the body block rather than as its
         # own block. The early issues print footnotes marked with an
         # asterisk, and the PDF's text layer runs them straight on from
@@ -429,24 +646,20 @@ def _classify(
         # Reading order: by column, then top to bottom within the column.
         # The running head and the folio are page furniture, not content,
         # so they stay out of the column flow entirely.
-        ordered: list[Block] = []
-        for index, (left, right) in enumerate(columns):
-            column_blocks = [
-                b
-                for b in page["blocks"]
-                if _column_index(b, columns) == index
-                and getattr(b, "_class", "body") not in ("head", "folio")
-            ]
-            column_blocks.sort(key=lambda b: (b.y0, b.x0))
-            ordered.extend(column_blocks)
+        columns = _page_columns(page, body_height, gutters)
+        ordered = _reading_order(page["blocks"], columns)
 
         # A block that spans both columns (a full-width title) comes first.
-        full_width = [
-            b for b in ordered if b.x0 <= left + 2 and b.x1 >= right - 2
-        ]
-        spanning = [b for b in full_width if _spans_columns(b, columns)]
-        spanning.sort(key=lambda b: b.y0)
-        ordered = [b for b in ordered if b not in spanning] + spanning
+        if len(columns) > 1 and not any(
+            getattr(b, "_region", None) for b in page["blocks"]
+        ):
+            left, right = columns[0][0], columns[-1][1]
+            full_width = [
+                b for b in ordered if b.x0 <= left + 2 and b.x1 >= right - 2
+            ]
+            spanning = [b for b in full_width if _spans_columns(b, columns)]
+            spanning.sort(key=lambda b: b.y0)
+            ordered = [b for b in ordered if b not in spanning] + spanning
 
         output.append(
             {

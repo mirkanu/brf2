@@ -98,16 +98,29 @@ end of the article.
 **Fix:** the extractor decides by position — a folio is in the bottom 10%
 of the page — not by shape.
 
-## Two-column pages come out interleaved
+## Two columns come out interleaved
 
-**Looks like:** the article's paragraphs are mixed with each other, and
-sentences run into one another.
+**Looks like:** the article's text reads "wished to have it. Moreover,
+we / Thank you for so kindly sending" — two columns woven together — or
+the paragraphs are mixed with each other and sentences run into one
+another.
 
-**Cause:** `pdftotext -layout` renders the two columns side by side on
-the same physical line.
+**Cause:** two faults. `pdftotext -layout` renders the two columns side
+by side on the same physical line. And `pdftotext -bbox-layout` sometimes
+gathers both columns into one *block*, because the lines are close enough
+together, so the block's lines alternate between the columns.
 
 **Fix:** the extractor uses `pdftotext -bbox-layout` and orders the
-blocks by column, then by position within the column.
+blocks by column, then by position within the column. A block that
+gathered two columns is split into its lanes by the left edges of its
+lines, and a line that carries both columns' words is cut at the gutter.
+Where a page carries a full-width section above the columns, that
+section comes first.
+
+**The other half of the fault is the article's own PDF.** The
+per-article PDFs on R2 are re-rendered at A4 with their own line breaks,
+and the issue PDFs are the journal's own pages. The two do not agree line
+for line, so the pages are matched by their words, not by exact text.
 
 ## The article carries its neighbours' text
 
@@ -177,6 +190,31 @@ N]` and `[To be continued]` notes, the rules and the rows of asterisks,
 and any block set in type far below the body's size. The continuation
 note is kept as metadata (the page it names), because the ownership
 rules need it.
+
+## A section of notes at the foot of the article
+
+**Looks like:** the body ends with a numbered list — "1. Institutes,
+11:8:28-33." — and the markers in the prose have no definitions.
+
+**Cause:** some articles print their footnotes as a section of notes at
+the end of the article rather than at the foot of the page they belong
+to, and the extractor reads that section as body prose.
+
+**Fix:** the normalizer moves a trailing section of notes into the
+footnote definitions, where the markers in the prose can find them.
+
+## The article's continuation comes before the article's own pages
+
+**Looks like:** the body ends mid-sentence, and the sentence is
+completed by a paragraph that came earlier in the body.
+
+**Cause:** the continuation page is a page of the journal, and the
+journal's page numbers are not the reading order. In issue 3 the
+correspondence runs on journal pages 39 and 40 and resumes on page 33,
+which the printer set among the other articles' notes.
+
+**Fix:** the trimmed pages are ordered by the article's own run first
+and the continuation page last, whatever page number it carries.
 
 ## `pdftotext` is missing
 
