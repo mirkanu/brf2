@@ -43,7 +43,8 @@ full-text checks. The pipeline has four stages, and the validator
 
 - `pdftotext` — `sudo apt-get install -y poppler-utils`. These PDFs are
   born-digital, so no OCR fallback is needed.
-- `OPENAI_API_KEY` in the environment — on this box, `secret run --`.
+- `ANTHROPIC_API_KEY` in the environment — on this box, `secret run --`. That is the default provider (Anthropic messages API, `claude-sonnet-5-5`).
+- `BRF2_OPENAI_API_KEY` for the OpenAI path (`FULLTEXT_PROVIDER=openai`). It does not exist in the vault yet, and it must: this project's transcription must never run against a key that belongs to another project (2026-12-13).
   The Anthropic key in the vault is out of credit.
 
 ## Seven-rule checklist

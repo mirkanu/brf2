@@ -22,8 +22,11 @@ must contribute text, and the article must not end mid-sentence.
 The model
 ---------
 
-The pass calls the OpenAI chat completions API. `OPENAI_API_KEY` must be
-in the environment (on this box: `secret run -- <command>`).
+The pass calls the OpenAI chat completions API. `BRF2_OPENAI_API_KEY` must
+be in the environment (on this box: `secret run -- <command>`). It is
+named after this project on purpose: on 2026-12-13 this pipeline called
+gpt-4o through a shared key named after a different project, and that
+project's balance went to zero because of it.
 
 `gpt-4o` is the default. `gpt-4.1` was measured dropping a third of the
 source on a 2-page slice while still reporting `finish_reason: stop`
@@ -31,19 +34,21 @@ source on a 2-page slice while still reporting `finish_reason: stop`
 2026-12-06) — a silent truncation the coverage check caught. `gpt-5-mini`
 is not usable from this account: the organisation is not verified for it.
 
-**The provider can be changed.** `FULLTEXT_PROVIDER=anthropic` calls the
-Anthropic messages API instead, with `claude-sonnet-5-5` by default
-(`ANTHROPIC_MODEL` overrides it). The key is `ANTHROPIC_API_KEY`, or
-`KIDAI_ANTHROPIC_API_KEY` if the first is out of credit. This was
-measured because the OpenAI account ran out of credit on 2026-12-13
-("You have no credits remaining", `credit_balance_exhausted`): on the
-same 2-page slice, `claude-sonnet-5-5` returned 4476 characters against
-the source's 4446, and began at the first word. See `recipe.md`.
+**The provider can be changed.** The default is Anthropic: the
+messages API, with `claude-sonnet-5-5` (`ANTHROPIC_MODEL` overrides it).
+The key is `ANTHROPIC_API_KEY`, or `KIDAI_ANTHROPIC_API_KEY` if the
+first is out of credit. This was measured because the OpenAI account ran
+out of credit on 2026-12-13 ("You have no credits remaining",
+`credit_balance_exhausted`): on the same 2-page slice, `claude-sonnet-5-5`
+returned 4476 characters against the source's 4446, and began at the
+first word. See `recipe.md`.
 
-The Anthropic key in the vault is currently out of credit
-("Your credit balance is too low" — verified 2026-12-06), so it cannot
-be used for this pipeline as it stands. `FULLTEXT_MODEL` may be set to
-any other model the key can reach.
+`FULLTEXT_PROVIDER=openai` selects the OpenAI path instead. It reads
+`BRF2_OPENAI_API_KEY`, which does not exist in the vault yet: the
+transcription pass must not run against a key that belongs to another
+project (2026-12-13). Create that key before using this path, and
+budget it separately. `FULLTEXT_MODEL` may be set to any model the
+chosen provider's key can reach.
 
 Usage:
     python3 scripts/llm_pass.py --slug <slug>
@@ -77,10 +82,18 @@ import typography  # noqa: E402
 MODEL = os.environ.get("FULLTEXT_MODEL", "gpt-4o")
 API_URL = "https://api.openai.com/v1/chat/completions"
 
-# Which API to call. "openai" is the default; "anthropic" calls the
-# Anthropic messages API, which the OpenAI account's lack of credit
-# forced on 2026-12-13.
-PROVIDER = os.environ.get("FULLTEXT_PROVIDER", "openai")
+# Which API to call. "anthropic" is the default; "openai" calls the
+# OpenAI chat completions API.
+#
+# The default changed on 2026-12-15. Two reasons, both learned the hard
+# way: the OpenAI path bills a key that this project does not own (on
+# 2026-12-13 it billed prc's account $8.57 through a shared key, and the
+# balance that emptied took an unrelated site down), and the Anthropic
+# path was already measured to transcribe faithfully on 2026-12-13. The
+# OpenAI path is still available with FULLTEXT_PROVIDER=openai, and it
+# reads BRF2_OPENAI_API_KEY — this project's own key, which must exist
+# before that path can run.
+PROVIDER = os.environ.get("FULLTEXT_PROVIDER", "anthropic")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
@@ -242,9 +255,9 @@ def _call_anthropic(prompt: str, retries: int = 3) -> str:
 def _call_model(prompt: str, retries: int = 3) -> str:
     if PROVIDER == "anthropic":
         return _call_anthropic(prompt, retries=retries)
-    key = os.environ.get("OPENAI_API_KEY")
+    key = os.environ.get("BRF2_OPENAI_API_KEY")
     if not key:
-        raise RuntimeError("OPENAI_API_KEY is not set")
+        raise RuntimeError("BRF2_OPENAI_API_KEY is not set")
     payload = {
         "model": MODEL,
         "max_tokens": MAX_OUTPUT_TOKENS,
