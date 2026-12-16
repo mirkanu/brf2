@@ -36,8 +36,11 @@ is not usable from this account: the organisation is not verified for it.
 
 **The provider can be changed.** The default is Anthropic: the
 messages API, with `claude-sonnet-5-5` (`ANTHROPIC_MODEL` overrides it).
-The key is `ANTHROPIC_API_KEY`, or `KIDAI_ANTHROPIC_API_KEY` if the
-first is out of credit. This was measured because the OpenAI account ran
+The key is `BRF2_ANTHROPIC_API_KEY` — this project's own key, in the
+`brf2` Doppler project. It does not exist yet, and the pass says so
+rather than borrowing another project's key (2026-12-16: the shared
+Anthropic key was removed because its owner had not granted permission
+for this project to use it). This was measured because the OpenAI account ran
 out of credit on 2026-12-13 ("You have no credits remaining",
 `credit_balance_exhausted`): on the same 2-page slice, `claude-sonnet-5-5`
 returned 4476 characters against the source's 4446, and began at the
@@ -194,12 +197,16 @@ def _split_footnotes(footnotes: str) -> dict[int, str]:
 def _anthropic_keys() -> list[str]:
     """The Anthropic keys to call with, in order.
 
-    The vault's own Anthropic key is out of credit, so the key shared
-    with the other projects on this box is the fallback. A key that
-    answers "your credit balance is too low" is passed over.
+    `BRF2_ANTHROPIC_API_KEY` is this project's own key, in the `brf2`
+    Doppler project. `ANTHROPIC_API_KEY` is accepted as a second name,
+    but after the vault was split by project (2026-12-15) it only
+    resolves from this project's own vault — there is no shared Anthropic
+    key any more. There is deliberately no fallback to another project's
+    key: this pipeline must never bill someone else's account
+    (2026-12-13), and a borrowed key hid that for three days.
     """
     keys = []
-    for name in ("ANTHROPIC_API_KEY", "KIDAI_ANTHROPIC_API_KEY"):
+    for name in ("BRF2_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"):
         value = os.environ.get(name)
         if value and value not in keys:
             keys.append(value)
@@ -209,7 +216,12 @@ def _anthropic_keys() -> list[str]:
 def _call_anthropic(prompt: str, retries: int = 3) -> str:
     keys = _anthropic_keys()
     if not keys:
-        raise RuntimeError("no Anthropic key in the environment")
+        raise RuntimeError(
+            "BRF2_ANTHROPIC_API_KEY is not set. Create this project's own "
+            "Anthropic key and put it in the `brf2` Doppler project under "
+            "that name (secret set BRF2_ANTHROPIC_API_KEY); this pipeline "
+            "will not fall back to another project's key."
+        )
     payload = {
         "model": ANTHROPIC_MODEL,
         "max_tokens": MAX_OUTPUT_TOKENS,

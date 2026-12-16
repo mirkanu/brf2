@@ -328,14 +328,16 @@ article's own PDF does not carry is not the article's, and is dropped.
 **Fix:** `sudo apt-get install -y poppler-utils`. These PDFs are
 born-digital, so OCR fallback is not needed.
 
-## The Anthropic key is out of credit
+## There is no Anthropic key for this project
 
-**Looks like:** `Your credit balance is too low to access the Anthropic
-API` (verified 2026-12-06), or `credit_balance_exhausted` from OpenAI
-(verified 2026-12-13).
+**Looks like:** `BRF2_ANTHROPIC_API_KEY is not set` — the pass names the
+key it needs (2026-12-16). Before that, the shared Anthropic key was
+falling through to another project's key, and this project had no key of
+its own; the shared key was removed when its owner was found not to have
+granted permission for this project to use it.
 
-**Fix:** the pass can call either API. `FULLTEXT_PROVIDER=anthropic`
-calls the Anthropic messages API instead, with `claude-sonnet-5-5` by
-default. The key is `ANTHROPIC_API_KEY`, or `KIDAI_ANTHROPIC_API_KEY`
-when the first is out of credit — a key that answers "your credit
-balance is too low" is passed over.
+**Fix:** create this project's own Anthropic key and put it in the `brf2`
+Doppler project as `BRF2_ANTHROPIC_API_KEY`. `secret set
+BRF2_ANTHROPIC_API_KEY` from this checkout writes it there. The
+`FULLTEXT_PROVIDER=openai` path needs `BRF2_OPENAI_API_KEY` the same
+way.
