@@ -16,6 +16,16 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 Updated 2026-09-04. The project no longer keeps a `.planning/` directory; this file, `docs/agent-handbook/`, and `STATUS.md` are the canonical sources of project state.
 
+The project has an OpenSpec root at `openspec/`. `openspec/config.yaml`
+carries the project context — the private-beta state, the deploy budget,
+the rule that a body is never hand-edited to make the validator pass, the
+cost gate on the model's tokens, and the fact that `brf/` and
+`brf-site-migration/` beside this repository are predecessors kept as
+reference. A change is proposed in `openspec/changes/<name>/` and grows
+the spec in `openspec/specs/`. The OpenSpec skills are machine-wide:
+`openspec-propose`, `openspec-apply-change`, `openspec-verify-change`
+and the rest. `openspec` is at `/home/gsd/.npm-global/bin/openspec`.
+
 ### Collections (`src/content.config.ts`)
 
 | Collection | Loader pattern | Required fields | Collection-specific fields |
