@@ -133,10 +133,12 @@ OpenAI account ran out of credit on 2026-12-13 (`credit_balance_exhausted`,
 "You have no credits remaining"), so the pass was measured against the
 Anthropic messages API. On the same 2-page slice, `claude-sonnet-5-5`
 returned 4476 characters against the source's 4446 and began at the
-first word — the whole slice, transcribed. The key is `ANTHROPIC_API_KEY`,
-or `KIDAI_ANTHROPIC_API_KEY` when the first is out of credit, which it
-was (verified 2026-12-13); a key that answers "your credit balance is
-too low" is passed over. `ANTHROPIC_MODEL` overrides the model.
+first word — the whole slice, transcribed. The key is this project's own,
+`BRF2_ANTHROPIC_API_KEY`, in the `brf2` Doppler project. It does not exist
+yet: the shared key this used to fall back to was removed on 2026-12-16,
+because its owner had granted permission for prc only, and the pass now
+fails with the name of the key it needs instead of borrowing one.
+`ANTHROPIC_MODEL` overrides the model.
 
 The Anthropic model echoes the `<<<PAGE ...>>>` marker it is given, so
 the instruction asks it not to, and the assembler drops the marker if it

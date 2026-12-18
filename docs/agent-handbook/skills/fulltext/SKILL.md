@@ -43,8 +43,9 @@ full-text checks. The pipeline has four stages, and the validator
 
 - `pdftotext` — `sudo apt-get install -y poppler-utils`. These PDFs are
   born-digital, so no OCR fallback is needed.
-- `OPENAI_API_KEY` in the environment — on this box, `secret run --`.
-  The Anthropic key in the vault is out of credit.
+- `BRF2_ANTHROPIC_API_KEY` in the environment — on this box, `secret run --` from this checkout, which injects this project's vault. That is the default provider (Anthropic messages API, `claude-sonnet-5-5`). **It does not exist yet**, and the pass fails with that name rather than borrowing another project's key. The shared Anthropic key was removed on 2026-12-16: its owner had granted permission for prc only, and this pipeline is not prc.
+- `BRF2_OPENAI_API_KEY` for the OpenAI path (`FULLTEXT_PROVIDER=openai`). It does not exist in the vault yet either, and it must: this project's transcription must never run against a key that belongs to another project (2026-12-13).
+  Create both keys in this project's own Doppler project (`brf2`), one key per provider.
 
 ## Seven-rule checklist
 
