@@ -21,3 +21,10 @@ scratch/fulltext/
 # Python bytecode from the fulltext pipeline scripts
 __pycache__/
 *.pyc
+
+# Predecessor repositories, kept on this machine as reference only.
+# They are not part of this project; see openspec/config.yaml.
+brf/
+brf-site-migration/
+brf.old/
+brf-site-migration.old/
