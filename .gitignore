@@ -16,3 +16,10 @@ scratch/phase-2/ws-2.4/node_modules
 # Session-local probes (not part of the repo)
 scratch/ios-safari-probe/
 tools/
+
+# Predecessor repositories, kept on this machine as reference only.
+# They are not part of this project; see openspec/config.yaml.
+brf/
+brf-site-migration/
+brf.old/
+brf-site-migration.old/
