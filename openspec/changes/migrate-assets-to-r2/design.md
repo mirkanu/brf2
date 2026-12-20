@@ -4,7 +4,19 @@
 
 See `proposal.md` — Why.
 
-The audit that prompted this found the old site's audio in two places, which is the source of the confusion:
+### Where this change sits in the sequence
+
+This is the **second** of three changes that cover milestone #4. It depends on `publish-migrated-content`, which settles the route shapes — the conference pages it fills in are the routes that change establishes.
+
+| Change | Issues | Depends on |
+| --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | — |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | `publish-migrated-content` |
+| `content-discovery` | #45, #47, #48, #19 (link half) | `publish-migrated-content`, `migrate-assets-to-r2` |
+
+There is also an external dependency the repository cannot enforce: **the old site must stay up long enough to fetch 191 files from it** — 134 audio files and 57 article PDFs. If the old site's availability is ever in doubt, this change is the one to run first, because it is the only one that reads from the old site.
+
+### The audit that prompted this found the old site's audio in two places, which is the source of the confusion:
 
 | Where | Count | What it is |
 | --- | --- | --- |

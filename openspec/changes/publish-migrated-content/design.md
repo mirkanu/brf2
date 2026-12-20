@@ -4,7 +4,19 @@
 
 See `proposal.md` — Why.
 
-The audit that prompted this found four separate mistakes, all of which present as "the content is there, the site cannot show it":
+### Where this change sits in the sequence
+
+This is the **first** of three changes that cover milestone #4. It has no dependencies.
+
+| Change | Issues | Depends on |
+| --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | — |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | `publish-migrated-content` |
+| `content-discovery` | #45, #47, #48, #19 (link half) | `publish-migrated-content`, `migrate-assets-to-r2` |
+
+The two later changes need the route shapes settled here: the asset change attaches the conference audio to conference pages whose shape this change fixes, and the discovery change builds topic and search routes over the same shapes.
+
+### The audit that prompted this found four separate mistakes, all of which present as "the content is there, the site cannot show it":
 
 | Symptom | Cause |
 | --- | --- |

@@ -4,6 +4,18 @@
 
 See `proposal.md` — Why.
 
+### Where this change sits in the sequence
+
+This is the **third** of three changes that cover milestone #4. It depends on both earlier changes.
+
+| Change | Issues | Depends on |
+| --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | — |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | `publish-migrated-content` |
+| `content-discovery` | #45, #47, #48, #19 (link half) | `publish-migrated-content`, `migrate-assets-to-r2` |
+
+`publish-migrated-content` settles the route shapes this change builds topic and search routes over. `migrate-assets-to-r2` is a hard dependency for the search half: the PDF text extraction reads the articles' PDFs, and those PDFs live on R2 only after the asset change has moved them.
+
 ### The topic pages
 
 The old site's 140 tag pages, and where they came from:
