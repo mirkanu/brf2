@@ -10,9 +10,9 @@ Each task is one commit, with the issue number in the commit message.
 
 ## 2. Literature
 
-- [ ] 2.1 Set `section: "literature"` on the ten literature entries in `src/content/journal/`, and verify the journal issue pages do not list them (#38)
-- [ ] 2.2 Verify the literature index lists all ten entries and each `/literature/<slug>/` resolves 200, and verify the index no longer says "No literature entries yet" (#38)
-- [ ] 2.3 Download the BRF News Alert photocopies from the Google Drive folder, upload them to R2 under `pdfs/literature/news-alert/`, and rewrite the page body to link the R2 objects while keeping the Drive folder as a secondary reference (#38)
+- [x] 2.1 Set `section: "literature"` on the ten literature entries in `src/content/journal/`, and verify the journal issue pages do not list them (#38)
+- [x] 2.2 Verify the literature index lists all ten entries and each `/literature/<slug>/` resolves 200, and verify the index no longer says "No literature entries yet" (#38)
+- [x] 2.3 Download the BRF News Alert photocopies from the Google Drive folder, upload them to R2 under `pdfs/literature/news-alert/`, and rewrite the page body to link the R2 objects while keeping the Drive folder as a secondary reference (#38)
 
 ## 3. Static pages
 
