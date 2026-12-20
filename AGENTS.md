@@ -26,6 +26,32 @@ the spec in `openspec/specs/`. The OpenSpec skills are machine-wide:
 `openspec-propose`, `openspec-apply-change`, `openspec-verify-change`
 and the rest. `openspec` is at `/home/gsd/.npm-global/bin/openspec`.
 
+### The current work — milestone #4, three planned changes
+
+**Read this before starting anything.** The cutover milestone's twelve
+issues are planned as three OpenSpec changes, in `openspec/changes/`. All
+three are planned and validated; none has been applied.
+
+| Change | Issues | Depends on |
+| --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | — |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | `publish-migrated-content` |
+| `content-discovery` | #45, #47, #48, #19 | both of the above |
+
+Apply them in that order. `openspec/changes/README.md` holds the dependency
+map. To start one:
+
+    openspec-apply-change publish-migrated-content
+
+`STATUS.md` has the full picture, including the two dependencies that live
+outside this repository: the old site must stay up for the asset change to
+fetch 191 files from it, and the R2 bucket cannot be listed with the
+vault's token, so assets are worked by known object name.
+
+**The corpus pipeline — issue #7, the remaining ~409 bodies — is not part of
+this.** It is deferred to the end of the cutover and needs its own costed
+proposal and approval.
+
 ### Collections (`src/content.config.ts`)
 
 | Collection | Loader pattern | Required fields | Collection-specific fields |

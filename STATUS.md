@@ -1,5 +1,53 @@
 # Project status — BRF2 Cloudflare Pages
 
+## Start here — the cutover work is planned and waiting
+
+**Milestone #4 on GitHub, "Cutover to britishreformed.org — closing the
+migration gaps", is the current work.** Twelve issues, planned as three
+OpenSpec changes. All three are planned, validated, and committed; none has
+been applied yet.
+
+| Change | Issues | What it does |
+| --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | Makes already-migrated content reachable — the route helper, the Literature section, the ten unrouted pages, the blog's explicit exclusion |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | Everything off Squarespace — 57 PDFs, 134 audio files, the 2012/2014 conferences, one season-per-year feed |
+| `content-discovery` | #45, #47, #48, #19 | 140 topic pages, search over all 426 articles, the outbound links |
+
+**Apply them in that order.** The second and third build on the route shapes
+the first settles. `openspec/changes/README.md` holds the dependency map,
+and each change's `design.md` says what it depends on.
+
+To start, in a fresh session in this directory:
+
+    openspec-apply-change publish-migrated-content
+
+Then, one change at a time, and only when you ask for it:
+
+    openspec-verify-change publish-migrated-content
+    openspec-archive-change publish-migrated-content
+
+**Do not start with the corpus pipeline.** The remaining ~409 article bodies
+are issue #7, which is deferred to the very end and is a costed batch that
+needs its own approval.
+
+### The one thing to read before touching the assets
+
+`openspec/config.yaml` forbids building redirects while the site is in
+private beta. That is why the redirect map (#49) is not in any of the three
+changes: it is cutover-time work, generated from the route shapes these
+changes settle. The handover between them is a route-shape record, which is
+task 5.3, 7.3 and 5.3 in the three changes respectively.
+
+### Two dependencies that are outside the repository
+
+- **The old site must stay up.** The asset change fetches 191 files from
+  `britishreformed.org` — 134 audio files and 57 article PDFs — that exist
+  nowhere else. If the old site's availability is ever in doubt, that change
+  is the one to run first.
+- **The R2 bucket cannot be listed** with the vault's `CLOUDFLARE_API_TOKEN`;
+  it returns an authentication error for the R2 API. Work by known object
+  name, not by listing. `migrate-assets-to-r2` task 2.2 depends on this.
+
 ## Live state — 2026-12-18
 
 - **Live URL**: https://brf2.pages.dev (production, `main`, commit `607db6c`)
@@ -70,7 +118,13 @@ now fails with a clear message rather than borrowing a key.
 
 ## Where the planning state lives
 
-Issue and milestone state is on GitHub. The OpenSpec root is at
-`openspec/`; `openspec/changes/` is empty, so no proposal has been
-written yet. The natural first proposal is the corpus pipeline, whose
-M1–M6 plan currently lives in the body of issue #7.
+Issue and milestone state is on GitHub — milestone #4 for the cutover work.
+The OpenSpec root is at `openspec/`, and the three planned changes for
+milestone #4 are in `openspec/changes/`, each with a proposal, a spec delta,
+a design and tasks. `openspec/changes/README.md` holds the dependency map
+between them, and the section at the top of this file says which to apply
+first.
+
+The corpus pipeline — issue #7, the remaining ~409 article bodies — is
+deliberately not planned here. It is deferred to the end of the cutover and
+needs its own costed proposal and approval.
