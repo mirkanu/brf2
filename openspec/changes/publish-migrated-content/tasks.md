@@ -30,6 +30,6 @@ Each task is one commit, with the issue number in the commit message.
 
 ## 5. Whole-site verification
 
-- [ ] 5.1 Crawl every internal link on every built page and verify each resolves 200, and verify no page links to a URL the site does not publish (#37, #38, #39, #46)
-- [ ] 5.2 Run `npm run build` and verify 696 or more pages build with 0 errors, and verify the site's own link check passes (#37, #38, #39, #46)
-- [ ] 5.3 Record the settled route shapes in `docs/agent-handbook/` for the redirect map to be generated from, and verify the record lists the route for every collection entry (#49 groundwork)
+- [x] 5.1 Crawl every internal link on every built page and verify each resolves 200, and verify no page links to a URL the site does not publish (#37, #38, #39, #46)
+- [x] 5.2 Run `npm run build` and verify 696 or more pages build with 0 errors, and verify the site's own link check passes (#37, #38, #39, #46)
+- [x] 5.3 Record the settled route shapes in `docs/agent-handbook/` for the redirect map to be generated from, and verify the record lists the route for every collection entry (#49 groundwork)
