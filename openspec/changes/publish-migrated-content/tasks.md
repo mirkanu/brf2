@@ -23,10 +23,10 @@ Each task is one commit, with the issue number in the commit message.
 
 ## 4. Archived content
 
-- [ ] 4.1 Confirm the three blog posts have no route and are absent from the journal index, and verify they remain in the repository with their content intact (#39)
-- [ ] 4.2 Exclude entries without an issue number from the RSS feed and from the search index, and verify the blog posts appear in neither (#39)
-- [ ] 4.3 Set `issueNumber: 11` on `Free Will?` after confirming against the old site's issue listing, and verify it appears under `/journal/issue/issue-11/` (#39)
-- [ ] 4.4 Decide and apply the treatment of `Editorial: On Controversy` — published under `/journal/` or kept unpublished alongside the blog — and verify the outcome matches the decision (#39)
+- [x] 4.1 Confirm the three blog posts have no route and are absent from the journal index, and verify they remain in the repository with their content intact (#39)
+- [x] 4.2 Exclude entries without an issue number from the RSS feed and from the search index, and verify the blog posts appear in neither (#39)
+- [x] 4.3 Set `issueNumber: 11` on `Free Will?` after confirming against the old site's issue listing, and verify it appears under `/journal/issue/issue-11/` (#39)
+- [x] 4.4 Decide and apply the treatment of `Editorial: On Controversy` — published under `/journal/` or kept unpublished alongside the blog — and verify the outcome matches the decision (#39)
 
 ## 5. Whole-site verification
 
