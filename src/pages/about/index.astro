@@ -7,6 +7,7 @@ import ArticleToc from '../../components/ArticleToc.astro';
 // the headings ourselves and reuse the same ArticleToc component + scroll
 // spy that journal article templates use).
 const headings = [
+  { depth: 2, slug: 'aims-objectives', text: 'Aims & Objectives' },
   { depth: 2, slug: 'doctrinal-basis', text: 'Doctrinal Basis' },
   { depth: 2, slug: 'membership', text: 'Membership & Subscription' },
   { depth: 2, slug: 'general-council', text: 'General Council' },
@@ -39,7 +40,33 @@ const headings = [
         </nav>
 
         <article id="top" class="prose prose-brand max-w-none" data-has-toc={headings.length > 0}>
-          <section id="doctrinal-basis" class="scroll-mt-24">
+          <section id="aims-objectives" class="scroll-mt-24">
+            <h2 class="font-serif text-2xl text-brand-ink">Aims &amp; Objectives</h2>
+            <ol class="font-serif text-brand-ink/85 mt-4 space-y-3 list-decimal pl-6">
+              <li>
+                To promote knowledge of the Reformed Faith as is defined in the
+                <a href="#doctrinal-basis">Doctrinal Basis</a> through the publication of a bi-annual
+                journal (<a href="/journal/">British Reformed Journal</a>) and by organising a
+                <a href="/conferences/">biennial national family conference</a> and other conferences and
+                lectures as opportunities arise, through media, internet and any lawful means.
+              </li>
+              <li>
+                To facilitate the networking of Reformed Christians scattered throughout the British Isles
+                and to enable opportunities for supporting and communicating with one another.
+              </li>
+              <li>
+                To promote Reformed causes such as Christian education, Christian benevolence, biblical
+                ecumenism and fellowship throughout the British Isles.
+              </li>
+              <li>
+                To provide a source of advice, information and support to Reformed Christians who are
+                living and working in isolation. To provide practical answers to difficult questions
+                arising among Reformed Christians isolated from fellowship.
+              </li>
+            </ol>
+          </section>
+
+          <section id="doctrinal-basis" class="scroll-mt-24 mt-12">
             <h2 class="font-serif text-2xl text-brand-ink">Doctrinal Basis</h2>
             <blockquote class="font-serif italic text-brand-ink/85 mt-4 border-l-2 border-oxblood pl-4">
               &ldquo;The basis of the BRF shall be the inspired, infallible, inerrant Scriptures of the Old and New Testaments as summarized and systemized in the Reformed confessions, specifically the Three Forms of Unity and the Westminster Standards.&rdquo;
