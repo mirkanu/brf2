@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { getCollection, render } from 'astro:content';
+
+interface Props {
+  /** The page body to render — the id of the page in the `pages` collection. */
+  id: string;
+  title: string;
+  description?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+
+const { id, title, description, breadcrumbs } = Astro.props;
+
+const bodies = await getCollection('pagesBodies');
+const body = bodies.find((b) => b.id === `${id}.md` || b.id === id);
+const { Content } = body ? await render(body) : { Content: () => null };
+
+const bc = breadcrumbs ?? [
+  { label: 'Home', href: '/' },
+  { label: title },
+];
+---
+<Site title={`${title} — British Reformed Fellowship`} description={description ?? title}>
+  <section class="bg-brand-cream border-b border-brand-ink/10">
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <Breadcrumbs items={bc} />
+      <h1 class="mt-4 font-serif text-4xl md:text-5xl text-brand-ink">{title}</h1>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <article class="prose prose-brand max-w-none">
+        <Content />
+        <slot />
+      </article>
+    </div>
+  </section>
+</Site>

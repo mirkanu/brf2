@@ -1,0 +1,46 @@
+---
+import MigratedPage from '../../components/MigratedPage.astro';
+import { getCollection } from 'astro:content';
+import { isPublishedArticle } from '../../lib/routes';
+import { authorSlug } from '../../lib/speakers';
+
+const articles = (await getCollection('journal')).filter((a) => isPublishedArticle(a));
+
+// The author list is generated from the articles themselves: every author
+// the published articles name, with a link to the author's own page.
+const authors = new Map<string, { name: string; count: number }>();
+for (const article of articles) {
+  for (const raw of article.data.authors ?? []) {
+    const name = raw.trim();
+    if (!name || name.toLowerCase() === 'unknown' || name.toLowerCase() === 'admin') continue;
+    const slug = authorSlug(name);
+    if (!slug) continue;
+    const existing = authors.get(slug);
+    if (existing) existing.count += 1;
+    else authors.set(slug, { name, count: 1 });
+  }
+}
+const authorList = [...authors.entries()]
+  .map(([slug, info]) => ({ slug, ...info }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+<MigratedPage
+  id="journal-issues-authors-topics"
+  title="Issues, Authors & Topics"
+  description="Every issue of the British Reformed Journal, the authors who write for it, and the topics they write about."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Journal', href: '/journal/' }, { label: 'Issues, Authors & Topics' }]}
+>
+  <p class="mt-8 text-sm text-muted">
+    {authorList.length} {authorList.length === 1 ? 'author has' : 'authors have'} written for the Journal.
+  </p>
+  <ul class="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+    {authorList.map((author) => (
+      <li>
+        <a href={`/author/${author.slug}/`} class="hover:text-oxblood hover:underline">
+          {author.name}
+        </a>
+        <span class="ml-2 text-xs text-muted">{author.count}</span>
+      </li>
+    ))}
+  </ul>
+</MigratedPage>

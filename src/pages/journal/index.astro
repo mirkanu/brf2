@@ -35,8 +35,7 @@ const sorted = issues.slice().sort((a, b) => b.data.issueNumber - a.data.issueNu
 
   <section class="bg-white">
     <div class="max-w-5xl mx-auto px-6 py-12">
-      <h2 class="font-serif text-2xl text-brand-ink border-b border-brand-ink/20 pb-3">All issues</h2>
-      <ul class="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
+      <h2 class="font-serif text-2xl text-brand-ink border-b border-brand-ink/20 pb-3">All issues</h2>      <ul class="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
         {sorted.map((issue) => {
           const n = issue.data.issueNumber;
           const url = `/journal/issue/issue-${String(n).padStart(2, '0')}`;
@@ -63,6 +62,30 @@ const sorted = issues.slice().sort((a, b) => b.data.issueNumber - a.data.issueNu
             </li>
           );
         })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-brand-cream border-t border-brand-ink/10">
+    <div class="max-w-5xl mx-auto px-6 py-12">
+      <h2 class="font-serif text-2xl text-brand-ink">About the Journal</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <li>
+          <a href="/journal/about/" class="text-brand-ink hover:underline">About the Journal</a>
+          <p class="mt-1 text-sm text-brand-ink/70">What the BRJ is, who publishes it, and how to get past issues.</p>
+        </li>
+        <li>
+          <a href="/brj-articles/" class="text-brand-ink hover:underline">BRJ Articles</a>
+          <p class="mt-1 text-sm text-brand-ink/70">The latest issue and the archive.</p>
+        </li>
+        <li>
+          <a href="/journal/issues-authors-topics/" class="text-brand-ink hover:underline">Issues, Authors &amp; Topics</a>
+          <p class="mt-1 text-sm text-brand-ink/70">Every issue, every author, every topic.</p>
+        </li>
+        <li>
+          <a href="/journal/subscribe/" class="text-brand-ink hover:underline">Subscribe</a>
+          <p class="mt-1 text-sm text-brand-ink/70">Premium, or the free email and RSS subscription.</p>
+        </li>
       </ul>
     </div>
   </section>

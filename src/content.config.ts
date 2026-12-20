@@ -131,4 +131,14 @@ const pages = defineCollection({
   schema: baseSchema,
 });
 
-export const collections = { journal, journalBodies, journalIssues, conferences, podcasts, pages };
+/**
+ * Bodies for the migrated static pages: one .md per page, filename matching
+ * the page id (without .json). The page routes look the body up by id and
+ * render it, the way the journal article route does.
+ */
+const pagesBodies = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({}),
+});
+
+export const collections = { journal, journalBodies, journalIssues, conferences, podcasts, pages, pagesBodies };
