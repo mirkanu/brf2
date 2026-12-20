@@ -16,10 +16,10 @@ Each task is one commit, with the issue number in the commit message.
 
 ## 3. Static pages
 
-- [ ] 3.1 Triage the ten unrouted pages into "folded into an existing route" and "needs its own route", and record the triage in `docs/agent-handbook/` (#46)
-- [ ] 3.2 Fold the old `/about-us` content into `/about/` and the old `/contact` content into `/contact/`, and verify the carried-over content is present on each (#46)
-- [ ] 3.3 Add routes for the pages that need their own, including the Translations page with its full list of translated articles and books, and verify each resolves 200 (#46)
-- [ ] 3.4 Rewrite the old-style links inside the migrated page bodies to the new routes, and verify every internal link in the pages collection resolves 200 (#46)
+- [x] 3.1 Triage the ten unrouted pages into "folded into an existing route" and "needs its own route", and record the triage in `docs/agent-handbook/` (#46)
+- [x] 3.2 Fold the old `/about-us` content into `/about/` and the old `/contact` content into `/contact/`, and verify the carried-over content is present on each (#46)
+- [x] 3.3 Add routes for the pages that need their own, including the Translations page with its full list of translated articles and books, and verify each resolves 200 (#46)
+- [x] 3.4 Rewrite the old-style links inside the migrated page bodies to the new routes, and verify every internal link in the pages collection resolves 200 (#46)
 
 ## 4. Archived content
 
