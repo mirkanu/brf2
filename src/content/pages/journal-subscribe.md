@@ -8,7 +8,7 @@ authors:
 
 ## Premium Subscription (Hardcopy & eSubscription)
 
-See [Membership & Subscription](/membership)
+See [Membership & Subscription](/membership/)
 
 ## Free\* Email & RSS Subscription
 

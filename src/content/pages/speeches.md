@@ -10,4 +10,4 @@ Audio and video from past conferences are available to download below.
 
 **These are now available as podcasts:**
 
-[Conference Podcast RSS](https://www.britishreformed.org/podcast?format=rss "Conference Podcast RSS")
+[BRF podcasts](/podcasts/)

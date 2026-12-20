@@ -7,3 +7,5 @@ authors:
 ---
 
 Subscriptions to the BRJ and membership for the BRF are managed by the Covenant Protestant Reformed Church web store:
+
+[Membership / Subscription](https://cprc.co.uk/product-category/books/periodicals/)

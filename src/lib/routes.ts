@@ -43,16 +43,6 @@ export function issuePath(issueNumber: number): string {
   return `/journal/issue/issue-${String(issueNumber).padStart(2, '0')}/`;
 }
 
-/** The slug of an author, as the author route builds it. */
-export function authorSlug(name: string): string {
-  return name
-    .trim()
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
 /** A journal entry that is published as an article under an issue. */
 export function isPublishedArticle(entry: JournalEntry): boolean {
   return entry.data.section === 'journal-article' && entry.data.issueNumber != null;
