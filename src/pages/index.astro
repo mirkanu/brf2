@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import { getCollection } from 'astro:content';
 import { render } from 'astro:content';
 import ArticleCard from '../components/ArticleCard.astro';
+import { isPublishedArticle } from '../lib/routes';
 
 const pages = await getCollection('pages');
 const home = pages.find(p => p.id === 'home');
@@ -12,8 +13,10 @@ const journal = await getCollection('journal');
 const podcasts = await getCollection('podcasts');
 const conferences = await getCollection('conferences');
 
+// Only journal articles that are published under an issue: the literature
+// entries and the archived blog posts have no route.
 const latestJournal = journal
-  .filter(j => j.data.datePublished)
+  .filter((j) => isPublishedArticle(j) && j.data.datePublished)
   .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
   .slice(0, 5);
 
@@ -27,9 +30,10 @@ const upcoming = conferences
   .filter(c => c.data.year >= currentYear)
   .sort((a, b) => a.data.year - b.data.year)[0];
 
-// Past conferences by year desc, top 3
+// Past conferences by year desc, top 3. A year of 0 is a migration artefact
+// (a review with no conference year) and is not a conference.
 const pastConfs = conferences
-  .filter(c => c.data.year < currentYear)
+  .filter(c => c.data.year > 0 && c.data.year < currentYear)
   .sort((a, b) => b.data.year - a.data.year)
   .slice(0, 3);
 

@@ -7,6 +7,7 @@ import ArticleToc from '../../../../components/ArticleToc.astro';
 import { getCollection, render } from 'astro:content';
 import { slugify } from '../../../../lib/format';
 import { decodeEntities } from '../../../../lib/text';
+import { isPublishedArticle, journalArticleSlug } from '../../../../lib/routes';
 
 export const prerender = true;
 
@@ -18,12 +19,12 @@ export async function getStaticPaths() {
   const paths: Array<{ params: { issue: string; slug: string }; props: { article: typeof articles[number]; issueNum: number; issue?: typeof issues[number] } }> = [];
 
   for (const article of articles) {
-    if (article.data.section !== 'journal-article') continue;
-    const issueNum = article.data.issueNumber;
-    if (issueNum == null) continue;
-    const idSlug = article.id.replace(/\.json$/, '');
+    // Only published articles get a route: an entry with no issue number —
+    // the blog posts, "Editorial: On Controversy" — stays unpublished.
+    if (!isPublishedArticle(article)) continue;
+    const issueNum = article.data.issueNumber!;
     // Slug source = existing filename slug minus "article-" prefix
-    const slug = idSlug.replace(/^article-/, '');
+    const slug = journalArticleSlug(article);
     const issue = issueByNumber.get(issueNum);
     if (!issue) continue;
     paths.push({
@@ -67,8 +68,7 @@ const bc = [
 ];
 
 const SITE = 'https://brf2.pages.dev';
-const idSlug = article.id.replace(/\.json$/, '');
-const slugClean = idSlug.replace(/^article-/, '');
+const slugClean = journalArticleSlug(article);
 const pageUrl = `${SITE}/journal/issue/issue-${String(issueNum).padStart(2, '0')}/${slugClean}/`;
 
 const publisher = {

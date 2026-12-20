@@ -1,6 +1,7 @@
 ---
 import Site from '../../../../layouts/Site.astro';
 import { decodeEntities } from '../../../../lib/text';
+import { entryUrl, isPublishedArticle } from '../../../../lib/routes';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 
@@ -15,9 +16,8 @@ export async function getStaticPaths() {
   // Map issueNumber -> articles
   const byIssue = new Map<number, typeof articles>();
   for (const a of articles) {
-    if (a.data.section !== 'journal-article') continue;
-    const n = a.data.issueNumber;
-    if (n == null) continue;
+    if (!isPublishedArticle(a)) continue;
+    const n = a.data.issueNumber!;
     if (!byIssue.has(n)) byIssue.set(n, [] as any);
     byIssue.get(n)!.push(a);
   }
@@ -132,8 +132,7 @@ if (pdfUrl) {
       <h2 class="font-serif text-2xl text-brand-ink border-b border-brand-ink/20 pb-3">Articles</h2>
       <ul class="mt-6 divide-y divide-brand-ink/10 border-y border-brand-ink/10">
         {articles.map((article) => {
-          const slug = article.id.replace(/\.json$/, '').replace(/^article-/, '');
-          const url = `/journal/issue/issue-${String(issueNum).padStart(2, '0')}/${slug}`;
+          const url = entryUrl(article)!;
           const authors = (article.data.authors ?? []).filter((s) => s && s.trim().length > 0);
           return (
             <li class="py-4">

@@ -2,6 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
+import { isPublishedArticle } from '../../lib/routes';
 
 const issues = await getCollection('journalIssues');
 const articles = await getCollection('journal');
@@ -9,9 +10,9 @@ const articles = await getCollection('journal');
 // Count articles per issue
 const countByIssue = new Map<number, number>();
 for (const a of articles) {
-  if (a.data.section !== 'journal-article') continue;
-  const n = a.data.issueNumber;
-  if (n == null) continue;
+  // Only published articles count: an entry with no issue has no route.
+  if (!isPublishedArticle(a)) continue;
+  const n = a.data.issueNumber!;
   countByIssue.set(n, (countByIssue.get(n) ?? 0) + 1);
 }
 

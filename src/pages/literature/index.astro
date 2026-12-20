@@ -2,10 +2,11 @@
 import Site from '../../layouts/Site.astro';
 import { getCollection } from 'astro:content';
 import ArticleCard from '../../components/ArticleCard.astro';
+import { isLiteratureEntry } from '../../lib/routes';
 
 const allArticles = await getCollection('journal');
 const articles = allArticles
-  .filter((entry) => entry.data.section === 'literature')
+  .filter((entry) => isLiteratureEntry(entry))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const years = Array.from(

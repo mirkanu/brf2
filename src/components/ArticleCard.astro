@@ -1,6 +1,7 @@
 ---
 import { fmtDate } from '../lib/format';
 import { decodeEntities } from '../lib/text';
+import { entryUrl } from '../lib/routes';
 import type { CollectionEntry } from 'astro:content';
 
 type AnyEntry = CollectionEntry<'journal'> | CollectionEntry<'conferences'> | CollectionEntry<'podcasts'>;
@@ -27,12 +28,19 @@ const authorLabel = authorNames.length === 0
   : authorNames.length === 1
   ? authorNames[0]
   : `${authorNames[0]} +${authorNames.length - 1}`;
-const link = href ?? `/${entry.collection}/${entry.id.replace(/\.json$/, '')}`;
+// The link comes from the route helper, so a card cannot point at a URL the
+// site does not publish. An entry with no route (an unpublished journal
+// entry) is rendered without a link.
+const link = href ?? entryUrl(entry);
 ---
 <li class="rounded-lg border border-brand-ink/15 bg-white p-5">
-  <a href={link} class="block hover:text-oxblood hover:underline transition-colors">
+  {link ? (
+    <a href={link} class="block hover:text-oxblood hover:underline transition-colors">
+      <p class="font-serif text-base sm:text-xl text-brand-ink leading-snug sm:leading-tight text-balance">{title}</p>
+    </a>
+  ) : (
     <p class="font-serif text-base sm:text-xl text-brand-ink leading-snug sm:leading-tight text-balance">{title}</p>
-  </a>
+  )}
   <p class="mt-2 text-sm text-brand-ink/70">{authorLabel}</p>
   <p class="mt-1 text-xs text-muted">
     {fmtDate(datePublished)}

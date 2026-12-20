@@ -4,9 +4,9 @@ Each task is one commit, with the issue number in the commit message.
 
 ## 1. Route helper and the homepage links
 
-- [ ] 1.1 Add a route helper in `src/lib/` that maps a journal, conference, podcast or literature collection entry to its published URL, and verify it returns `/journal/issue/issue-NN/<slug>/` for a journal article and `/literature/<slug>/` for a literature entry (#37)
-- [ ] 1.2 Make `ArticleCard` use the helper instead of building `/${collection}/${id}`, and verify the homepage's five latest-journal cards resolve 200 (#37)
-- [ ] 1.3 Exclude conference entries with `year: 0` from the conferences index, and verify `/conferences/0` is no longer linked and resolves 404 (#37)
+- [x] 1.1 Add a route helper in `src/lib/` that maps a journal, conference, podcast or literature collection entry to its published URL, and verify it returns `/journal/issue/issue-NN/<slug>/` for a journal article and `/literature/<slug>/` for a literature entry (#37)
+- [x] 1.2 Make `ArticleCard` use the helper instead of building `/${collection}/${id}`, and verify the homepage's five latest-journal cards resolve 200 (#37)
+- [x] 1.3 Exclude conference entries with `year: 0` from the conferences index, and verify `/conferences/0` is no longer linked and resolves 404 (#37)
 
 ## 2. Literature
 
