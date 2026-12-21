@@ -1,25 +1,24 @@
 # Project status — BRF2 Cloudflare Pages
 
-## Start here — the cutover work is planned and waiting
+## Start here — the first cutover change is applied, the next is waiting
 
 **Milestone #4 on GitHub, "Cutover to britishreformed.org — closing the
 migration gaps", is the current work.** Twelve issues, planned as three
-OpenSpec changes. All three are planned, validated, and committed; none has
-been applied yet.
+OpenSpec changes. All three are planned and validated.
 
-| Change | Issues | What it does |
-| --- | --- | --- |
-| `publish-migrated-content` | #37, #38, #39, #46 | Makes already-migrated content reachable — the route helper, the Literature section, the ten unrouted pages, the blog's explicit exclusion |
-| `migrate-assets-to-r2` | #40, #42, #43, #44 | Everything off Squarespace — 57 PDFs, 134 audio files, the 2012/2014 conferences, one season-per-year feed |
-| `content-discovery` | #45, #47, #48, #19 | 140 topic pages, search over all 426 articles, the outbound links |
+| Change | Issues | What it does | State |
+| --- | --- | --- | --- |
+| `publish-migrated-content` | #37, #38, #39, #46 | Makes already-migrated content reachable — the route helper, the Literature section, the ten unrouted pages, the blog's explicit exclusion | **Applied** — branch `feat/publish-migrated-content-37`, PR #50 |
+| `migrate-assets-to-r2` | #40, #42, #43, #44 | Everything off Squarespace — 57 PDFs, 134 audio files, the 2012/2014 conferences, one season-per-year feed | Planned |
+| `content-discovery` | #45, #47, #48, #19 | 140 topic pages, search over all 426 articles, the outbound links | Planned |
 
 **Apply them in that order.** The second and third build on the route shapes
 the first settles. `openspec/changes/README.md` holds the dependency map,
 and each change's `design.md` says what it depends on.
 
-To start, in a fresh session in this directory:
+To start the next one, in a fresh session in this directory:
 
-    openspec-apply-change publish-migrated-content
+    openspec-apply-change migrate-assets-to-r2
 
 Then, one change at a time, and only when you ask for it:
 

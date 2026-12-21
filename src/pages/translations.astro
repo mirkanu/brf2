@@ -1,0 +1,76 @@
+---
+import MigratedPage from '../components/MigratedPage.astro';
+import { getCollection } from 'astro:content';
+import { entryUrl, isPublishedArticle } from '../lib/routes';
+
+/**
+ * The languages the old Translations page listed. A journal article that
+ * carries one of these as a tag has a translation of it.
+ */
+const LANGUAGES = [
+  'Afrikaans',
+  'French',
+  'German',
+  'Hungarian',
+  'Indonesian',
+  'Italian',
+  'Korean',
+  'Macedonian',
+  'Portuguese',
+  'Polish',
+  'Russian',
+  'Spanish',
+];
+
+const articles = (await getCollection('journal')).filter((a) => isPublishedArticle(a));
+
+const byLanguage = new Map<string, typeof articles>();
+for (const article of articles) {
+  const tags = (article.data.tags ?? []).map((t) => t.trim().toLowerCase());
+  for (const language of LANGUAGES) {
+    if (!tags.includes(language.toLowerCase())) continue;
+    const list = byLanguage.get(language) ?? [];
+    list.push(article);
+    byLanguage.set(language, list);
+  }
+}
+
+const sections = LANGUAGES
+  .map((language) => ({
+    language,
+    articles: (byLanguage.get(language) ?? []).slice().sort((a, b) => {
+      const issue = (a.data.issueNumber ?? 0) - (b.data.issueNumber ?? 0);
+      if (issue !== 0) return issue;
+      return a.data.title.localeCompare(b.data.title);
+    }),
+  }))
+  .filter((section) => section.articles.length > 0);
+---
+<MigratedPage
+  id="translations"
+  title="Translations"
+  description="BRJ articles and BRF books and pamphlets that have been translated into other languages."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Translations' }]}
+>
+  {sections.length === 0 ? (
+    <p>No translated articles are recorded yet.</p>
+  ) : (
+    sections.map((section) => (
+      <section class="mt-8">
+        <h3 class="font-serif text-xl text-brand-ink">{section.language}</h3>
+        <ul class="mt-2 space-y-1">
+          {section.articles.map((article) => (
+            <li>
+              <a href={entryUrl(article)!} class="hover:text-oxblood hover:underline">
+                {article.data.title}
+              </a>
+              {article.data.issueNumber != null && (
+                <span class="ml-2 text-xs text-muted">Issue {article.data.issueNumber}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
+</MigratedPage>

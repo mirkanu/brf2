@@ -8,12 +8,12 @@ authors:
 
 ## Latest BRJ Available Online
 
-(The newest issue is only available to [subscribers](/membership)).
+(The newest issue is only available to [subscribers](/membership/)).
 
 ## Most Popular from the Archives
 
 # Archive
 
-Search titles & authors (search article content [here](/search-)):
+Search titles & authors in the [Journal index](/journal/).
 
 ## Articles

@@ -4,7 +4,7 @@ legacyPath: "/journal/articles/british-reformed-journal/issue-11-july-september-
 datePublished: "2010-10-30 00:00:00"
 authors:
   - "DavidBlunt"
-issueNumber: null
+issueNumber: 11
 issueYear: null
 ---
 

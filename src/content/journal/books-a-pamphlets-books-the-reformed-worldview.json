@@ -3,7 +3,8 @@
   "legacyPath": "/literature/books-a-pamphlets/books/the-reformed-worldview",
   "datePublished": "2012-09-17 00:00:00",
   "authors": [
-    "manuelkuhs@gmail.com"
+    "Herman Hanko",
+    "David J. Engelsma"
   ],
   "tags": [
     "Herman Hanko",
@@ -15,5 +16,7 @@
   "primaryCategory": "book",
   "issueNumber": null,
   "issueYear": null,
-  "section": "journal-article"
+  "section": "literature",
+  "coverImage": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/reformed-worldview.webp",
+  "storeUrl": "https://cprc.co.uk/product/reformed-worldview/"
 }

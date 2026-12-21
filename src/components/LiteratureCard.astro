@@ -1,0 +1,63 @@
+---
+import { decodeEntities } from '../lib/text';
+import type { CollectionEntry } from 'astro:content';
+
+type LiteratureEntry = CollectionEntry<'journal'>;
+
+interface Props {
+  entry: LiteratureEntry;
+  /** The cover image on R2, when the entry has one. */
+  cover?: string | null;
+  /** The store the item is sold from, when it is sold. */
+  storeUrl?: string | null;
+  /** The entry's own page on this site, used when there is no store. */
+  href?: string;
+}
+
+const { entry, cover = null, storeUrl = null, href } = Astro.props;
+
+const title = decodeEntities(entry.data.title);
+const authorNames: string[] = Array.isArray(entry.data.authors)
+  ? entry.data.authors.filter((s: string) => s && s.trim().length > 0)
+  : [];
+const kind = entry.data.primaryCategory ?? (entry.data.rawCategories ?? [])[0] ?? '';
+const detailHref = href ?? `/literature/${entry.id.replace(/\.json$/, '')}/`;
+// A book goes to the shop; anything else goes to its own page on this site.
+const isStoreLink = Boolean(storeUrl);
+const target = storeUrl ?? detailHref;
+---
+
+<li
+  class="group relative flex flex-col overflow-hidden rounded-lg border border-brand-ink/15 bg-white transition-shadow hover:shadow-md"
+  data-store-url={isStoreLink ? target : undefined}
+  data-store-title={isStoreLink ? title : undefined}
+>
+  {cover && (
+    <div class="flex h-64 items-center justify-center overflow-hidden bg-[var(--surface-2)] p-4">
+      <img
+        src={cover}
+        alt={`Cover of ${title}`}
+        loading="lazy"
+        class="max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+      />
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-serif text-lg leading-snug text-brand-ink group-hover:text-oxblood">
+      {title}
+    </h3>
+    {authorNames.length > 0 && (
+      <p class="mt-1 text-sm text-brand-ink/70">{authorNames.join(', ')}</p>
+    )}
+    {kind && (
+      <p class="mt-2 text-xs uppercase tracking-wider text-muted">{kind}</p>
+    )}
+  </div>
+  <!-- The whole card is the link. For a book the click is intercepted by the
+       store notice; for anything else it follows the link normally. -->
+  <a
+    href={target}
+    class="absolute inset-0"
+    aria-label={isStoreLink ? `${title} — available from the CPRC store` : `${title} — read on this site`}
+  ></a>
+</li>

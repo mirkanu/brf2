@@ -10,7 +10,9 @@
     "sitemap": "node scratch/phase-2/gen-sitemaps.mjs",
     "sitemap:dry": "OUT_DIR=public PROJECT_ROOT=. WALK_DIRS=dist node scratch/phase-2/gen-sitemaps.mjs",
     "sitemap:public": "OUT_DIR=public PROJECT_ROOT=. WALK_DIRS=dist node scratch/phase-2/gen-sitemaps.mjs",
-    "redirects": "node scratch/phase-2/gen-redirects.mjs"
+    "redirects": "node scratch/phase-2/gen-redirects.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "route-shapes": "node scripts/gen-route-shapes.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

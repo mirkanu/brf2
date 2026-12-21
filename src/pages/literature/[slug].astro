@@ -2,23 +2,70 @@
 import Site from '../../layouts/Site.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import { getCollection, render } from 'astro:content';
+import { entrySlug, isLiteratureEntry } from '../../lib/routes';
 
 export async function getStaticPaths() {
   const allArticles = await getCollection('journal');
   return allArticles
-    .filter((entry) => (entry.data as any).section === 'literature')
+    .filter((entry) => isLiteratureEntry(entry))
     .map((entry) => ({
-      params: { slug: entry.id.replace(/\.json$/, '') },
+      params: { slug: entrySlug(entry) },
       props: { entry },
     }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+
+// The body lives beside the metadata in the `journalBodies` collection.
+const articleId = entrySlug(entry);
+const bodies = await getCollection('journalBodies');
+const body = bodies.find((b) => b.id === `${articleId}.md` || b.id === articleId);
+const { Content } = body ? await render(body) : { Content: () => null };
 const description = (entry.data as any).description ?? entry.data.title;
+
+// Documents the entry publishes — the photocopies of a bulletin, say — each
+// with a cover image.
+const documents = (entry.data as any).documents ?? null;
 ---
+
 <Site title={entry.data.title} description={description}>
-  <ArticleBody entry={entry}>
+  <ArticleBody
+    entry={entry}
+    kindLabel="Literature"
+    hideFiledUnder
+    hidePrimaryCategory
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Literature', href: '/literature/' }, { label: entry.data.title }]}
+  >
     <Content />
   </ArticleBody>
+
+  {documents && documents.length > 0 && (
+    <section class="bg-white">
+      <div class="mx-auto max-w-6xl px-6 py-12">
+        <h2 class="font-serif text-2xl text-brand-ink border-b border-brand-ink/20 pb-3">The issues</h2>
+        <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {documents.map((doc: { label: string; url: string; coverUrl: string | null; note: string | null }) => (
+            <li>
+              <a href={doc.url} class="group block" target="_blank" rel="noopener">
+                {doc.coverUrl && (
+                  <img
+                    src={doc.coverUrl}
+                    alt={`First page of ${doc.label}`}
+                    width="240"
+                    height="320"
+                    loading="lazy"
+                    class="w-full border border-brand-ink/15 bg-[var(--surface-2)] object-contain"
+                  />
+                )}
+                <p class="mt-2 font-serif text-base leading-snug text-brand-ink group-hover:text-oxblood group-hover:underline">
+                  {doc.label}
+                </p>
+                <p class="text-xs text-muted">PDF</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 </Site>

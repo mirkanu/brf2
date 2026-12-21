@@ -4,6 +4,7 @@ import ArticleToc from "../../components/ArticleToc.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
 import { speakerSlug, isTbdSpeaker } from "../../lib/speakers";
+import { entryUrl } from "../../lib/routes";
 
 export async function getStaticPaths() {
   const confs = await getCollection("conferences");
@@ -52,9 +53,22 @@ const venuePhotoUrl = d.venuePhoto ?? null;
 // Prev/Next navigation: walk the conferences collection by year.
 const pageTitle = `${d.title} | ${d.year} BRF Conference`;
 const _allConfs = await getCollection("conferences");
+// Only a year with a conference of its own is a destination; a year of 0
+// is a migration artefact and has no page.
+// Reviews that were migrated as conference entries of their own are published
+// on this site; map their old address to the local route.
+const _localReviewHref = new Map<string, string>();
+for (const c of _allConfs as any[]) {
+  const legacy = c.data?.legacyPath;
+  const url = entryUrl(c);
+  if (!legacy || !url) continue;
+  _localReviewHref.set(legacy, url);
+  _localReviewHref.set(`https://www.britishreformed.org${legacy}`, url);
+}
+
 const _yearsWithPages = _allConfs
   .map((c: any) => c.data?.year)
-  .filter((y: any): y is number => typeof y === "number");
+  .filter((y: any): y is number => typeof y === "number" && y > 0);
 const _sortedYears = Array.from(new Set(_yearsWithPages)).sort((a: number, b: number) => a - b);
 const _idx = _sortedYears.indexOf(d.year);
 const _prevYear = _idx > 0 ? _sortedYears[_idx - 1] : null;
@@ -291,7 +305,13 @@ const YouTubeIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
               {(d.reviews ?? []).map((r: any) => {
                 const author = (r.author ?? r.title ?? "Reviewer").toString();
                 const authorSlug = author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                const href = r.url ?? `/conferences/${d.year}/review-${authorSlug}/`;
+                // A review that is a conference entry of its own is published
+                // on this site; one that is a file or an old-site page keeps
+                // its own address. The fallback is this page's own reviews
+                // section, never a URL that does not exist.
+                const raw = r.href ?? r.url;
+                const local = raw ? _localReviewHref.get(raw) : undefined;
+                const href = local ?? (raw ? String(raw) : "#reviews");
                 return (
                   <article class="border-b border-brand-ink/10 pb-4 last:border-b-0">
                     <a href={href} class="font-serif text-lg font-semibold text-brand-ink underline decoration-brand-ink/30 underline-offset-2 hover:decoration-brand-ink">{r.title}</a>

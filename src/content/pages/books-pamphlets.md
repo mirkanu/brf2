@@ -8,4 +8,4 @@ authors:
 
 The BRF publishes books based on conference speeches. These can be found below, along with ordering information.
 
-Some of these have also been [translated into other languages](https://www.britishreformed.org/translations).
+Some of these have also been [translated into other languages](/translations/).

@@ -93,6 +93,22 @@ const journal = defineCollection({
     issueNumber: z.number().int().nullable().default(null),
     issueYear: z.number().int().nullable().default(null),
     pdfLink: z.string().nullable().default(null),
+    /** A literature entry's cover image (R2). */
+    coverImage: z.string().nullable().default(null),
+    /** Where the item is sold — the CPRC store, for books and pamphlets. */
+    storeUrl: z.string().nullable().default(null),
+    /** Documents the entry publishes, each with a cover image. */
+    documents: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          coverUrl: z.string().nullable().default(null),
+          note: z.string().nullable().default(null),
+        }),
+      )
+      .nullable()
+      .default(null),
   }),
 });
 
@@ -131,4 +147,14 @@ const pages = defineCollection({
   schema: baseSchema,
 });
 
-export const collections = { journal, journalBodies, journalIssues, conferences, podcasts, pages };
+/**
+ * Bodies for the migrated static pages: one .md per page, filename matching
+ * the page id (without .json). The page routes look the body up by id and
+ * render it, the way the journal article route does.
+ */
+const pagesBodies = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({}),
+});
+
+export const collections = { journal, journalBodies, journalIssues, conferences, podcasts, pages, pagesBodies };

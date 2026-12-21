@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import type { APIContext } from "astro";
+import { entryUrl, isPublishedArticle } from "../lib/routes";
 
 type Item = {
   title: string;
@@ -40,14 +41,15 @@ export async function GET(context: APIContext) {
   const items: Item[] = [];
 
   for (const entry of journal) {
-    if (entry.data.section && entry.data.section !== "journal-article") continue;
-    const issue = entry.data.issueNumber ?? "unknown";
-    const slug = entry.id.replace(/\.json$/, "");
+    // Only published articles: an entry with no issue number (the blog
+    // posts, "Editorial: On Controversy") has no route and is not in the feed.
+    if (!isPublishedArticle(entry)) continue;
+    const issue = entry.data.issueNumber!;
     const pub = toDate(entry.data.datePublished);
     if (!pub) continue;
     items.push({
       title: entry.data.title,
-      link: `/journal/issue/issue-${String(issue).padStart(2, "0")}/${slug}/`,
+      link: entryUrl(entry)!,
       pubDate: pub,
       description: `Issue ${issue} — ${(entry.data.rawCategories ?? []).join(", ")}`.trim(),
       categories: [String(issue)],
@@ -93,9 +95,8 @@ export async function GET(context: APIContext) {
 
   const journalIndex = new Map<string, string | undefined>();
   for (const entry of journal) {
-    if (entry.data.section && entry.data.section !== "journal-article") continue;
-    const slug = entry.id.replace(/\.json$/, "");
-    journalIndex.set(slug, pickAuthorSlug(entry.data.authors));
+    if (!isPublishedArticle(entry)) continue;
+    journalIndex.set(entry.id.replace(/\.json$/, ""), pickAuthorSlug(entry.data.authors));
   }
 
   const itemsWithAuthor: RssItem[] = top.map((it) => {

@@ -1,15 +1,17 @@
 ---
 import Site from '../../layouts/Site.astro';
 import { getCollection } from 'astro:content';
-import ArticleCard from '../../components/ArticleCard.astro';
+import LiteratureCard from '../../components/LiteratureCard.astro';
+import StoreModal from '../../components/StoreModal.astro';
+import { isLiteratureEntry } from '../../lib/routes';
 
-const allArticles = await getCollection('journal');
-const articles = allArticles
-  .filter((entry) => entry.data.section === 'literature')
+const allEntries = await getCollection('journal');
+const entries = allEntries
+  .filter((entry) => isLiteratureEntry(entry))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const years = Array.from(
-  new Set(articles.map((a) => a.data.issueYear ?? new Date(a.data.datePublished).getFullYear())),
+  new Set(entries.map((a) => a.data.issueYear ?? new Date(a.data.datePublished).getFullYear())),
 ).sort((a, b) => Number(b) - Number(a));
 ---
 <Site title="Literature" description="BRF literature — books, pamphlets, and translations curated by the British Reformed Fellowship.">
@@ -33,12 +35,20 @@ const years = Array.from(
       </div>
     )}
 
-    {articles.length === 0 ? (
+    {entries.length === 0 ? (
       <p class="text-[var(--muted)]">No literature entries yet.</p>
     ) : (
-      <ul class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-        {articles.map((entry) => <ArticleCard article={entry} />)}
+      <ul class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {entries.map((entry) => (
+          <LiteratureCard
+            entry={entry}
+            cover={entry.data.coverImage ?? null}
+            storeUrl={entry.data.storeUrl ?? null}
+          />
+        ))}
       </ul>
     )}
   </div>
+
+  <StoreModal />
 </Site>

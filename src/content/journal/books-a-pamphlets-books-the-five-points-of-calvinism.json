@@ -3,7 +3,8 @@
   "legacyPath": "/literature/books-a-pamphlets/books/the-five-points-of-calvinism",
   "datePublished": "2010-07-24 16:57:57",
   "authors": [
-    "manuelkuhs@gmail.com"
+    "Herman Hanko",
+    "David J. Engelsma"
   ],
   "tags": [
     "Herman Hanko",
@@ -15,7 +16,9 @@
   "primaryCategory": "book",
   "issueNumber": null,
   "issueYear": null,
-  "section": "journal-article",
+  "section": "literature",
   "pdfLink": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/fivepoints.pdf",
-  "legacyPdfUrl": "http://www.britishreformed.org/s/fivepoints.pdf"
+  "legacyPdfUrl": "http://www.britishreformed.org/s/fivepoints.pdf",
+  "coverImage": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/five-points-of-calvinism.gif",
+  "storeUrl": "https://cprc.co.uk/product/five-points-of-calvinism/"
 }

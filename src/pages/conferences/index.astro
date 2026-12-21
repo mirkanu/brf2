@@ -6,10 +6,14 @@ import { getCollection } from 'astro:content';
 
 const all = await getCollection('conferences');
 const currentYear = new Date().getFullYear();
-const upcoming = all
+// A year of 0 is a migration artefact — a review with no conference year.
+// It is not a conference, so the index does not list it and no page links to
+// /conferences/0.
+const conferences = all.filter(c => c.data.year > 0);
+const upcoming = conferences
   .filter(c => c.data.year >= currentYear)
   .sort((a, b) => a.data.year - b.data.year);
-const past = all
+const past = conferences
   .filter(c => c.data.year < currentYear)
   .sort((a, b) => b.data.year - a.data.year);
 
