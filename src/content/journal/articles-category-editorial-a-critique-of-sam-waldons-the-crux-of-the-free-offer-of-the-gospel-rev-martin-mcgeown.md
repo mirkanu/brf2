@@ -13,4 +13,4 @@ tags:
 
 View this article (PDF file)
 
-[Part 1](/s/Issue-7011-Editorial.pdf) [Part 2](/s/Issue-7012-Editorial.pdf)
+[Part 1](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-7011-Editorial.pdf) [Part 2](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-7011-Editorial.pdf)

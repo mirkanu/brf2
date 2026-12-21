@@ -13,6 +13,6 @@ tags:
   - "limited atonement"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a619e4b0172c0d398607/1402512921012/development%20of%20doctrine%20of%20covenant%206.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-issue-38-summer-2003-the-development-of-the-doctrine-of-the-covenant-4-augustine-and-sovereign-grace-3.pdf) (PDF file)
 
 This article is also available in [Spanish](https://cprc.co.uk/languages/spanish-anselmnecessityofatonement/).

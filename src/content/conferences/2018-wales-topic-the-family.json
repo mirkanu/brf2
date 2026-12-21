@@ -33,70 +33,80 @@
       "title": "The Divine Origin of the Family",
       "speaker": "Rev. A. Lanning",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/01-divine-origin.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/01-divine-origin.mp3",
+      "mp3Bytes": 11587817
     },
     {
       "number": 2,
       "title": "The Authoritative Content of the Gospel",
       "speaker": "Prof. D. Engelsma",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/02-authoritative-content.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/02-authoritative-content.mp3",
+      "mp3Bytes": 11842361
     },
     {
       "number": 3,
       "title": "The God-Fearing Man and His Virtuous Wife",
       "speaker": "Rev. A. Lanning",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/03-god-fearing-man.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/03-god-fearing-man.mp3",
+      "mp3Bytes": 12514855
     },
     {
       "number": 4,
       "title": "The Reformed Family: Parents and Children",
       "speaker": "Prof. D. Engelsma",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/04-reformed-family.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/04-reformed-family.mp3",
+      "mp3Bytes": 15533047
     },
     {
       "number": 5,
       "title": "It Is Good to Be Single",
       "speaker": "Rev. A. Lanning",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/05-good-to-be-single.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/05-good-to-be-single.mp3",
+      "mp3Bytes": 16170430
     },
     {
       "number": 6,
       "title": "Unbiblical Divorce and Adulterous Remarriage: A Scandal",
       "speaker": "Prof. D. Engelsma",
       "kind": "speech",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/06-unbiblical-divorce.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/06-unbiblical-divorce.mp3",
+      "mp3Bytes": 13404917
     },
     {
       "number": null,
       "title": "Introductory Speech",
       "speaker": "Rev. M. McGeown",
       "kind": "special-lecture",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/07-intro-speech.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/07-intro-speech.mp3",
+      "mp3Bytes": 8461302
     },
     {
       "number": null,
       "title": "The God of the Living (Matt. 22:23–33)",
       "speaker": "Rev. A. Lanning",
       "kind": "lords-day",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/08-god-of-living.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/08-god-of-living.mp3",
+      "mp3Bytes": 11283317
     },
     {
       "number": null,
       "title": "Eunuchs Keeping the Sabbath",
       "speaker": "Rev. A. Stewart",
       "kind": "lords-day",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/09-eunuchs-sabbath.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/09-eunuchs-sabbath.mp3",
+      "mp3Bytes": 11472770
     },
     {
       "number": null,
       "title": "Spousal Abuse in the Christian Community",
       "speaker": "Prof. D. Engelsma",
       "kind": "special-lecture",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/10-spousal-abuse.mp3"
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2018/10-spousal-abuse.mp3",
+      "mp3Bytes": 15922852
     }
   ],
   "section": "conference"

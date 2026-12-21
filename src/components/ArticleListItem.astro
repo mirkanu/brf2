@@ -3,7 +3,7 @@ import { fmtDate } from '../lib/format';
 import { decodeEntities } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
-type AnyEntry = CollectionEntry<'journal'> | CollectionEntry<'conferences'> | CollectionEntry<'podcasts'>;
+type AnyEntry = CollectionEntry<'journal'> | CollectionEntry<'conferences'>;
 
 interface Props {
   entry: AnyEntry;

@@ -11,4 +11,4 @@ tags:
   - "calvinism"
 ---
 
-[Click Here](/s/Issue-226-Book-Reviews.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-226-Book-Reviews.pdf)

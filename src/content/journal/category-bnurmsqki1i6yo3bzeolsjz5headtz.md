@@ -11,4 +11,4 @@ tags:
   - "church history"
 ---
 
-[Click Here](/s/John-Kennedy-of-Dingwall0001.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-11-July-Sept-1995-john-kennedy-of-dingwall.pdf)

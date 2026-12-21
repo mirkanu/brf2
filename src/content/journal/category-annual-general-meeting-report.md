@@ -10,4 +10,4 @@ tags:
   - "brf history"
 ---
 
-[View Here](/s/Annual-General-Meeting-Secretary-Report-1.pdf)
+[View Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Annual-General-Meeting-Secretary-Report-1.pdf)

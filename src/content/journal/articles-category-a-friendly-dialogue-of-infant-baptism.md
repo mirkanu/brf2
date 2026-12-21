@@ -11,4 +11,4 @@ tags:
   - "baptists"
 ---
 
-[Click Here](/s/Issue-348-A-Friendly-Dialogue.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-348-A-Friendly-Dialogue.pdf)

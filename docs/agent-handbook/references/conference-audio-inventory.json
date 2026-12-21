@@ -1,0 +1,1419 @@
+{
+ "note": "Every conference recording from 1992 to 2014, with the address it had on the old site, the file it was (by content), and where it lives on R2. The old site held these 88 recordings as 218 addresses: the same file is published on the conference page and again in the podcast collection, often under another name, so the files were matched by their SHA-256 and not by their address. Counting the whole old site - every conference page, the master index and the podcast collection - gives 130 distinct files, not the 134 the plan expected: the 1992 conference publishes a cleaned-up copy of each of its seven speeches, and one of those copies is the same file as the original.",
+ "recordings": [
+  {
+   "year": 1992,
+   "position": 1,
+   "title": "The Source of the Covenant in the God Triune",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1-The-Source-of-the-Covenant-In-The-God-Triune-1992-DONE.mp3",
+    "/s/1_Source_Covenant_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66c203878b6606789a882ebc/1723990940646/1.%2BThe%2BSource%2Bof%2Bthe%2BCovenant%2BIn%2BThe%2BGod%2BTriune%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "934130e5c12ccd2571e7b2c482d0826fbd990b36b3898823e5ef041d3089532e",
+   "bytes": 15794928,
+   "r2Key": "audio/conferences/1992/01-the-source-of-the-covenant-in-the-god-triune.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/01-the-source-of-the-covenant-in-the-god-triune.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 2,
+   "title": "The Covenant with Adam, a Covenant of Works",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2-Covenant-with-Adam-a-Covenant-of-Works-1992-DONE.mp3",
+    "/s/2_Works_Covenant_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66c204ec81b3f80bd9d0b68b/1723991302015/2.%2BCovenant%2Bwith%2BAdam%2C%2Ba%2BCovenant%2Bof%2BWorks%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "792facc018796362de4a78c8b04c1f06d98162d07c48240d5579483653910289",
+   "bytes": 18656208,
+   "r2Key": "audio/conferences/1992/02-the-covenant-with-adam-a-covenant-of-works.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/02-the-covenant-with-adam-a-covenant-of-works.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 3,
+   "title": "The Cosmic Character of the Covenant",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/3-The-Cosmic-Charactor-of-the-Covenant-1992-DONE.mp3",
+    "/s/3_Cosmic_Covenant_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb41942ff2cd3d401eaf17/1724596651916/3.%2BThe%2BCosmic%2BCharactor%2Bof%2Bthe%2BCovenant%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "88abdc690915e28cdbe4f800e6bc2320b770154ced3f28199a7e7a1f8084e1a1",
+   "bytes": 17035200,
+   "r2Key": "audio/conferences/1992/03-the-cosmic-character-of-the-covenant.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/03-the-cosmic-character-of-the-covenant.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 4,
+   "title": "The Covenant Children of Abraham",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/4-The-Covenant-Children-of-Abraham-1992-DONE.mp3",
+    "/s/4_Covenant_Children_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4bd447b70d70f1d01906/1724599265988/4.%2B%2BThe%2BCovenant%2BChildren%2Bof%2BAbraham%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "4f8dc607aedbc51f206baa1908edf82b969122d287eeca8c55ba878e0ab2fec2",
+   "bytes": 8955648,
+   "r2Key": "audio/conferences/1992/04-the-covenant-children-of-abraham.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/04-the-covenant-children-of-abraham.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 5,
+   "title": "The Covenant Calling of the Antithetical Life",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/5-Covenant-Calling-of-the-Antithetical-Life-DONE.mp3",
+    "/s/5_Covenant_Antithetical_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4cc31d661c430a04c5dc/1724599515741/5.%2BCovenant%2BCalling%2Bof%2Bthe%2BAntithetical%2BLife%2BDONE.mp3"
+   ],
+   "sha256": "5c5ca1f22d69da2d69c0da9787273ea9fe40d84184aefcfce8ae25527e8df8a7",
+   "bytes": 18113040,
+   "r2Key": "audio/conferences/1992/05-the-covenant-calling-of-the-antithetical-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/05-the-covenant-calling-of-the-antithetical-life.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 6,
+   "title": "The Covenant as a Pattern for Marriage",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/6-The-Covenant-as-a-Pattern-of-Marriage-1992-DONE.mp3",
+    "/s/6_Covenant_Marriage_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4d595eb827561a42a5d2/1724599665086/6.%2BThe%2BCovenant%2Bas%2Ba%2BPattern%2Bof%2BMarriage%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "1045aeaea3170c9d6533ca9d08985362c75d23f499d9a3b2e1c3263685219b3a",
+   "bytes": 17285616,
+   "r2Key": "audio/conferences/1992/06-the-covenant-as-a-pattern-for-marriage.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/06-the-covenant-as-a-pattern-for-marriage.mp3"
+  },
+  {
+   "year": 1992,
+   "position": 7,
+   "title": "The Training and Rearing of Covenant Children",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 7,
+   "oldSiteUrls": [
+    "/s/7_Training-Children-Covenant-1992-DONE.mp3",
+    "/s/7_Training_Children_Covenant_1992.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4dd05eb827561a42c364/1724599783723/7_Training%2BChildren%2BCovenant%2B1992%2BDONE.mp3"
+   ],
+   "sha256": "5716da53ea1e435cf0027a3d4524642581fc172c9a794c5270360dd1df6cc01b",
+   "bytes": 17283029,
+   "r2Key": "audio/conferences/1992/07-the-training-and-rearing-of-covenant-children.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/07-the-training-and-rearing-of-covenant-children.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 1,
+   "title": "Sovereign Grace and Predestination",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandpredestination-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4e24e3c17103b0632f87/1724599859455/sovereigngraceandpredestination%2B%282%29.mp3"
+   ],
+   "sha256": "c146aa6f0738dea0f65c196d89955840679956833d4ad8999f08d391a259971f",
+   "bytes": 10823941,
+   "r2Key": "audio/conferences/1994/01-sovereign-grace-and-predestination.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/01-sovereign-grace-and-predestination.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 2,
+   "title": "Sovereign Grace and The Cross of Christ",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandthecrossofchrist-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4ee35eb827561a42fdbb/1724600052248/sovereigngraceandthecrossofchrist%2B%282%29.mp3"
+   ],
+   "sha256": "534979de3b89ef255fc09a566070cdbc1fb3ae9b6b2a9c28ad24775818317803",
+   "bytes": 11944594,
+   "r2Key": "audio/conferences/1994/02-sovereign-grace-and-the-cross-of-christ.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/02-sovereign-grace-and-the-cross-of-christ.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 3,
+   "title": "Sovereign Grace and The Preaching of the Gospel",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandthepreachingofthegospel-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4f22d5bacd04f0458446/1724600115650/sovereigngraceandthepreachingofthegospel%2B%282%29.mp3"
+   ],
+   "sha256": "e78fd5de7a55e909f166433db7920f29efc794ce9db99134e763d0c5c6012a8c",
+   "bytes": 12013087,
+   "r2Key": "audio/conferences/1994/03-sovereign-grace-and-the-preaching-of-the-gospel.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/03-sovereign-grace-and-the-preaching-of-the-gospel.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 4,
+   "title": "Sovereign Grace and The Development of Sin",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandthedevelopementofsin-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4f56134f600d0fccec0a/1724600167565/sovereigngraceandthedevelopementofsin%2B%282%29.mp3"
+   ],
+   "sha256": "6aa9879d1063ec0f8bafe4d09bb96ca1b9a7412814c40b7645196dcb636115a3",
+   "bytes": 12609306,
+   "r2Key": "audio/conferences/1994/04-sovereign-grace-and-the-development-of-sin.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/04-sovereign-grace-and-the-development-of-sin.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 5,
+   "title": "Sovereign Grace and Application of Salvation",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandtheapplicationofsalvation-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb4fb0793a996448c090e3/1724600256244/sovereigngraceandtheapplicationofsalvation%2B%282%29.mp3"
+   ],
+   "sha256": "6a5f38d7ad5273de8935e12219255d6211b287ac25cb4441f4ed37f1f25abd69",
+   "bytes": 11043997,
+   "r2Key": "audio/conferences/1994/05-sovereign-grace-and-application-of-salvation.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/05-sovereign-grace-and-application-of-salvation.mp3"
+  },
+  {
+   "year": 1994,
+   "position": 6,
+   "title": "Sovereign Grace and Circumstances of Life",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/sovereigngraceandthecircumstanceoflife-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb50236c91897df744680d/1724600373891/sovereigngraceandthecircumstanceoflife%2B%2B%282%29.mp3"
+   ],
+   "sha256": "3cf55f6dd08cb8c87bacec6846676907d57908a12f931003c142b7bff68b1efb",
+   "bytes": 12898482,
+   "r2Key": "audio/conferences/1994/06-sovereign-grace-and-circumstances-of-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/06-sovereign-grace-and-circumstances-of-life.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 1,
+   "title": "The Church: Elected in Christ",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/the-church-elected-in-Christ-1.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb50865fa9344c9e45b0b7/1724600470182/the%2Bchurch%2Belected%2Bin%2BChrist%2B1.mp3"
+   ],
+   "sha256": "61acd970ae8a896beaae0cdfeb2ac124bf5904cd86486df1dbddc57221b76ea7",
+   "bytes": 10770808,
+   "r2Key": "audio/conferences/1996/01-the-church-elected-in-christ.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/01-the-church-elected-in-christ.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 2,
+   "title": "The Church: Gathered by the Gospel",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/the-church-gathered-by-the-gospel-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb50da8be0a278b7ff1fc2/1724600554425/the%2Bchurch%2Bgathered%2Bby%2Bthe%2Bgospel%2B2.mp3"
+   ],
+   "sha256": "90c5183ced6b9608db9c11b26f093136e6fd31b2ba74332437b63617fa1dfebe",
+   "bytes": 11695700,
+   "r2Key": "audio/conferences/1996/02-the-church-gathered-by-the-gospel.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/02-the-church-gathered-by-the-gospel.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 3,
+   "title": "The Church: Its Nature",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/the-church-its-nature-3.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb51136fd8b37404eec743/1724600618018/the%2Bchurch%2Bits%2Bnature%2B3.mp3"
+   ],
+   "sha256": "87dbfaf4d534a69a1b73e0f6023aa91109dc859f11466bf6bab21682bf561ddd",
+   "bytes": 16560744,
+   "r2Key": "audio/conferences/1996/03-the-church-its-nature.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/03-the-church-its-nature.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 4,
+   "title": "The Church: Its Institutional Form",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/the-church-its-institutional-form-4.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb514b21c692384fde2bd1/1724600672281/the%2Bchurch%2Bits%2Binstitutional%2Bform%2B4.mp3"
+   ],
+   "sha256": "3cdae0b553d94b89eacca119759bf807d1e7db6ebf0d38afb5c89554faa4d502",
+   "bytes": 14796539,
+   "r2Key": "audio/conferences/1996/04-the-church-its-institutional-form.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/04-the-church-its-institutional-form.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 5,
+   "title": "The Church: Its Marks",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/the-church-its-marks-5.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb517d1347712fcde37cec/1724600716124/the%2Bchurch%2Bits%2Bmarks%2B5.mp3"
+   ],
+   "sha256": "eebfca38671021138476b356f2965ef7047a229241f73f329374e4ff259fe361",
+   "bytes": 9990583,
+   "r2Key": "audio/conferences/1996/05-the-church-its-marks.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/05-the-church-its-marks.mp3"
+  },
+  {
+   "year": 1996,
+   "position": 6,
+   "title": "The Church: Its Sacraments",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/the-church-its-sacraments-6.mp3"
+   ],
+   "sha256": "e4a3efcf931a8b1bb6eea24447de263e7968a74cd6411f1542e12db28d172ce9",
+   "bytes": 16324232,
+   "r2Key": "audio/conferences/1996/06-the-church-its-sacraments.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/06-the-church-its-sacraments.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 1,
+   "title": "The Idea of the World's End",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyTheIdeaoftheWorldsEnd.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5311084ee35bcf236386/1724601119727/1998BRFEschatologyTheIdeaoftheWorld_sEnd.mp3"
+   ],
+   "sha256": "5579b56408b6c48e53f719129fa30d36e79bdf1c3d39e32e955c26753aa88ec4",
+   "bytes": 10374583,
+   "r2Key": "audio/conferences/1998/01-the-idea-of-the-world-s-end.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/01-the-idea-of-the-world-s-end.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 2,
+   "title": "The Millenium",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyTheMillenium.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5366149104608b5bee78/1724601208869/1998BRFEschatologyTheMillenium.mp3"
+   ],
+   "sha256": "074ebbb46b10aa1538ff8f4f2272428e16732e0fcaa5125c7d1870453bdef367",
+   "bytes": 12941897,
+   "r2Key": "audio/conferences/1998/02-the-millenium.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/02-the-millenium.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 3,
+   "title": "The Signs of Christ's Return",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyTheSignsofChristsComing.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb53b1f8011041cea268fc/1724601284258/1998BRFEschatologyTheSignsofChrist_sComing.mp3"
+   ],
+   "sha256": "d9eaf554937cd9751c66e75a91b153af63ce0820770466e594a728dd9524fd94",
+   "bytes": 13677453,
+   "r2Key": "audio/conferences/1998/03-the-signs-of-christ-s-return.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/03-the-signs-of-christ-s-return.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 4,
+   "title": "Christ's Return",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyChristsReturn-sltj.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb53ebba358f0361cc6c2e/1724601342560/1998BRFEschatologyChrist_sReturn.mp3"
+   ],
+   "sha256": "131c7848a4141d7573182863a475a75daf646bd760df04723bd812914f702c26",
+   "bytes": 13860676,
+   "r2Key": "audio/conferences/1998/04-christ-s-return.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/04-christ-s-return.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 5,
+   "title": "The Great Judgment Day",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyTheGreatJudgementDay.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb541506d2a16e012b0501/1724601383558/1998BRFEschatologyTheGreatJudgementDay.mp3"
+   ],
+   "sha256": "f9fb8046f6557db64d6ad316f09ab29aeb1fcea49219df81d0719b39553f507b",
+   "bytes": 12951771,
+   "r2Key": "audio/conferences/1998/05-the-great-judgment-day.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/05-the-great-judgment-day.mp3"
+  },
+  {
+   "year": 1998,
+   "position": 6,
+   "title": "Our Calling with Respect to Christ's Coming",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/1998BRFEschatologyOurCallingWithRegardtoChrists.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb544ba6bf5b1612df1da0/1724601440393/1998BRFEschatologyOurCallingWithRegardtoChrist_s.mp3"
+   ],
+   "sha256": "be94b43359b866a0f723627712f6ff1e371f9ae4cd39af3d2d00ec123ec2f847",
+   "bytes": 15191667,
+   "r2Key": "audio/conferences/1998/06-our-calling-with-respect-to-christ-s-coming.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/06-our-calling-with-respect-to-christ-s-coming.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 1,
+   "title": "The Nature of the Kingdom",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/2000-1-the-nature-of-the-kingdom.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb54843ce7a744d33cbdbb/1724601492910/2000%2B1%2Bthe%2Bnature%2Bof%2Bthe%2Bkingdom.mp3"
+   ],
+   "sha256": "014d71cedefa56b4ba9694e043ac0df14ae6dfb92752235f479c152cd8d0e7e3",
+   "bytes": 11704007,
+   "r2Key": "audio/conferences/2000/01-the-nature-of-the-kingdom.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/01-the-nature-of-the-kingdom.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 2,
+   "title": "The Coming of the Kingdom in History",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2000-2-the-coming-of-the-kingdom-in-history.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb54d504483d524f0a9ee4/1724601575288/2000%2B2%2Bthe%2Bcoming%2Bof%2Bthe%2Bkingdom%2Bin%2Bhistory.mp3"
+   ],
+   "sha256": "a6e50f125664bb161329d0c1d7c60998706fd37f9f59532c6bded4cde082fda5",
+   "bytes": 12626077,
+   "r2Key": "audio/conferences/2000/02-the-coming-of-the-kingdom-in-history.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/02-the-coming-of-the-kingdom-in-history.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 3,
+   "title": "The Kingdom and the Church",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/2000-3-the-kingdom-and-the-church.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb551647b70d70f1d23dec/1724601639200/2000%2B3%2Bthe%2Bkingdom%2Band%2Bthe%2Bchurch.mp3"
+   ],
+   "sha256": "1e6a842b2c78e3059fee4b3527c8455d712c22e10cd62c24e58e3d512c37a7af",
+   "bytes": 12120451,
+   "r2Key": "audio/conferences/2000/03-the-kingdom-and-the-church.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/03-the-kingdom-and-the-church.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 4,
+   "title": "The Kingdom, Gospel and Law",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/2000-4-the-kingdom-gospel-and-law.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5544c3dc1a64b43b6dd8/1724601685855/2000%2B4%2Bthe%2Bkingdom%2Bgospel%2Band%2Blaw.mp3"
+   ],
+   "sha256": "88f6e3f0e69c849e9cfb1cd8865d53c0a9b56fed58542c248bc686c81fbe049e",
+   "bytes": 12742060,
+   "r2Key": "audio/conferences/2000/04-the-kingdom-gospel-and-law.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/04-the-kingdom-gospel-and-law.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 5,
+   "title": "The Kingdom and Civil Government",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/2000-5-the-kingdom-and-civil-government.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb557890182b5b11ab9570/1724601737439/2000%2B5%2Bthe%2Bkingdom%2Band%2Bcivil%2Bgovernment.mp3"
+   ],
+   "sha256": "c0f7b6f9fd864c555add09cc0ff8f83e100a752aed010c8b4395b5931afad83e",
+   "bytes": 12610873,
+   "r2Key": "audio/conferences/2000/05-the-kingdom-and-civil-government.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/05-the-kingdom-and-civil-government.mp3"
+  },
+  {
+   "year": 2000,
+   "position": 6,
+   "title": "The Life of the Kingdom",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/2000-6-the-life-of-the-kingdom.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb55a1c3dc1a64b43b93d5/1724601778139/2000%2B6%2Bthe%2Blife%2Bof%2Bthe%2Bkingdom.mp3"
+   ],
+   "sha256": "82791e65c14aaaa257a78da9c9f0909e9c87f2114a40c1aa45d170aaee22fae6",
+   "bytes": 12246309,
+   "r2Key": "audio/conferences/2000/06-the-life-of-the-kingdom.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/06-the-life-of-the-kingdom.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 1,
+   "title": "Assurance, Gods Will for All His People",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/Assurance-gods-will-for-all-his-people-2002-1.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb55d9ecb9854a072d5170/1724601837042/Assurance%2Bgods%2Bwill%2Bfor%2Ball%2Bhis%2Bpeople%2B2002%2B1.mp3"
+   ],
+   "sha256": "b7ead83093521c3092529076dd47f01926334761fadb989512b7de68eb08bd15",
+   "bytes": 14121639,
+   "r2Key": "audio/conferences/2002/01-assurance-gods-will-for-all-his-people.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/01-assurance-gods-will-for-all-his-people.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 2,
+   "title": "Assurance and Election",
+   "speaker": "Prof. B. Gritters",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/Assurance-and-election-2002-2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5620fb511101bb581255/1724601902711/Assurance%2Band%2Belection%2B2002%2B2.mp3"
+   ],
+   "sha256": "63b88717e67f1e46f31847b2a25b4e445de6a5f33b3788dcdda03cb6e0971e4b",
+   "bytes": 9925695,
+   "r2Key": "audio/conferences/2002/02-assurance-and-election.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/02-assurance-and-election.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 3,
+   "title": "Assurance and the Holy Spirit",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/Assurance-and-the-holy-spirit-2002-3.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb565e4afde0056b845a3c/1724601968092/Assurance%2Band%2Bthe%2Bholy%2Bspirit%2B2002%2B3.mp3"
+   ],
+   "sha256": "5dd35938f0a68ff7cdb9d6345477d09755461def8933625ab43af52d92cd12c8",
+   "bytes": 12999576,
+   "r2Key": "audio/conferences/2002/03-assurance-and-the-holy-spirit.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/03-assurance-and-the-holy-spirit.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 4,
+   "title": "Assurance and the Holy Life",
+   "speaker": "Prof. B. Gritters",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/Assurance-and-the-holy-life-2002-4.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb568e9bff8b76763924e5/1724602014619/Assurance%2Band%2Bthe%2Bholy%2Blife%2B2002%2B4.mp3"
+   ],
+   "sha256": "05e2d0dbd25911bab420fdd6abedc235a7a580f4a033e3c6efd1cd2f0e81bb33",
+   "bytes": 11158727,
+   "r2Key": "audio/conferences/2002/04-assurance-and-the-holy-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/04-assurance-and-the-holy-life.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 5,
+   "title": "Assurance and the Believers Struggle with Doubt",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/Assurance-and-the-believers-struggle-with-doubt-2002-5.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb56c42ad73a24d19c161a/1724602072357/Assurance%2Band%2Bthe%2Bbelievers%2Bstruggle%2Bwith%2Bdoubt%2B2002%2B5.mp3"
+   ],
+   "sha256": "4e09cda3901ec673ccb5c947d476aec7276938f80c2342703c9d9ca3eccd4512",
+   "bytes": 14963461,
+   "r2Key": "audio/conferences/2002/05-assurance-and-the-believers-struggle-with-doubt.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/05-assurance-and-the-believers-struggle-with-doubt.mp3"
+  },
+  {
+   "year": 2002,
+   "position": 6,
+   "title": "Assurance and its Benefits",
+   "speaker": "Prof. B. Gritters",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/Assurance-and-its-benefits-2002-6.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb56ee8fc5e64a4122d379/1724602112655/Assurance%2Band%2Bits%2Bbenefits%2B2002%2B6.mp3"
+   ],
+   "sha256": "adcaae1fcc8f087bf23437158ea2db050d4356bee8a47a4407bfbcc622fd95c6",
+   "bytes": 12641907,
+   "r2Key": "audio/conferences/2002/06-assurance-and-its-benefits.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/06-assurance-and-its-benefits.mp3"
+  },
+  {
+   "year": 2003,
+   "position": 1,
+   "title": "The Idea of the Antithesis",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1-the-idea-of-the-antithesis-2003.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb572e8fc5e64a4122dfe0/1724602178522/1%2Bthe%2Bidea%2Bof%2Bthe%2Bantithesis%2B2003.mp3"
+   ],
+   "sha256": "9d5f1e8dd8123d4d730eeb6f6c281156e4ca9719698058336a1bfe59e4d9083f",
+   "bytes": 14416144,
+   "r2Key": "audio/conferences/2003/01-the-idea-of-the-antithesis.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/01-the-idea-of-the-antithesis.mp3"
+  },
+  {
+   "year": 2003,
+   "position": 2,
+   "title": "The Antithesis and the Truth",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2-the-antithesis-and-the-truth-2003.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb577732a52f647d60557d/1724602247496/2%2Bthe%2Bantithesis%2Band%2Bthe%2Btruth%2B2003.mp3"
+   ],
+   "sha256": "8dac3d61696140cf388f418cb4194e1da37ac19c787e19033ca0a5c9848e49e5",
+   "bytes": 11499468,
+   "r2Key": "audio/conferences/2003/02-the-antithesis-and-the-truth.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/02-the-antithesis-and-the-truth.mp3"
+  },
+  {
+   "year": 2003,
+   "position": 3,
+   "title": "The Antithesis and the World",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/3-the-antithesis-and-the-world-2003.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb57a9d5bacd04f04776a2/1724602299957/3%2Bthe%2Bantithesis%2Band%2Bthe%2Bworld%2B2003.mp3"
+   ],
+   "sha256": "52c8c56e042e8d82c62e959aee740fdc95a2dfc5848427853f440d878e45a8a6",
+   "bytes": 13309127,
+   "r2Key": "audio/conferences/2003/03-the-antithesis-and-the-world.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/03-the-antithesis-and-the-world.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 1,
+   "title": "The Covenant We Must Keep",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/2004BRFTheCovenantthatwemustKeep.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb57e30ef02165dbe697b5/1724602356294/2004BRFTheCovenantthatwemustKeep.mp3"
+   ],
+   "sha256": "3b50be0ff771ef0d5a87cafec82534459591f2cf5088e54bcb4d6d8c0ad46c78",
+   "bytes": 12163709,
+   "r2Key": "audio/conferences/2004/01-the-covenant-we-must-keep.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/01-the-covenant-we-must-keep.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 2,
+   "title": "Keeping God's Covenant in the Church",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2004BRFKeepingGodsCovenantintheChurch.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb583e134f600d0fcedf30/1724602446523/2004BRFKeepingGod_sCovenantintheChurch.mp3"
+   ],
+   "sha256": "667d04fa7a79bdca527821737c355ed61a400de8d991f029850a789aef44ff99",
+   "bytes": 11584575,
+   "r2Key": "audio/conferences/2004/02-keeping-god-s-covenant-in-the-church.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/02-keeping-god-s-covenant-in-the-church.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 3,
+   "title": "Keeping God's Covenant in Marriage",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/2004BRFKeepingGodsCovenantinMarriage.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5871bc637e33a803a824/1724602496259/2004BRFKeepingGod_sCovenantinMarriage.mp3"
+   ],
+   "sha256": "b153e0d45faaec37c4f80301005ed9c640b600cd7b0b3b71478041edc0c28077",
+   "bytes": 10859050,
+   "r2Key": "audio/conferences/2004/03-keeping-god-s-covenant-in-marriage.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/03-keeping-god-s-covenant-in-marriage.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 4,
+   "title": "Keeping God's Covenant in the Home",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/2004BRFKeepingGodsCovenantintheHome.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb589b78eb2a27a4ec6127/1724602541751/2004BRFKeepingGod_sCovenantintheHome.mp3"
+   ],
+   "sha256": "1861a9e6c647ec831689f501bef34aceb57ce50049c2ba8bb1689149b8af4577",
+   "bytes": 13131860,
+   "r2Key": "audio/conferences/2004/04-keeping-god-s-covenant-in-the-home.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/04-keeping-god-s-covenant-in-the-home.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 5,
+   "title": "Keeping God's Covenant and the Exercise of Discipline",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/2004BRFKeepingGodsCovenantandtheExerciseofDiscipli.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb58c35fa9344c9e4775ca/1724602581091/2004BRFKeepingGod_sCovenantandtheExerciseofDiscipli.mp3"
+   ],
+   "sha256": "a2d0a974447a9c19b3125a8c55914ac2aaf41fba81a9890e471342c4de3dc03c",
+   "bytes": 12640340,
+   "r2Key": "audio/conferences/2004/05-keeping-god-s-covenant-and-the-exercise-of-discipline.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/05-keeping-god-s-covenant-and-the-exercise-of-discipline.mp3"
+  },
+  {
+   "year": 2004,
+   "position": 6,
+   "title": "Keeping God's Covenant and the Antithetical Life",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/2004BRFKeepingGodsCovenanttheAntitheticalLife.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb58f15fa9344c9e4782fe/1724602625120/2004BRFKeepingGod_sCovenanttheAntitheticalLife.mp3"
+   ],
+   "sha256": "a16fdce561906ff7817d8fdc318a16648fc6feb10f0bc3a346b34cd2bc448998",
+   "bytes": 11553228,
+   "r2Key": "audio/conferences/2004/06-keeping-god-s-covenant-and-the-antithetical-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2004/06-keeping-god-s-covenant-and-the-antithetical-life.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 1,
+   "title": "The History of Calvinism",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/historyofcalvinismbrf1b.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb592390182b5b11ac5efc/1724602674173/historyofcalvinismbrf1b.mp3"
+   ],
+   "sha256": "33c023ffd71983aecdb8708efff3f1d5eb3e47c9d76b9f27a36a916e4497f228",
+   "bytes": 10205780,
+   "r2Key": "audio/conferences/2006/01-the-history-of-calvinism.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/01-the-history-of-calvinism.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 2,
+   "title": "Sovereign Predestination",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/sovereignpredestinationbrf2.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb596832a52f647d60b6d6/1724602746728/sovereignpredestinationbrf2.mp3"
+   ],
+   "sha256": "d80009f25837f8d2ff51ce933b6cbb84be9df528b6634444da4a5d6030cbf93d",
+   "bytes": 13006315,
+   "r2Key": "audio/conferences/2006/02-sovereign-predestination.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/02-sovereign-predestination.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 3,
+   "title": "Particular Redemption",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/particularredemptionbrf3-bnqw.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb59b57441b47ed57647c5/1724602828512/particularredemptionbrf3.mp3"
+   ],
+   "sha256": "a4470abc8cf7570f9f9ca55aedf7c8d16a78264bba647e1ec10d595f3ef86e75",
+   "bytes": 16236617,
+   "r2Key": "audio/conferences/2006/03-particular-redemption.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/03-particular-redemption.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 4,
+   "title": "Total Depravity",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/totaldepravitybrf4.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb59f41347712fcde561e7/1724602886211/totaldepravitybrf4.mp3"
+   ],
+   "sha256": "5c8b18bccc1e39b540afab649fef08985e5b5ab8864059324ea0f482e9267fc5",
+   "bytes": 12635794,
+   "r2Key": "audio/conferences/2006/04-total-depravity.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/04-total-depravity.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 5,
+   "title": "Irresistible Grace",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/irresistiblegracebrf5.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5a25e3c17103b065dcd7/1724602933160/irresistiblegracebrf5.mp3"
+   ],
+   "sha256": "ec4cec94a5ef81e7d47a668f9ddfdecf0b53af9c897fa9945c544ae48347252d",
+   "bytes": 11340069,
+   "r2Key": "audio/conferences/2006/05-irresistible-grace.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/05-irresistible-grace.mp3"
+  },
+  {
+   "year": 2006,
+   "position": 6,
+   "title": "Preservation of the Saints",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/perseveranceofsaintsbrf6.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb5a4f3d670b2996b90229/1724602976772/perseveranceofsaintsbrf6.mp3"
+   ],
+   "sha256": "245db6d147109766dc0c27eee7e96ff8f8350339273b0472f74dd6868ba0dbf9",
+   "bytes": 12148663,
+   "r2Key": "audio/conferences/2006/06-preservation-of-the-saints.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/06-preservation-of-the-saints.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 1,
+   "title": "The Person of the Holy Spirit",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1personofholyspirit.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb8b7af8011041ceb096ff/1724615561789/1personofholyspirit.mp3"
+   ],
+   "sha256": "a1e6dc5b5c59cab7b10e917beb172833a3cf9f73b94c35694b9a403c4e1fcb4d",
+   "bytes": 10782252,
+   "r2Key": "audio/conferences/2008/01-the-person-of-the-holy-spirit.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/01-the-person-of-the-holy-spirit.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 2,
+   "title": "The Outpouring of the Holy Spirit",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2outpouringofholyspirit.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb8bdea9d9d91a1b7078c1/1724615663577/2outpouringofholyspirit.mp3"
+   ],
+   "sha256": "15bacc731caae6dc36d16971294da5c09e4ca7e937b1d824880f62bcd6d0490f",
+   "bytes": 11568923,
+   "r2Key": "audio/conferences/2008/02-the-outpouring-of-the-holy-spirit.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/02-the-outpouring-of-the-holy-spirit.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 3,
+   "title": "The Holy Spirit and the Covenant of Grace",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/3holyspiritandcovenant.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9708e3c17103b0750733/1724618523464/3holyspiritandcovenant.mp3"
+   ],
+   "sha256": "06dd0ee8610271ed9044dcd6502964d56aa4efda7d5269b47a78e1a4344d5af3",
+   "bytes": 14253384,
+   "r2Key": "audio/conferences/2008/03-the-holy-spirit-and-the-covenant-of-grace.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/03-the-holy-spirit-and-the-covenant-of-grace.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 4,
+   "title": "The Holy Spirit as the Spirit of Truth",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/4holyspiritoftruth.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9737a04d542eb180d994/1724618570283/4holyspiritoftruth.mp3"
+   ],
+   "sha256": "04091df1fb528c14e0732fc01614eacb4fc334f27f5eb313adea037e49fe51e4",
+   "bytes": 13770616,
+   "r2Key": "audio/conferences/2008/04-the-holy-spirit-as-the-spirit-of-truth.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/04-the-holy-spirit-as-the-spirit-of-truth.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 5,
+   "title": "The Holy Spirit and Assurance",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/5holyspiritandassurance.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9789d9331e7976143991/1724618649858/5holyspiritandassurance.mp3"
+   ],
+   "sha256": "4663689bff40617f4bad2f67a1f718ed614700fb6f7d7503d40bcb6579d5fc0d",
+   "bytes": 12187980,
+   "r2Key": "audio/conferences/2008/05-the-holy-spirit-and-assurance.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/05-the-holy-spirit-and-assurance.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 6,
+   "title": "The Holy Spirit and the Church",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/6holyspiritandchurch.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb97ce2ad73a24d1ac5890/1724618722093/6holyspiritandchurch.mp3"
+   ],
+   "sha256": "d38a539439c13a9611529251d8b79a85398cbdd6accd873b00b8bcd35f8164b5",
+   "bytes": 14206928,
+   "r2Key": "audio/conferences/2008/06-the-holy-spirit-and-the-church.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/06-the-holy-spirit-and-the-church.mp3"
+  },
+  {
+   "year": 2008,
+   "position": 7,
+   "title": "Special Lecture on Charismaticism",
+   "speaker": "Rev. A. Stewart",
+   "kind": "special-lecture",
+   "number": 7,
+   "oldSiteUrls": [
+    "/s/7charismaticism.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9806d321525d5d401a24/1724618777527/7charismaticism.mp3"
+   ],
+   "sha256": "08671323cd61269e4b44d0586fe6fa0aac13f955b7584e2c6a3a4d2f1b1d3279",
+   "bytes": 13837102,
+   "r2Key": "audio/conferences/2008/07-special-lecture-on-charismaticism.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/07-special-lecture-on-charismaticism.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 1,
+   "title": "The Reformed World and Life View",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1worldview.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb993a85a96a5d4f147234/1724619082925/1worldview.mp3"
+   ],
+   "sha256": "19b76dae7df804aaa4a659aa91d06f3fa1a559a609cd63782b2229196b5eb94c",
+   "bytes": 12251533,
+   "r2Key": "audio/conferences/2010/01-the-reformed-world-and-life-view.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/01-the-reformed-world-and-life-view.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 2,
+   "title": "The Organic Development of Sin",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2developmentsin.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb997d455e8a31a10f28ed/1724619149644/2developmentsin.mp3"
+   ],
+   "sha256": "6f001c9ceeab3d8b4e687f57fa7a1b1a2547db1617a826af11afc243c9c6a886",
+   "bytes": 11802820,
+   "r2Key": "audio/conferences/2010/02-the-organic-development-of-sin.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/02-the-organic-development-of-sin.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 3,
+   "title": "The Abolition of Truth",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/3abolitiontruth.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb99a83ce7a744d34e698d/1724619193701/3abolitiontruth.mp3"
+   ],
+   "sha256": "d9451fc7493929a201be5904178e064601247d0cdec7c2d5cc0c502716e9edaa",
+   "bytes": 12216959,
+   "r2Key": "audio/conferences/2010/03-the-abolition-of-truth.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/03-the-abolition-of-truth.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 4,
+   "title": "The Reformed Believer and Money",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/5believermoney.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb99e727c2b066e6a8562e/1724619256455/5believermoney.mp3"
+   ],
+   "sha256": "f02fb59b237b676361b3562652ea1ceac0fdda68b6be20a5769538781ddd82a0",
+   "bytes": 12299621,
+   "r2Key": "audio/conferences/2010/04-the-reformed-believer-and-money.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/04-the-reformed-believer-and-money.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 5,
+   "title": "The Sexual Revolution",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/6sexualrevolution.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9a23084ee35bcf354d84/1724619318848/6sexualrevolution.mp3"
+   ],
+   "sha256": "6ab57266196f02fc072b30446c5782680b9d8f9b9552381cc695cbc0a6a6a3a3",
+   "bytes": 14350894,
+   "r2Key": "audio/conferences/2010/05-the-sexual-revolution.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/05-the-sexual-revolution.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 6,
+   "title": "Towards a One-World Government",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/7oneworldgovernment.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9a84ecb9854a073e4115/1724619416725/7oneworldgovernment.mp3"
+   ],
+   "sha256": "9f2fbacfa81a99b4346420385bbd452b5dec3b1980414237deba4c32facb5ab2",
+   "bytes": 14671156,
+   "r2Key": "audio/conferences/2010/06-towards-a-one-world-government.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/06-towards-a-one-world-government.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 7,
+   "title": "The Unbreakable Scripture",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "lords-day",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/unbreakablescripture.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb98f7bc637e33a813ecf2/1724619014040/unbreakablescripture.mp3"
+   ],
+   "sha256": "61dfdc99f2414408abcb187b965a97bc97abc1543ca598af41825b32830576b0",
+   "bytes": 10502458,
+   "r2Key": "audio/conferences/2010/07-the-unbreakable-scripture.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/07-the-unbreakable-scripture.mp3"
+  },
+  {
+   "year": 2010,
+   "position": 8,
+   "title": "Cleanse Yourselves as God's Covenant Children",
+   "speaker": "Prof. H. Hanko",
+   "kind": "lords-day",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/cleanseyourselves.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb987704483d524f1b64d3/1724618884458/cleanseyourselves.mp3"
+   ],
+   "sha256": "46e07ea4ec6216a4c381b51a9de359439d915fff2980507afbd6d386ca7c68a4",
+   "bytes": 9065499,
+   "r2Key": "audio/conferences/2010/08-cleanse-yourselves-as-god-s-covenant-children.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/08-cleanse-yourselves-as-god-s-covenant-children.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 1,
+   "title": "Declaring God's Glory Among the Gentiles",
+   "speaker": "Rev. A. Stewart",
+   "kind": "special-lecture",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/10asintro2012.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9af6084ee35bcf357ba2/1724619517062/10asintro2012.mp3"
+   ],
+   "sha256": "66bd4e403fce6470fd3e68c3a590911a876e0967a5ec192ce527d56463af3092",
+   "bytes": 3617875,
+   "r2Key": "audio/conferences/2012/01-declaring-god-s-glory-among-the-gentiles.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/01-declaring-god-s-glory-among-the-gentiles.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 2,
+   "title": "By the Spirit of the Lord",
+   "speaker": "Prof. H. Hanko",
+   "kind": "lords-day",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/01hhpowerofspirit.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9b6ebd1d794ac0bd90ff/1724619643712/01hhpowerofspirit.mp3"
+   ],
+   "sha256": "28cab6d3c1b0c423f5c623927545ba9e338b876cf7fcebf3575ea51179a8e136",
+   "bytes": 9282806,
+   "r2Key": "audio/conferences/2012/02-by-the-spirit-of-the-lord.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/02-by-the-spirit-of-the-lord.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 3,
+   "title": "The Martyr Church's Witness to the Ascended Lord",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "lords-day",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/02djemartyrchurch.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9bc247b70d70f1e3c6d1/1724619727058/02djemartyrchurch.mp3"
+   ],
+   "sha256": "4a36816969fc4de2dec6416e839cce80c5c045b7fae6947cc50225463efe1812",
+   "bytes": 8957228,
+   "r2Key": "audio/conferences/2012/03-the-martyr-church-s-witness-to-the-ascended-lord.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/03-the-martyr-church-s-witness-to-the-ascended-lord.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 4,
+   "title": "The Divine Calling to Witness",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/03hhcallingtowitness.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9c0d8892e34c6042e61f/1724619803432/03hhcallingtowitness+%281%29.mp3"
+   ],
+   "sha256": "c91724bc271c1ecc05c264bed8027f00f70e42ad3db0f4ae5ec6ead8ca26e592",
+   "bytes": 9182154,
+   "r2Key": "audio/conferences/2012/04-the-divine-calling-to-witness.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/04-the-divine-calling-to-witness.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 5,
+   "title": "The Content of the Witness",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/04djecontentofwitness.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9c4a7e57e218c5e3a75e/1724619867160/04djecontentofwitness.mp3"
+   ],
+   "sha256": "e14d5e308a3b1f1bf3d5a8871bdd4f98915d8c43c159070f5e19c1dca7a98a40",
+   "bytes": 12159498,
+   "r2Key": "audio/conferences/2012/05-the-content-of-the-witness.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/05-the-content-of-the-witness.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 6,
+   "title": "The Official Witness of the Church",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/05hhofficialwitness.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9c9085a96a5d4f153b20/1724619936215/05hhofficialwitness.mp3"
+   ],
+   "sha256": "46136987d39862c6face95b1154b946e183475e2ab417e52d5ceab79daa4eafd",
+   "bytes": 11041199,
+   "r2Key": "audio/conferences/2012/06-the-official-witness-of-the-church.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/06-the-official-witness-of-the-church.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 7,
+   "title": "The Personal Witness by the Word",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/06djewitnessbyword.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9cd0d9331e7976156fec/1724620000900/06djewitnessbyword.mp3"
+   ],
+   "sha256": "c48b56b42f7e6a31567da03482faee15a95ceaf5921ee52016661c8437c6d87c",
+   "bytes": 11734848,
+   "r2Key": "audio/conferences/2012/07-the-personal-witness-by-the-word.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/07-the-personal-witness-by-the-word.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 8,
+   "title": "The Personal Witness of a Godly Life",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/07hhwitnessoflife.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9d086c91897df757707a/1724620053368/07hhwitnessoflife.mp3"
+   ],
+   "sha256": "1c1fbf15e55291af4bf9a5f022e96e9b0636e036de59f1408c3b9e45335af3ad",
+   "bytes": 9069121,
+   "r2Key": "audio/conferences/2012/08-the-personal-witness-of-a-godly-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/08-the-personal-witness-of-a-godly-life.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 9,
+   "title": "The Manner of a Christian Witness",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/08djemannerofwitness.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9d434afde0056b9621fb/1724620115582/08djemannerofwitness.mp3"
+   ],
+   "sha256": "bb69651d7b456261db002da25515956ff1d937fab51cb39f298a29a9f5b6bfd2",
+   "bytes": 11716561,
+   "r2Key": "audio/conferences/2012/09-the-manner-of-a-christian-witness.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/09-the-manner-of-a-christian-witness.mp3"
+  },
+  {
+   "year": 2012,
+   "position": 10,
+   "title": "Mission Work: Message and Methods",
+   "speaker": "Rev. M. McGeown",
+   "kind": "special-lecture",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/09mmmissionwork.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9d7f8be0a278b7126e19/1724620172849/09mmmissionwork.mp3"
+   ],
+   "sha256": "2dc92dc9f2e6eb567a115ad6107cbb4d35cd9d7c94867c75ab82bb7230c20d13",
+   "bytes": 9177576,
+   "r2Key": "audio/conferences/2012/10-mission-work-message-and-methods.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2012/10-mission-work-message-and-methods.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 1,
+   "title": "Zealous of Good Works",
+   "speaker": "Rev. M. McGeown",
+   "kind": "special-lecture",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/introaddressmm.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9dfc1e3f3713add6dff8/1724620293729/introaddressmm.mp3"
+   ],
+   "sha256": "95b4840115e7fbcbed80458338591508acf8ed6dc8d30fcb92a0b65e01d98de3",
+   "bytes": 5498790,
+   "r2Key": "audio/conferences/2014/01-zealous-of-good-works.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/01-zealous-of-good-works.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 2,
+   "title": "The Divine Work of Sanctification",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 1,
+   "oldSiteUrls": [
+    "/s/1divinework.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9e6dd321525d5d41adca/1724620415481/1divinework.mp3"
+   ],
+   "sha256": "36e26f758098f021bca04e56f4eaab41cb42a30ef782fa828be833694e4b7ad9",
+   "bytes": 12767779,
+   "r2Key": "audio/conferences/2014/02-the-divine-work-of-sanctification.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/02-the-divine-work-of-sanctification.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 3,
+   "title": "Sanctification and Justification: Relation and Differences",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 2,
+   "oldSiteUrls": [
+    "/s/2sanctificationandjustification.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9ecba04d542eb182986c/1724620505081/2sanctificationandjustification.mp3"
+   ],
+   "sha256": "515a13cf51ef240348a2cb0f0ba3b3bd05ef8772c05dbd51f9254870b6bb7498",
+   "bytes": 9182712,
+   "r2Key": "audio/conferences/2014/03-sanctification-and-justification-relation-and-differences.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/03-sanctification-and-justification-relation-and-differences.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 4,
+   "title": "The Role of the Law in Sanctification",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 3,
+   "oldSiteUrls": [
+    "/s/3roleoflaw.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9f08d9331e797615e20f/1724620567753/3roleoflaw.mp3"
+   ],
+   "sha256": "96d58b3207b6dfa8bc4bbeff1782d92e9164fdf5c370da038a25a56fdfc38c19",
+   "bytes": 10982543,
+   "r2Key": "audio/conferences/2014/04-the-role-of-the-law-in-sanctification.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/04-the-role-of-the-law-in-sanctification.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 5,
+   "title": "The Imperfection of Sanctification in This Life",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 4,
+   "oldSiteUrls": [
+    "/s/4imperfectioninlife.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9f397735f75de8c8b7a3/1724620618244/4imperfectioninlife.mp3"
+   ],
+   "sha256": "23d53b0a2b6c769c60cbcddfcc2ef369fb38162822df0e77b0d84eeb3b52a637",
+   "bytes": 11685268,
+   "r2Key": "audio/conferences/2014/05-the-imperfection-of-sanctification-in-this-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/05-the-imperfection-of-sanctification-in-this-life.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 6,
+   "title": "The Threat of Antinomianism",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "speech",
+   "number": 5,
+   "oldSiteUrls": [
+    "/s/5antinomianism.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9f62e3c17103b0770f0d/1724620660019/5antinomianism.mp3"
+   ],
+   "sha256": "c452af85a446029043ed0bad6676b74d5b6169f174f8d5d05deb3986c89195d7",
+   "bytes": 12814478,
+   "r2Key": "audio/conferences/2014/06-the-threat-of-antinomianism.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/06-the-threat-of-antinomianism.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 7,
+   "title": "The Victorious Christian Life",
+   "speaker": "Prof. H. Hanko",
+   "kind": "speech",
+   "number": 6,
+   "oldSiteUrls": [
+    "/s/6victoriouslife.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9f955eea9a77a3c20ace/1724620708672/6victoriouslife.mp3"
+   ],
+   "sha256": "cc0fa05fc6b1129b7797ccc89cd0bdb9d94ef787300585a95e02b41dbb96b9df",
+   "bytes": 10790146,
+   "r2Key": "audio/conferences/2014/07-the-victorious-christian-life.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/07-the-victorious-christian-life.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 8,
+   "title": "The Calling to Work Out Our Own Salvation",
+   "speaker": "Prof. H. Hanko",
+   "kind": "lords-day",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/workoutsalvationhh.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9fc5d9331e7976160db3/1724620756352/workoutsalvationhh.mp3"
+   ],
+   "sha256": "d980c27170c95d4f5a2c78fe422060873081a7bad29ff511a29d3d92a26bbdd5",
+   "bytes": 10496025,
+   "r2Key": "audio/conferences/2014/08-the-calling-to-work-out-our-own-salvation.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/08-the-calling-to-work-out-our-own-salvation.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 9,
+   "title": "Only the Holy Shall Inherit the Kingdom",
+   "speaker": "Prof. D. Engelsma",
+   "kind": "lords-day",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/holyshallinheritdje.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cb9ffdcbb5bc5c7cbe7e16/1724620812519/holyshallinheritdje.mp3"
+   ],
+   "sha256": "1bf15f89c5a179a77d2c04660ee0a34ee97ec38cd91b22269a6ca7a879cfc532",
+   "bytes": 10506756,
+   "r2Key": "audio/conferences/2014/09-only-the-holy-shall-inherit-the-kingdom.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/09-only-the-holy-shall-inherit-the-kingdom.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 10,
+   "title": "John Knox: Scotland's Reformer",
+   "speaker": "Rev. A. Stewart",
+   "kind": "special-lecture",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/knoxlecture.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cba032285c715fd39a05e0/1724620861779/knoxlecture.mp3"
+   ],
+   "sha256": "c5d58d8cf3ac923efaeec0802bef4a8e52e6312edc46b645e5e6e5cb4846c410",
+   "bytes": 7669151,
+   "r2Key": "audio/conferences/2014/10-john-knox-scotland-s-reformer.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/10-john-knox-scotland-s-reformer.mp3"
+  },
+  {
+   "year": 2014,
+   "position": 11,
+   "title": "A Scottish Classic on Sanctification: James Fraser of Alness' 'Explication' of Romans 6:1-8:4",
+   "speaker": "Rev. A. Stewart",
+   "kind": "special-lecture",
+   "number": null,
+   "oldSiteUrls": [
+    "/s/jamesfraser.mp3",
+    "https://static1.squarespace.com/static/5359681be4b04d0a00bdd9ad/t/66cba076bed31724af9a28c8/1724620934300/jamesfraser.mp3"
+   ],
+   "sha256": "6a05c1b80bf5775737e2becdd63eae70dde639e59437f19964922dda0554ef36",
+   "bytes": 11127565,
+   "r2Key": "audio/conferences/2014/11-a-scottish-classic-on-sanctification-james-fraser-of-alness-explication-of-romans-6-1-8-4.mp3",
+   "r2Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2014/11-a-scottish-classic-on-sanctification-james-fraser-of-alness-explication-of-romans-6-1-8-4.mp3"
+  }
+ ]
+}

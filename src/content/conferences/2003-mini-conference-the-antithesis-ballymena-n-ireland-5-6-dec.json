@@ -20,5 +20,40 @@
   "venue": "Ballymena",
   "dates": "5–6 December 2003",
   "topic": "The Antithesis",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Idea of the Antithesis",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/01-the-idea-of-the-antithesis.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14416144
+    },
+    {
+      "number": 2,
+      "title": "The Antithesis and the Truth",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/02-the-antithesis-and-the-truth.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11499468
+    },
+    {
+      "number": 3,
+      "title": "The Antithesis and the World",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2003/03-the-antithesis-and-the-world.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13309127
+    }
+  ]
 }

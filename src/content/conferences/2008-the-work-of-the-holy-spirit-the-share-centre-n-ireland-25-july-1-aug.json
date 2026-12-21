@@ -20,5 +20,82 @@
   "venue": "The Share Centre",
   "dates": "25 July – 1 August 2008",
   "topic": "The Work of the Holy Spirit",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko",
+    "Rev. A. Stewart"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Person of the Holy Spirit",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/01-the-person-of-the-holy-spirit.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10782252
+    },
+    {
+      "number": 2,
+      "title": "The Outpouring of the Holy Spirit",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/02-the-outpouring-of-the-holy-spirit.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11568923
+    },
+    {
+      "number": 3,
+      "title": "The Holy Spirit and the Covenant of Grace",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/03-the-holy-spirit-and-the-covenant-of-grace.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14253384
+    },
+    {
+      "number": 4,
+      "title": "The Holy Spirit as the Spirit of Truth",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/04-the-holy-spirit-as-the-spirit-of-truth.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13770616
+    },
+    {
+      "number": 5,
+      "title": "The Holy Spirit and Assurance",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/05-the-holy-spirit-and-assurance.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12187980
+    },
+    {
+      "number": 6,
+      "title": "The Holy Spirit and the Church",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/06-the-holy-spirit-and-the-church.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14206928
+    },
+    {
+      "number": null,
+      "title": "Special Lecture on Charismaticism",
+      "speaker": "Rev. A. Stewart",
+      "kind": "special-lecture",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2008/07-special-lecture-on-charismaticism.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13837102
+    }
+  ]
 }

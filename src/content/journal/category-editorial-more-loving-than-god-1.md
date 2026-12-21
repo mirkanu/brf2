@@ -11,4 +11,4 @@ tags:
   - "letter to the editor"
 ---
 
-[Click here to download this PDF.](/s/BRJ75moreloving1.pdf)
+[Click here to download this PDF.](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ75moreloving1.pdf)

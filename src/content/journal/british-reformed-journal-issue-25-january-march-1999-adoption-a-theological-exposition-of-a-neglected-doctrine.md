@@ -11,6 +11,6 @@ tags:
   - "Spanish"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d3985b9/1402512920775/REV.%20AS%20ADOPTN.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/spanish_adoption.pdf) (PDF file)
 
 This article is also available in [Spanish](https://cprc.co.uk/wp-content/uploads/2024/03/spanish_adoption.pdf).

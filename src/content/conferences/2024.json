@@ -38,7 +38,8 @@
       "kind": "special-lecture",
       "youtubeId": null,
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/01-opening-address.mp3",
-      "mp3DurationSeconds": 2418
+      "mp3DurationSeconds": 2418,
+      "mp3Bytes": 65163840
     },
     {
       "number": null,
@@ -47,7 +48,8 @@
       "kind": "lords-day",
       "youtubeId": null,
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/02-mark-of-the-beast.mp3",
-      "mp3DurationSeconds": 3177
+      "mp3DurationSeconds": 3177,
+      "mp3Bytes": 29715587
     },
     {
       "number": null,
@@ -57,7 +59,8 @@
       "youtubeId": "_0qjA31CB6M",
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/03-venerable-bede.mp3",
       "mp3DurationSeconds": 3015,
-      "youtubeTitle": "The Venerable Bede and His Commentary on Revelation"
+      "youtubeTitle": "The Venerable Bede and His Commentary on Revelation",
+      "mp3Bytes": 57367652
     },
     {
       "number": null,
@@ -65,8 +68,9 @@
       "speaker": "Prof. Brian Huizinga",
       "kind": "lords-day",
       "youtubeId": null,
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/04-lords-day-evening.mp3",
-      "mp3DurationSeconds": 2055
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/04-evening-sermon-luke-17.mp3",
+      "mp3DurationSeconds": 2055,
+      "mp3Bytes": 108497280
     },
     {
       "number": 1,
@@ -74,9 +78,10 @@
       "speaker": "Prof. Brian Huizinga",
       "kind": "speech",
       "youtubeId": "K1vcgSD-RNY",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/05-the-end-that-is-coming.mp3",
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/05-end-that-is-coming.mp3",
       "mp3DurationSeconds": 3267,
-      "youtubeTitle": "The End That Is Coming (Matthew 24:1-14)"
+      "youtubeTitle": "The End That Is Coming (Matthew 24:1-14)",
+      "mp3Bytes": 46110596
     },
     {
       "number": 2,
@@ -84,9 +89,10 @@
       "speaker": "Rev. Ron Hanko",
       "kind": "speech",
       "youtubeId": "OlI9cP-qdGs",
-      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/06-day-of-the-lord.mp3",
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/06-day-of-the-lord-ot.mp3",
       "mp3DurationSeconds": 3505,
-      "youtubeTitle": "The Day of the Lord in the Old Testament (Isaiah 2)"
+      "youtubeTitle": "The Day of the Lord in the Old Testament (Isaiah 2)",
+      "mp3Bytes": 59144033
     },
     {
       "number": 3,
@@ -96,7 +102,8 @@
       "youtubeId": "wsG31h04ZDc",
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/07-antichrist-daniel-8.mp3",
       "mp3DurationSeconds": 3324,
-      "youtubeTitle": "The Antichrist in Daniel 8"
+      "youtubeTitle": "The Antichrist in Daniel 8",
+      "mp3Bytes": 54160096
     },
     {
       "number": 4,
@@ -106,7 +113,8 @@
       "youtubeId": "TELDnugglSk",
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/08-battle-of-armageddon.mp3",
       "mp3DurationSeconds": 3345,
-      "youtubeTitle": "The Battle of Armageddon (Revelation 16)"
+      "youtubeTitle": "The Battle of Armageddon (Revelation 16)",
+      "mp3Bytes": 57728543
     },
     {
       "number": 5,
@@ -116,7 +124,8 @@
       "youtubeId": "EQ0nDxeLeRI",
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/09-final-resurrection.mp3",
       "mp3DurationSeconds": 3218,
-      "youtubeTitle": "The Final Resurrection (I Corinthians 15:42-58)"
+      "youtubeTitle": "The Final Resurrection (I Corinthians 15:42-58)",
+      "mp3Bytes": 53855524
     },
     {
       "number": 6,
@@ -126,7 +135,8 @@
       "youtubeId": "gpxeTzODaq0",
       "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2024/10-new-heavens-new-earth.mp3",
       "mp3DurationSeconds": 3311,
-      "youtubeTitle": "The New Heavens and New Earth (II Peter 3:1-14)"
+      "youtubeTitle": "The New Heavens and New Earth (II Peter 3:1-14)",
+      "mp3Bytes": 57963970
     },
     {
       "number": null,

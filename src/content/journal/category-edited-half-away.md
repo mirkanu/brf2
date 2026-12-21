@@ -8,4 +8,4 @@ issueNumber: 25
 issueYear: 1999
 ---
 
-[Click Here](/s/Issue-251-Edited-Half-Away.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-251-Edited-Half-Away.pdf)

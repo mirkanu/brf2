@@ -12,4 +12,4 @@ tags:
   - "john owen"
 ---
 
-[Click here to read the PDF](/s/BRJ-35-Autumn-2002-book-reviews.pdf)
+[Click here to read the PDF](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-35-Autumn-2002-book-reviews.pdf)

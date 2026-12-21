@@ -14,6 +14,6 @@ tags:
   - "Russian"
 ---
 
-Download [PDF](/s/BRJ59hypercalvinism.pdf)
+Download [PDF](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ59hypercalvinism.pdf)
 
 _This article has also been translated into_ [_Polish_](https://cprc.co.uk/languages/polish_hypercalvinist/)_,_ [_Russian_](https://cprc.co.uk/wp-content/uploads/2023/09/russian_answerhypercalvinism.pdf) _and_ [_Spanish_](https://cprc.co.uk/languages/spanish_hypercalvinist-2/)_._

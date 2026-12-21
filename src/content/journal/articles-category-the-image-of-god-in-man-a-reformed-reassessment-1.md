@@ -12,6 +12,6 @@ tags:
   - "Portuguese"
 ---
 
-[Click Here](/s/Issue-363-The-Image-of-God.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-363-The-Image-of-God.pdf)
 
 This article is also available in [Portuguese](https://cprc.co.uk/portuguese_imageofgod/).

@@ -16,6 +16,6 @@ tags:
   - "church history"
 ---
 
-[Click Here](/s/BRJ63threewaves.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ63threewaves.pdf)
 
 This article is also available in [Afrikaans](https://cprc.co.uk/languages/afrikaans_wavesofcharismaticchristianity/), [German](https://cprc.co.uk/languages/german_charismaticchristianity/), [Hungarian](https://cprc.co.uk/languages/hungarian_charismaticchristianity/), [Polish](https://cprc.co.uk/languages/polish_wavesofcharismaticchristianity/) and [Spanish](https://cprc.co.uk/languages/spanish-charismatic-christianity/).

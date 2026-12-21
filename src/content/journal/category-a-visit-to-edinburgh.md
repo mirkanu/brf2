@@ -10,4 +10,4 @@ tags:
   - "church history"
 ---
 
-[View Here](/s/BRJ-08-Oct-Dec-1994-Visit-to-Edinburgh.pdf)
+[View Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-08-Oct-Dec-1994-Visit-to-Edinburgh.pdf)

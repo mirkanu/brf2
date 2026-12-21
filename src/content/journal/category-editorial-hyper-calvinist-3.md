@@ -11,6 +11,6 @@ tags:
   - "Polish"
 ---
 
-[View Here](/s/BRJ61editorial.pdf)
+[View Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ61editorial.pdf)
 
 _This article has also been translated into_ [_Polish_](https://cprc.co.uk/languages/polish_hypercalvinist/)_._

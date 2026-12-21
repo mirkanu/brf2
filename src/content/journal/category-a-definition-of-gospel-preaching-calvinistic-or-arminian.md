@@ -13,6 +13,6 @@ tags:
   - "calvinism"
 ---
 
-[View PDF](/s/BRJ59preaching.pdf)
+[View PDF](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ59preaching.pdf)
 
 This article is also available in [Portuguese](https://cprc.co.uk/languages/portuguese_definitiongospelpreaching/).

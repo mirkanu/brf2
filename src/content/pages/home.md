@@ -20,4 +20,4 @@ Welcome to the web site of the British Reformed Fellowship, founded in 1990 by a
 
 ## New Book Available
 
-[![](https://images.squarespace-cdn.com/content/v1/5359681be4b04d0a00bdd9ad/841d621a-e98b-4e64-8fd9-d8513ecd9c6c/UWCfrontcover.jpg?format=original)](https://cprc.co.uk/product/union-with-christ/)
+[![](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/union-with-christ.jpg)](https://cprc.co.uk/product/union-with-christ/)

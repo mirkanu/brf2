@@ -10,4 +10,4 @@ tags:
   - "brf conference review"
 ---
 
-[Click Here](/s/BRF-Family-Holiday-Conference0001.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-15-July-Sept-1996-brf-family-holiday-conference.pdf)

@@ -11,6 +11,6 @@ tags:
   - "hyper-calvinisim"
 ---
 
-[Click Here](/s/BRJ64hypercalvinist6.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ64hypercalvinist6.pdf)
 
 _This article has also been translated into_ [_Polish_](https://cprc.co.uk/languages/polish_hypercalvinist/)_._

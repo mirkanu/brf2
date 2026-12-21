@@ -19,6 +19,6 @@ More details & to purchase [click here](http://cprf.co.uk/bookstore/fivepoints.h
 
 **Available as a free download:**
 
-\[[PDF](/s/fivepoints.pdf)\] \[[Mobi](/s/The-Five-Points-of-Calvinism.mobi)\] \[[ePub (Nook etc)](/s/The-Five-Points-of-Calvinism.epub)\] \[[AZW3](/s/The-Five-Points-of-Calvinism.azw3)\]
+\[[PDF](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/fivepoints.pdf)\] \[[Mobi](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/fivepoints.pdf)\] \[[ePub (Nook etc)](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/fivepoints.pdf)\] \[[AZW3](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/fivepoints.pdf)\]
 
 Available free in [**Indonesian**](http://www.cprf.co.uk/languages.htm#indonesian_5points)

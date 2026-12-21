@@ -10,4 +10,4 @@ tags:
   - "calvinism"
 ---
 
-[Click Here](/s/Issue-311-WHO-are-the.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-311-WHO-are-the.pdf)

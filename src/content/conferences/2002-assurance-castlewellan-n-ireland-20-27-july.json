@@ -21,5 +21,71 @@
   "dates": "20–27 July 2002",
   "topic": "Assurance",
   "programmePdf": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/conferences/2002/BRF-2002-Programme.pdf",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. B. Gritters"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "Assurance, Gods Will for All His People",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/01-assurance-gods-will-for-all-his-people.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14121639
+    },
+    {
+      "number": 2,
+      "title": "Assurance and Election",
+      "speaker": "Prof. B. Gritters",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/02-assurance-and-election.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 9925695
+    },
+    {
+      "number": 3,
+      "title": "Assurance and the Holy Spirit",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/03-assurance-and-the-holy-spirit.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12999576
+    },
+    {
+      "number": 4,
+      "title": "Assurance and the Holy Life",
+      "speaker": "Prof. B. Gritters",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/04-assurance-and-the-holy-life.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11158727
+    },
+    {
+      "number": 5,
+      "title": "Assurance and the Believers Struggle with Doubt",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/05-assurance-and-the-believers-struggle-with-doubt.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14963461
+    },
+    {
+      "number": 6,
+      "title": "Assurance and its Benefits",
+      "speaker": "Prof. B. Gritters",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2002/06-assurance-and-its-benefits.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12641907
+    }
+  ]
 }

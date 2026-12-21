@@ -21,5 +21,71 @@
   "dates": "30 July – 6 August 1994",
   "topic": "Sovereign Grace",
   "programmePdf": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/conferences/1994/BRF-1994-Programme.pdf",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "Sovereign Grace and Predestination",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/01-sovereign-grace-and-predestination.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10823941
+    },
+    {
+      "number": 2,
+      "title": "Sovereign Grace and The Cross of Christ",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/02-sovereign-grace-and-the-cross-of-christ.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11944594
+    },
+    {
+      "number": 3,
+      "title": "Sovereign Grace and The Preaching of the Gospel",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/03-sovereign-grace-and-the-preaching-of-the-gospel.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12013087
+    },
+    {
+      "number": 4,
+      "title": "Sovereign Grace and The Development of Sin",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/04-sovereign-grace-and-the-development-of-sin.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12609306
+    },
+    {
+      "number": 5,
+      "title": "Sovereign Grace and Application of Salvation",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/05-sovereign-grace-and-application-of-salvation.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11043997
+    },
+    {
+      "number": 6,
+      "title": "Sovereign Grace and Circumstances of Life",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1994/06-sovereign-grace-and-circumstances-of-life.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12898482
+    }
+  ]
 }

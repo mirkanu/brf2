@@ -20,5 +20,71 @@
   "venue": "Ashburnham",
   "dates": "27 July – 3 August 1996",
   "topic": "The Church",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Church: Elected in Christ",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/01-the-church-elected-in-christ.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10770808
+    },
+    {
+      "number": 2,
+      "title": "The Church: Gathered by the Gospel",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/02-the-church-gathered-by-the-gospel.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11695700
+    },
+    {
+      "number": 3,
+      "title": "The Church: Its Nature",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/03-the-church-its-nature.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 16560744
+    },
+    {
+      "number": 4,
+      "title": "The Church: Its Institutional Form",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/04-the-church-its-institutional-form.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14796539
+    },
+    {
+      "number": 5,
+      "title": "The Church: Its Marks",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/05-the-church-its-marks.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 9990583
+    },
+    {
+      "number": 6,
+      "title": "The Church: Its Sacraments",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1996/06-the-church-its-sacraments.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 16324232
+    }
+  ]
 }

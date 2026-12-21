@@ -11,6 +11,6 @@ tags:
   - "French"
 ---
 
-[View this article](/s/Issue-584-The-Resurrection-of-a.pdf) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-584-The-Resurrection-of-a.pdf) (PDF file)
 
 This article is also available in [French](https://cprc.co.uk/languages/french-delaplace/).

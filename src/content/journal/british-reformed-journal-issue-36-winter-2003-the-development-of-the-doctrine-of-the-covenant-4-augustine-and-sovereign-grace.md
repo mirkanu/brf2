@@ -12,6 +12,6 @@ tags:
   - "church history"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d3985f0/1402512920947/development%20of%20doctrine%20of%20covenant%204.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-issue-36-winter-2003-the-development-of-the-doctrine-of-the-covenant-4-augustine-and-sovereign-grace.pdf) (PDF file)
 
 _This article is also available in_ [_Spanish_](https://cprc.co.uk/languages/spanish-augustineandsovgrace/)_._
