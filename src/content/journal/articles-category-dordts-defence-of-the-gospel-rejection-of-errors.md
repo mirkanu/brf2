@@ -13,4 +13,4 @@ tags:
 
 View this article (PDF file)
 
-[Part 1](/s/Issue-6921-Dordts-Defence-of-the-Gospel.pdf) [Part 2](/s/Issue-6922-Dordts-Defence-of-the-Gospel.pdf)
+[Part 1](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-6921-Dordts-Defence-of-the-Gospel.pdf) [Part 2](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-6921-Dordts-Defence-of-the-Gospel.pdf)

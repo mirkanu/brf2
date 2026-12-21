@@ -11,4 +11,4 @@ tags:
   - "devotional"
 ---
 
-[Click Here](/s/Issue-343-Chairmans-Remarks.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-343-Chairmans-Remarks.pdf)

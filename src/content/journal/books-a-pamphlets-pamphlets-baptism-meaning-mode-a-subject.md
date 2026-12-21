@@ -16,7 +16,7 @@ _Michael Kimmitt_
 
 More details & to purchase [click here](http://www.cprf.co.uk/bookstore/baptismmeaning.htm)
 
-To read online, [click here](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/535a414be4b0f68af015b578/535a414be4b0f68af015b596/1279990677000/baptism.pdf?format=original)
+The pamphlet is no longer available to read online.
 
 [Click here to read this book in Dutch.](http://www.cprf.co.uk/languages/dutch_baptismkimmitt.pdf)
 

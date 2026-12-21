@@ -8,4 +8,4 @@ issueNumber: 6
 issueYear: null
 ---
 
-[Click here](/s/BRJ-06-Apr-June-1994-reformed-view-of-baptism.pdf)
+[Click here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-06-Apr-June-1994-reformed-view-of-baptism.pdf)

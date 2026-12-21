@@ -8,4 +8,4 @@ issueNumber: 30
 issueYear: 2000
 ---
 
-[Click Here](/s/Issue-303-The-Baptist-System.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-303-The-Baptist-System.pdf)

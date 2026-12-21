@@ -10,4 +10,4 @@ tags:
   - "well-meant offer"
 ---
 
-[Click Here](/s/Issue-275-Forum-Cornelius-Van-Til.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-275-Forum-Cornelius-Van-Til.pdf)

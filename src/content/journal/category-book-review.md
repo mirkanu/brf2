@@ -12,4 +12,4 @@ tags:
   - "church history"
 ---
 
-[View Here](/s/BRJ61creedsreview.pdf)
+[View Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ61creedsreview.pdf)

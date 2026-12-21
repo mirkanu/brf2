@@ -10,4 +10,4 @@ tags:
   - "exclusive psalmody"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d3985f5/1402512920957/songs%20of%20zion.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-issue-36-winter-2003-the-songs-of-zion-what-shall-the-church-sing.pdf) (PDF file)

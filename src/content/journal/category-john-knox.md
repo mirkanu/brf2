@@ -11,4 +11,4 @@ tags:
   - "john knox"
 ---
 
-[Click Here](/s/Issue-231-John-Knox.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-231-John-Knox.pdf)

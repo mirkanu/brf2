@@ -12,4 +12,4 @@ tags:
   - "limited atonement"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d398553/1402512920325/hypothetical%20universalism%20review.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-c62-issue-49-summer-2008-a-book-review-of-jonathan-moores-book-on-english-hypothetical-universalism.pdf) (PDF file)

@@ -10,4 +10,4 @@ tags:
   - "brf conference review"
 ---
 
-[View this article](/s/Issue-684-Gods-Universal-Church.pdf) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-684-Gods-Universal-Church.pdf) (PDF file)

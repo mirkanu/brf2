@@ -10,4 +10,4 @@ tags:
   - "brf history"
 ---
 
-[Click Here](/s/BRJ64kimmitt.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ64kimmitt.pdf)

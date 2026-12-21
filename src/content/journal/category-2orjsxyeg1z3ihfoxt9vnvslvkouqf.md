@@ -11,4 +11,4 @@ tags:
   - "john owen"
 ---
 
-[Click Here](/s/Biblical-Theology-A-Review-and-Application.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-16-Oct-Dec-1996-biblical-theology-review-and-application.pdf)

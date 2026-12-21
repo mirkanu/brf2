@@ -14,6 +14,6 @@ tags:
   - "Italian"
 ---
 
-[Click Here](/s/Issue-384-Book-Review.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-384-Book-Review.pdf)
 
 This article is also available in [Italian](https://cprc.co.uk/languages/italian_wesleymurrayreview/).

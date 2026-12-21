@@ -11,4 +11,4 @@ tags:
   - "family"
 ---
 
-[View this article](/s/Issue-682-Our-Covenant-God3.pdf) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Issue-682-Our-Covenant-God3.pdf) (PDF file)

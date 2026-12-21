@@ -11,4 +11,4 @@ tags:
   - "well-meant offer"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d39856b/1402512920448/BRJ13%20WESTM%20_DB1.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-13-Jan-Mar-1996-debate-on-redemption-westminster-assembly.pdf) (PDF file)

@@ -12,4 +12,4 @@ tags:
   - "marriage"
 ---
 
-[View this article](/s/Our-Covenant-God2.pdf) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/Our-Covenant-God2.pdf) (PDF file)

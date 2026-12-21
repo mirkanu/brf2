@@ -13,6 +13,6 @@ tags:
   - "Spanish"
 ---
 
-[View this article](/s/BRJ72lastdays.pdf) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ72lastdays.pdf) (PDF file)
 
 This article has also been translated into [Spanish](https://cprc.co.uk/languages/spanish_calvinlastdaysin2timothy3/).

@@ -14,6 +14,6 @@ tags:
   - "Spanish"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a618e4b0172c0d3985e6/1402512920918/development%20of%20doctrine%20of%20covenant%201.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-issue-33-july-september-2001-the-development-of-the-doctrine-of-the-covenant-1.pdf) (PDF file)
 
 _This article is also available in_ [_Indonesian_](https://cprc.co.uk/languages/indonesian-covenantanddoctrinaldevelopment/) _and_ [_Spanish_](https://cprc.co.uk/languages/spanish-covenantdoctrinaldev/)_._

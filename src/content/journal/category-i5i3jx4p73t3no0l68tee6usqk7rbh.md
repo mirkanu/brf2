@@ -10,4 +10,4 @@ tags:
   - "creeds & confessions"
 ---
 
-[Click Here](/s/The-Place-of-the-Confession-in-the-Local-Church0001.pdf)
+[Click Here](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ-13-Jan-Mar-1996-place-of-the-confession-in-the-local-church.pdf)

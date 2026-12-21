@@ -10,4 +10,4 @@ tags:
   - "belgic confession"
 ---
 
-[View article](/s/BRJ71belgicreview.pdf) (PDF file)
+[View article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/BRJ71belgicreview.pdf) (PDF file)

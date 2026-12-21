@@ -11,4 +11,4 @@ tags:
   - "divorce"
 ---
 
-[View this article](http://static.squarespace.com/static/5359681be4b04d0a00bdd9ad/5398a5fde4b0172c0d398003/5398a619e4b0172c0d398686/1402512921481/breakmarriagebond1.pdf?format=original) (PDF file)
+[View this article](https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/articles/british-reformed-journal-issue-53-autumnwinter-2010-adultery-does-it-break-the-marriage-bond-1.pdf) (PDF file)
