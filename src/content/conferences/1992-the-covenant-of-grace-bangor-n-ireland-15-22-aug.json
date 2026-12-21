@@ -20,5 +20,81 @@
   "venue": "Bangor",
   "dates": "15–22 August 1992",
   "topic": "The Covenant of Grace",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Source of the Covenant in the God Triune",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/01-the-source-of-the-covenant-in-the-god-triune.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 15794928
+    },
+    {
+      "number": 2,
+      "title": "The Covenant with Adam, a Covenant of Works",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/02-the-covenant-with-adam-a-covenant-of-works.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 18656208
+    },
+    {
+      "number": 3,
+      "title": "The Cosmic Character of the Covenant",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/03-the-cosmic-character-of-the-covenant.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 17035200
+    },
+    {
+      "number": 4,
+      "title": "The Covenant Children of Abraham",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/04-the-covenant-children-of-abraham.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 8955648
+    },
+    {
+      "number": 5,
+      "title": "The Covenant Calling of the Antithetical Life",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/05-the-covenant-calling-of-the-antithetical-life.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 18113040
+    },
+    {
+      "number": 6,
+      "title": "The Covenant as a Pattern for Marriage",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/06-the-covenant-as-a-pattern-for-marriage.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 17285616
+    },
+    {
+      "number": 7,
+      "title": "The Training and Rearing of Covenant Children",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1992/07-the-training-and-rearing-of-covenant-children.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 17283029
+    }
+  ]
 }

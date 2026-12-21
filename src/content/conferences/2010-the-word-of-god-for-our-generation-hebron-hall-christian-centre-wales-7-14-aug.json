@@ -20,5 +20,91 @@
   "venue": "Hebron Hall Christian Centre",
   "dates": "7–14 August 2010",
   "topic": "The Word of God for Our Generation",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Reformed World and Life View",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/01-the-reformed-world-and-life-view.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12251533
+    },
+    {
+      "number": 2,
+      "title": "The Organic Development of Sin",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/02-the-organic-development-of-sin.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11802820
+    },
+    {
+      "number": 3,
+      "title": "The Abolition of Truth",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/03-the-abolition-of-truth.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12216959
+    },
+    {
+      "number": 4,
+      "title": "The Reformed Believer and Money",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/04-the-reformed-believer-and-money.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12299621
+    },
+    {
+      "number": 5,
+      "title": "The Sexual Revolution",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/05-the-sexual-revolution.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14350894
+    },
+    {
+      "number": 6,
+      "title": "Towards a One-World Government",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/06-towards-a-one-world-government.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 14671156
+    },
+    {
+      "number": null,
+      "title": "The Unbreakable Scripture",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "lords-day",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/07-the-unbreakable-scripture.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10502458
+    },
+    {
+      "number": null,
+      "title": "Cleanse Yourselves as God's Covenant Children",
+      "speaker": "Prof. H. Hanko",
+      "kind": "lords-day",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2010/08-cleanse-yourselves-as-god-s-covenant-children.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 9065499
+    }
+  ]
 }

@@ -20,5 +20,71 @@
   "venue": "Castlewellan",
   "dates": "25 July – 1 August 1998",
   "topic": "The Last Things",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. H. Hanko",
+    "Prof. D. Engelsma"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Idea of the World's End",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/01-the-idea-of-the-world-s-end.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10374583
+    },
+    {
+      "number": 2,
+      "title": "The Millenium",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/02-the-millenium.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12941897
+    },
+    {
+      "number": 3,
+      "title": "The Signs of Christ's Return",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/03-the-signs-of-christ-s-return.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13677453
+    },
+    {
+      "number": 4,
+      "title": "Christ's Return",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/04-christ-s-return.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13860676
+    },
+    {
+      "number": 5,
+      "title": "The Great Judgment Day",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/05-the-great-judgment-day.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12951771
+    },
+    {
+      "number": 6,
+      "title": "Our Calling with Respect to Christ's Coming",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/1998/06-our-calling-with-respect-to-christ-s-coming.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 15191667
+    }
+  ]
 }

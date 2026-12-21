@@ -20,5 +20,71 @@
   "venue": "Cefn Lea",
   "dates": "22–29 July 2000",
   "topic": "The Kingdom of God",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. D. Engelsma",
+    "Prof. H. Hanko"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The Nature of the Kingdom",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/01-the-nature-of-the-kingdom.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11704007
+    },
+    {
+      "number": 2,
+      "title": "The Coming of the Kingdom in History",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/02-the-coming-of-the-kingdom-in-history.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12626077
+    },
+    {
+      "number": 3,
+      "title": "The Kingdom and the Church",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/03-the-kingdom-and-the-church.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12120451
+    },
+    {
+      "number": 4,
+      "title": "The Kingdom, Gospel and Law",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/04-the-kingdom-gospel-and-law.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12742060
+    },
+    {
+      "number": 5,
+      "title": "The Kingdom and Civil Government",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/05-the-kingdom-and-civil-government.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12610873
+    },
+    {
+      "number": 6,
+      "title": "The Life of the Kingdom",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2000/06-the-life-of-the-kingdom.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12246309
+    }
+  ]
 }

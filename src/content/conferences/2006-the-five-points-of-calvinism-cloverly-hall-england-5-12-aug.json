@@ -20,5 +20,71 @@
   "venue": "Cloverly Hall",
   "dates": "5–12 August 2006",
   "topic": "The Five Points of Calvinism",
-  "section": "conference"
+  "section": "conference",
+  "speakers": [
+    "Prof. H. Hanko",
+    "Prof. D. Engelsma"
+  ],
+  "recordings": [
+    {
+      "number": 1,
+      "title": "The History of Calvinism",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/01-the-history-of-calvinism.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 10205780
+    },
+    {
+      "number": 2,
+      "title": "Sovereign Predestination",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/02-sovereign-predestination.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 13006315
+    },
+    {
+      "number": 3,
+      "title": "Particular Redemption",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/03-particular-redemption.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 16236617
+    },
+    {
+      "number": 4,
+      "title": "Total Depravity",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/04-total-depravity.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12635794
+    },
+    {
+      "number": 5,
+      "title": "Irresistible Grace",
+      "speaker": "Prof. H. Hanko",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/05-irresistible-grace.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 11340069
+    },
+    {
+      "number": 6,
+      "title": "Preservation of the Saints",
+      "speaker": "Prof. D. Engelsma",
+      "kind": "speech",
+      "youtubeId": null,
+      "mp3Url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/audio/conferences/2006/06-preservation-of-the-saints.mp3",
+      "mp3DurationSeconds": null,
+      "mp3Bytes": 12148663
+    }
+  ]
 }
