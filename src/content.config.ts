@@ -93,6 +93,22 @@ const journal = defineCollection({
     issueNumber: z.number().int().nullable().default(null),
     issueYear: z.number().int().nullable().default(null),
     pdfLink: z.string().nullable().default(null),
+    /** A literature entry's cover image (R2). */
+    coverImage: z.string().nullable().default(null),
+    /** Where the item is sold — the CPRC store, for books and pamphlets. */
+    storeUrl: z.string().nullable().default(null),
+    /** Documents the entry publishes, each with a cover image. */
+    documents: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          coverUrl: z.string().nullable().default(null),
+          note: z.string().nullable().default(null),
+        }),
+      )
+      .nullable()
+      .default(null),
   }),
 });
 

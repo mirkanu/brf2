@@ -3,7 +3,8 @@
   "legacyPath": "/literature/category/be-ye-holy",
   "datePublished": "2017-01-08 16:50:43",
   "authors": [
-    "manuelkuhs@gmail.com"
+    "Herman Hanko",
+    "David J. Engelsma"
   ],
   "tags": [
     "Herman Hanko",
@@ -15,5 +16,7 @@
   "primaryCategory": "book",
   "issueNumber": null,
   "issueYear": null,
-  "section": "literature"
+  "section": "literature",
+  "coverImage": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/be-ye-holy.webp",
+  "storeUrl": "https://cprc.co.uk/product/be-ye-holy/"
 }

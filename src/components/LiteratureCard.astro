@@ -1,0 +1,76 @@
+---
+import { decodeEntities } from '../lib/text';
+import type { CollectionEntry } from 'astro:content';
+
+type LiteratureEntry = CollectionEntry<'journal'>;
+
+interface Props {
+  entry: LiteratureEntry;
+  /** The cover image on R2, when the entry has one. */
+  cover?: string | null;
+  /** The store the item is sold from, when it is sold. */
+  storeUrl?: string | null;
+  /** The entry's own page on this site. */
+  href?: string;
+  /** Show the kind (book, pamphlet, …) under the title. */
+  showKind?: boolean;
+}
+
+const { entry, cover = null, storeUrl = null, href, showKind = true } = Astro.props;
+
+const title = decodeEntities(entry.data.title);
+const authorNames: string[] = Array.isArray(entry.data.authors)
+  ? entry.data.authors.filter((s: string) => s && s.trim().length > 0)
+  : [];
+const kind = entry.data.primaryCategory ?? (entry.data.rawCategories ?? [])[0] ?? '';
+const detailHref = href ?? `/literature/${entry.id.replace(/\.json$/, '')}/`;
+// The title goes to the shop when there is one; otherwise it stays on this
+// site. The "Read more" line always points at the entry's own page.
+const titleHref = storeUrl ?? detailHref;
+const isExternal = titleHref.startsWith('http');
+---
+
+<li class="flex flex-col overflow-hidden rounded-lg border border-brand-ink/15 bg-white">
+  {cover && (
+    <a href={titleHref} class="block bg-[var(--surface-2)]" target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener' : undefined}>
+      <img
+        src={cover}
+        alt={`Cover of ${title}`}
+        width="320"
+        height="480"
+        loading="lazy"
+        class="mx-auto max-h-72 w-auto object-contain"
+      />
+    </a>
+  )}
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-serif text-lg leading-snug text-brand-ink">
+      <a
+        href={titleHref}
+        class="hover:text-oxblood hover:underline"
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener' : undefined}
+      >
+        {title}
+      </a>
+    </h3>
+    {authorNames.length > 0 && (
+      <p class="mt-1 text-sm text-brand-ink/70">{authorNames.join(', ')}</p>
+    )}
+    {showKind && kind && (
+      <p class="mt-1 text-xs uppercase tracking-wider text-muted">{kind}</p>
+    )}
+    {storeUrl && (
+      <p class="mt-3 text-xs text-muted">
+        <a href={storeUrl} class="text-brand-ink underline underline-offset-4 hover:text-oxblood" target="_blank" rel="noopener">
+          Buy from the CPRC store
+        </a>
+      </p>
+    )}
+    <p class="mt-3 text-sm">
+      <a href={detailHref} class="text-brand-ink underline underline-offset-4 hover:text-oxblood">
+        Read more →
+      </a>
+    </p>
+  </div>
+</li>

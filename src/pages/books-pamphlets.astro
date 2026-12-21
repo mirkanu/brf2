@@ -1,9 +1,27 @@
 ---
 import MigratedPage from '../components/MigratedPage.astro';
+import LiteratureCard from '../components/LiteratureCard.astro';
+import { getCollection } from 'astro:content';
+import { isLiteratureEntry } from '../lib/routes';
+
+const entries = (await getCollection('journal'))
+  .filter((entry) => isLiteratureEntry(entry))
+  .filter((entry) => (entry.data.rawCategories ?? []).some((c) => c === 'book' || c === 'pamphlet'))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 <MigratedPage
   id="books-pamphlets"
   title="Books & Pamphlets"
   description="Books and pamphlets published by the British Reformed Fellowship, based on conference speeches."
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Books & Pamphlets' }]}
-/>
+>
+  <ul class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    {entries.map((entry) => (
+      <LiteratureCard
+        entry={entry}
+        cover={entry.data.coverImage ?? null}
+        storeUrl={entry.data.storeUrl ?? null}
+      />
+    ))}
+  </ul>
+</MigratedPage>
