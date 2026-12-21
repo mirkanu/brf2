@@ -30,11 +30,11 @@ and the rest. `openspec` is at `/home/gsd/.npm-global/bin/openspec`.
 
 **Read this before starting anything.** The cutover milestone's twelve
 issues are planned as three OpenSpec changes, in `openspec/changes/`. All
-three are planned and validated; the first is applied.
+three are planned and validated; the first is applied and archived.
 
 | Change | Issues | Depends on |
 | --- | --- | --- |
-| `publish-migrated-content` | #37, #38, #39, #46 | — (applied, PR #50) |
+| `publish-migrated-content` | #37, #38, #39, #46 | — (applied, PR #50, archived 2026-12-21) |
 | `migrate-assets-to-r2` | #40, #42, #43, #44 | `publish-migrated-content` |
 | `content-discovery` | #45, #47, #48, #19 | both of the above |
 
@@ -47,7 +47,8 @@ The route shapes the first change settled are recorded in
 `docs/agent-handbook/references/route-shapes.md`, one row per collection
 entry, with its old URL and its URL now — the redirect map at cutover is
 generated from it (`npm run route-shapes` regenerates it). `npm run
-check:links` is the site's own link check.
+check:links` is the site's own link check. The behaviour it established is
+the capability spec `openspec/specs/content-routing/spec.md`.
 
 `STATUS.md` has the full picture, including the two dependencies that live
 outside this repository: the old site must stay up for the asset change to

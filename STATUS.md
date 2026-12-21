@@ -8,7 +8,7 @@ OpenSpec changes. All three are planned and validated.
 
 | Change | Issues | What it does | State |
 | --- | --- | --- | --- |
-| `publish-migrated-content` | #37, #38, #39, #46 | Makes already-migrated content reachable — the route helper, the Literature section, the ten unrouted pages, the blog's explicit exclusion | **Applied** — branch `feat/publish-migrated-content-37`, PR #50 |
+| `publish-migrated-content` | #37, #38, #39, #46 | Makes already-migrated content reachable — the route helper, the Literature section, the ten unrouted pages, the blog's explicit exclusion | **Applied and merged** — PR #50, archived 2026-12-21; spec at `openspec/specs/content-routing/spec.md` |
 | `migrate-assets-to-r2` | #40, #42, #43, #44 | Everything off Squarespace — 57 PDFs, 134 audio files, the 2012/2014 conferences, one season-per-year feed | Planned |
 | `content-discovery` | #45, #47, #48, #19 | 140 topic pages, search over all 426 articles, the outbound links | Planned |
 
@@ -22,8 +22,8 @@ To start the next one, in a fresh session in this directory:
 
 Then, one change at a time, and only when you ask for it:
 
-    openspec-verify-change publish-migrated-content
-    openspec-archive-change publish-migrated-content
+    openspec-verify-change migrate-assets-to-r2
+    openspec-archive-change migrate-assets-to-r2
 
 **Do not start with the corpus pipeline.** The remaining ~409 article bodies
 are issue #7, which is deferred to the very end and is a costed batch that
@@ -47,14 +47,26 @@ task 5.3, 7.3 and 5.3 in the three changes respectively.
   it returns an authentication error for the R2 API. Work by known object
   name, not by listing. `migrate-assets-to-r2` task 2.2 depends on this.
 
-## Live state — 2026-12-18
+## Live state — 2026-12-21
 
-- **Live URL**: https://brf2.pages.dev (production, `main`, commit `607db6c`)
-- **Build**: 696 pages, 0 errors; Cloudflare Pages build succeeded on the
-  merged commit
+- **Live URL**: https://brf2.pages.dev (`main`, commit `978bedf` — PR #50
+  merged). This is **not** the production site: `britishreformed.org` is
+  still served by Squarespace. A deploy of `brf2.pages.dev` reaches nobody,
+  so deploys to it happen immediately without a separate approval.
+- **Build**: 726 pages, 0 errors; `npm run check:links` passes — every
+  internal link resolves. The 281 links to PDFs still hosted on Squarespace
+  are issue #40's work.
 - **Content**: 426 journal articles, **63 with a full-text body** — the
   complete first seven journal issues plus the earlier pilot bodies.
   363 are still one-line placeholders.
+- **Published by PR #50**: the route helper and every route shape it
+  settled, the Literature section (ten books with covers, author names and
+  CPRC store links, plus the 23 News Alert photocopies with their first
+  pages as covers), the eight migrated pages that needed routes, and the
+  blog's explicit exclusion.
+- **Open follow-ups raised**: #51 (the Translations page) and #52 (the
+  Issues, Authors & Topics page) — both migrated poorly because
+  Squarespace could only present tags.
 
 ## What is live
 
