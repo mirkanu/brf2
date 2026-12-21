@@ -2,6 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import { getCollection } from 'astro:content';
 import LiteratureCard from '../../components/LiteratureCard.astro';
+import StoreModal from '../../components/StoreModal.astro';
 import { isLiteratureEntry } from '../../lib/routes';
 
 const allEntries = await getCollection('journal');
@@ -48,4 +49,6 @@ const years = Array.from(
       </ul>
     )}
   </div>
+
+  <StoreModal />
 </Site>

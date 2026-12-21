@@ -29,7 +29,13 @@ const documents = (entry.data as any).documents ?? null;
 ---
 
 <Site title={entry.data.title} description={description}>
-  <ArticleBody entry={entry}>
+  <ArticleBody
+    entry={entry}
+    kindLabel="Literature"
+    hideFiledUnder
+    hidePrimaryCategory
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Literature', href: '/literature/' }, { label: entry.data.title }]}
+  >
     <Content />
   </ArticleBody>
 

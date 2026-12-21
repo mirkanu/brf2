@@ -6,10 +6,14 @@ context: |
   site. It is in private beta at brf2.pages.dev and is not publicly
   indexed or shared. The cutover to britishreformed.org has not happened.
 
-  Deployment is Cloudflare Pages, project brf2, branch main. Preview
-  deploys are unlimited and production deploys are not: work goes to a
-  preview branch, and main is only updated when a milestone is finished
-  and reviewed.
+  Deployment is Cloudflare Pages, project brf2, branch main. brf2.pages.dev
+  is NOT the live site — britishreformed.org is still served by Squarespace
+  and only moves here at cutover — so a deploy of brf2.pages.dev reaches
+  nobody and is a development deploy, not a production one. Deploy to
+  brf2.pages.dev immediately, as soon as the work is ready to look at.
+  Merging to main is still the operator's call: a merge lands a milestone
+  and closes its issues. The 500-per-month Cloudflare production budget is
+  not a constraint here. This rule ends at cutover.
 
   While the site is in private beta, the only redirects that matter are
   britishreformed.org to brf2.pages.dev. No redirects are built in or out

@@ -17,12 +17,6 @@
   "section": "literature",
   "documents": [
     {
-      "label": "BRF News Alert 1995–2000 — complete collection",
-      "url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/literature/news-alert/brf-news-alert-1995-2000-combined-collection.pdf",
-      "coverUrl": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/news-alert/brf-news-alert-1995-2000-combined-collection.jpg",
-      "note": null
-    },
-    {
       "label": "No. 1 — March 1995",
       "url": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/pdfs/literature/news-alert/brf-na-01-march-1995.pdf",
       "coverUrl": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/news-alert/brf-na-01-march-1995.jpg",
@@ -161,5 +155,5 @@
       "note": null
     }
   ],
-  "coverImage": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/news-alert-archive.webp"
+  "coverImage": "https://pub-011dc1a7faab4dbbafd9b3954e64f5f8.r2.dev/images/literature/news-alert-archive.jpg"
 }

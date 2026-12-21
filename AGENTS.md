@@ -169,6 +169,13 @@ curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 
 The first listed preview is the most recent. Never tell the user the preview URL is `<branch>.brf2.pages.dev` — that does not resolve.
 
-### Deploy budget — stay on preview
+### Deploys — `brf2.pages.dev` is not production, so deploy it freely
 
-Free Cloudflare Pages allows **500 production deploys/month but unlimited preview deploys**. Production deploys happen whenever `main` is updated. Therefore: **commit and push iteration-by-iteration to preview branches; only push to `main` when a milestone (issue/PR scope) is fully done and reviewed.** Each push to a preview branch only consumes a free preview build.
+**`brf2.pages.dev` is not the live site.** `britishreformed.org` is still served by Squarespace and only moves to this site at cutover. A deploy of `brf2.pages.dev` therefore reaches no audience and changes nothing anyone is using: it is a development deployment, not a production one.
+
+The rule that follows from that: **deploy to `brf2.pages.dev` immediately.** Commit, push, and let the build land as soon as the work is ready to look at — no preview-branch discipline, no waiting for a milestone to close, no separate approval for the deploy itself. The 500-per-month Cloudflare production budget is not a constraint here, because these are not production deploys in any sense that matters.
+
+Two things this does **not** license:
+
+- **Merging to `main` is still the operator's call.** A merge closes issues and lands a milestone; the operator decides when a milestone is done. Push freely, merge deliberately.
+- **Cutover changes everything.** When `britishreformed.org` starts pointing here, `brf2.pages.dev` becomes the live site and this rule ends. From that point the approval contract applies to it like any other production deploy.

@@ -23,9 +23,22 @@ interface Props {
   entry: AnyEntry;
   breadcrumbs?: { label: string; href?: string }[];
   showAudio?: boolean;
+  /** Overrides the eyebrow's kind label. */
+  kindLabel?: string;
+  /** Hide the "Filed under" line — for entries whose category says nothing. */
+  hideFiledUnder?: boolean;
+  /** Hide the category from the eyebrow — for entries whose category says nothing. */
+  hidePrimaryCategory?: boolean;
 }
 
-const { entry, breadcrumbs, showAudio = false } = Astro.props;
+const {
+  entry,
+  breadcrumbs,
+  showAudio = false,
+  kindLabel,
+  hideFiledUnder = false,
+  hidePrimaryCategory = false,
+} = Astro.props;
 const { title, datePublished, primaryCategory, rawCategories, legacyPath } = entry.data as any;
 const issueNumber = (entry.data as any).issueNumber as number | null | undefined;
 const issueYear = (entry.data as any).issueYear as number | null | undefined;
@@ -34,7 +47,7 @@ const authorNames: string[] = Array.isArray((entry.data as any).authors)
   ? (entry.data as any).authors.filter((s: string) => s && s.trim().length > 0)
   : [];
 
-const sectionLabel = (entry.collection === 'conferences') ? 'Conference' : (entry.collection === 'podcasts' ? 'Podcast' : 'Article');
+const sectionLabel = kindLabel ?? ((entry.collection === 'conferences') ? 'Conference' : (entry.collection === 'podcasts' ? 'Podcast' : 'Article'));
 const bc = breadcrumbs ?? (entry.collection === 'conferences'
   ? [
       { label: 'Home', href: '/' },
@@ -57,7 +70,7 @@ const bc = breadcrumbs ?? (entry.collection === 'conferences'
       {sectionLabel}
       {issueYear != null && (<span> · {issueYear}</span>)}
       {issueNumber != null && (<span> · Issue {issueNumber}</span>)}
-      {primaryCategory && (<span> · {primaryCategory}</span>)}
+      {primaryCategory && !hidePrimaryCategory && (<span> · {primaryCategory}</span>)}
     </p>
     <h1 class="mt-3 font-serif text-3xl md:text-4xl text-brand-ink leading-tight tracking-tight">{title}</h1>
     {(authorNames.length > 0 || (Astro.props.bodyText && Astro.props.bodyText.length > 0)) && (
@@ -93,7 +106,7 @@ const bc = breadcrumbs ?? (entry.collection === 'conferences'
     <article class="prose prose-brand max-w-none">
       <slot />
     </article>
-    {rawCategories && rawCategories.length > 0 && (
+    {rawCategories && rawCategories.length > 0 && !hideFiledUnder && (
       <div class="mt-8 border-t border-brand-ink/10 pt-6 font-sans text-xs text-muted">
         Filed under: {rawCategories.join(', ')}
       </div>

@@ -1,0 +1,100 @@
+---
+/**
+ * The notice shown before a card sends the reader to the CPRC store.
+ *
+ * The store is another organisation's website, so the reader is told where
+ * they are about to go and given the choice. One modal serves every card on
+ * the page: the script below listens for a click on any element carrying a
+ * `data-store-url`, and fills the modal in from it.
+ */
+---
+
+<div
+  data-store-modal
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/60 p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="store-modal-title"
+>
+  <div class="w-full max-w-md rounded-lg border border-brand-ink/20 bg-white p-6 shadow-xl">
+    <h2 id="store-modal-title" class="font-serif text-xl text-brand-ink">You are leaving the BRF site</h2>
+    <p class="mt-3 text-sm text-brand-ink/80">
+      <span data-store-modal-item></span> is sold by the Covenant Protestant Reformed Church, which runs the
+      CPRC store. You will be taken to <span class="font-medium">cprc.co.uk</span> in a new tab to buy it.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-end gap-3">
+      <button
+        type="button"
+        data-store-modal-cancel
+        class="rounded-md border border-brand-ink/30 px-4 py-2 text-sm font-medium text-brand-ink hover:bg-brand-ink/5"
+      >
+        Stay here
+      </button>
+      <button
+        type="button"
+        data-store-modal-proceed
+        class="rounded-md bg-brand-ink px-4 py-2 text-sm font-medium text-white hover:bg-brand-ink/90"
+      >
+        Go to the store
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // One listener for every card on the page. A card with a `data-store-url`
+  // opens the notice instead of following its link; "Go to the store" then
+  // opens that URL in a new tab.
+  (() => {
+    const modal = document.querySelector('[data-store-modal]');
+    if (!modal) return;
+
+    const itemLabel = modal.querySelector('[data-store-modal-item]');
+    const proceed = modal.querySelector('[data-store-modal-proceed]');
+    const cancel = modal.querySelector('[data-store-modal-cancel]');
+    let pendingUrl: string | null = null;
+    let lastFocused: HTMLElement | null = null;
+
+    const show = (url: string, title: string) => {
+      pendingUrl = url;
+      if (itemLabel) itemLabel.textContent = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      (proceed as HTMLElement | null)?.focus();
+    };
+
+    const hide = () => {
+      pendingUrl = null;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      lastFocused?.focus();
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const card = target?.closest('[data-store-url]') as HTMLElement | null;
+      if (!card) return;
+      const url = card.getAttribute('data-store-url');
+      if (!url) return;
+      event.preventDefault();
+      lastFocused = card;
+      show(url, card.getAttribute('data-store-title') ?? 'This book');
+    });
+
+    proceed?.addEventListener('click', () => {
+      if (!pendingUrl) return;
+      window.open(pendingUrl, '_blank', 'noopener');
+      hide();
+    });
+
+    cancel?.addEventListener('click', hide);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) hide();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) hide();
+    });
+  })();
+</script>
