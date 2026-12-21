@@ -118,14 +118,23 @@ Conferences appear at `/conferences/{year}/` and on `/conferences/`
 index. Group entries (reviews, sets) use `[...slug]` routing — same
 collection, no `year`.
 
-### Add a podcast
+### Add a conference recording
 
-`src/content/podcasts/{slug}.json` + optional `.md` body. Required:
-`title`, `legacyPath`, `datePublished`, `authors[]`,
-`section: "podcast"`. Optional: `duration` (ISO 8601 or `HH:MM:SS`).
+There is no podcast collection any more: every conference recording is a
+`recordings[]` entry on the conference it belongs to, and one feed
+(`/conference-audio.xml`) carries them all with a season per conference
+year.
 
-Audio files live on R2 under `pdfs/articles/` (yes, even podcasts —
-the bucket layout is by artefact-type, not by source collection).
+`src/content/conferences/{slug}.json` — add to `recordings[]`:
+`number` (the speech's number within the year, or null),
+`title`, `speaker`, `kind` (`speech`, `lords-day`, `special-lecture`,
+`outro`), `youtubeId`, `mp3Url`, `mp3DurationSeconds`, `mp3Bytes`.
+
+The audio file lives on R2 under
+`audio/conferences/{year}/{nn}-{title-slug}.mp3`, and `mp3Bytes` is its
+size there. The order of the `recordings[]` array is the order the
+speeches were given at the conference: it is the episode order of the
+feed.
 
 ### Add a literature entry
 

@@ -14,11 +14,39 @@ to R2.
 - **Object key layout**:
   - `pdfs/issues/issue-NN.pdf` — full issue PDFs
   - `pdfs/articles/{slug}.pdf` — per-article PDFs
-  - `pdfs/articles/{podcast-slug}.mp3` — podcast audio (yes, the
-    prefix is `pdfs/articles/` even for MP3s — bucket layout is by
-    object-type, not source collection)
-  - `audio/conferences/{year}/{talk-slug}.mp3` — conference audio
-    (alternative layout if/when this is split out)
+  - `pdfs/conferences/{year}/BRF-{year}-Programme.pdf` — conference programmes
+  - `images/conferences/{year}-{venue}.{jpg,png}` — conference venue photographs
+  - `audio/conferences/{year}/{nn}-{title-slug}.mp3` — conference audio,
+    numbered by the recording's place in that year's conference
+  - `pdfs/literature/news-alert/{name}.pdf` — the BRF News Alert photocopies
+  - `images/literature/{name}.{jpg,webp}` — the covers of the literature entries
+
+  The article PDFs that were uploaded before this scheme was settled keep
+  their source file names (`pdfs/articles/BRJ-07-July-Sept-1994-….pdf`);
+  the ones migrated since carry the article's own slug.
+
+## Reading and writing the bucket
+
+The R2 key pair lives in the vault's `psalter` project and carries object
+read and write on every bucket of the account:
+
+```bash
+secret --profile psalter run -- python3 scripts/migration/verify_assets.py
+```
+
+The Cloudflare API token in the shared vault cannot list the bucket — it is
+scoped for the Pages and Workers APIs, not for R2 — so every object is
+addressed by name. The scripts under `scripts/migration/` do the work:
+
+| Script | What it does |
+| --- | --- |
+| `old_site.py` | Reads the old Squarespace site: pages, audio links, files |
+| `r2.py` | The bucket: upload, head, list, public URL |
+| `conference_audio.py` | The conference audio: inventory, stage, upload, entries |
+| `conference_extras.py` | The conference programmes and venue photographs |
+| `article_pdfs.py` | The article PDFs that were still on Squarespace |
+| `fill_sizes.py` | The size of every recording, for the podcast feed |
+| `verify_assets.py` | Checks every asset the content points at |
 
 ## Required environment
 
@@ -35,22 +63,15 @@ brf2-assets` locally.
 
 ## Upload pipeline
 
-When the upload script exists (WS-2.4 tracker in
-`1 Projects/brf2/.planning/STATE.md`):
+The scripts under `scripts/migration/` do the work (see the table above).
+To put one file on R2 by hand:
 
 ```bash
-# From the repo root
-bun scripts/migration/upload-to-r2.ts \
-    /path/to/local-file.pdf \
-    pdfs/issues/issue-78.pdf
-```
-
-While the script is pending, use the manual path:
-
-```bash
-# Local wrangler (auth via `wrangler login` or CLOUDFLARE_API_TOKEN)
-wrangler r2 object put brf2-assets/pdfs/issues/issue-78.pdf \
-    --file /path/to/issue-78.pdf
+secret --profile psalter run -- python3 - <<'PY'
+import sys; sys.path.insert(0, "scripts/migration")
+import r2
+r2.upload(r2.client(), "/path/to/local-file.pdf", "pdfs/issues/issue-78.pdf")
+PY
 ```
 
 After upload, verify the public URL:

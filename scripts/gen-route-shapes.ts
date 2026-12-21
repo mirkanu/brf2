@@ -30,8 +30,18 @@ function load(dir: string, collection: string): Entry[] {
 
 const journal = load('src/content/journal', 'journal');
 const conferences = load('src/content/conferences', 'conferences');
-const podcasts = load('src/content/podcasts', 'podcasts');
 const pages = load('src/content/pages', 'pages');
+
+/**
+ * The podcast collection is gone: its 88 entries are the recordings of the
+ * conferences from 1992 to 2014, and each one lives on its conference's page
+ * now. The old addresses are kept here, because the redirect map is
+ * generated from this record.
+ */
+type FormerPodcast = { title: string; legacyPath: string; year: number | null };
+const formerPodcasts: FormerPodcast[] = JSON.parse(
+  readFileSync('docs/agent-handbook/references/former-podcast-pages.json', 'utf8'),
+);
 
 function routeOf(entry: Entry): string {
   return entryUrl(entry as any) ?? '';
@@ -73,7 +83,6 @@ The rules, in one place:
 | Literature entry | \`/literature/<slug>/\` |
 | Conference with a year | \`/conferences/<year>/\` |
 | Conference with no year | \`/conferences/<slug>/\` |
-| Podcast | \`/podcasts/<slug>/\` |
 | Page | the path its \`legacyPath\` names, or the route it was folded into |
 
 The helper that owns these rules is \`src/lib/routes.ts\`. A route is never
@@ -109,9 +118,18 @@ A conference with a year of 0 is a review with no conference year. It has
 no page under \`/conferences/0/\` — that URL is not published, and nothing
 links to it.
 
-## Podcasts
+## Podcast pages, now on their conference page
 
-${table(podcasts.map((e) => `| ${titleOf(e)} | \`${e.data.legacyPath}\` | \`${routeOf(e)}\` |`))}
+The old podcast collection held one page per conference speech. Those pages
+are gone: the audio lives on the conference's own page, and each old address
+now points at the conference it belongs to.
+
+${table(
+  formerPodcasts.map(
+    (e) =>
+      `| ${String(e.title).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim()} | \`${e.legacyPath}\` | \`/conferences/${e.year}/\` |`,
+  ),
+)}
 
 ## Pages
 
@@ -139,5 +157,5 @@ writeFileSync('docs/agent-handbook/references/route-shapes.md', doc);
 console.log(
   `Wrote docs/agent-handbook/references/route-shapes.md — ${articles.length} articles, ` +
     `${literature.length} literature, ${archivedJournal.length} archived, ` +
-    `${conferences.length} conferences, ${podcasts.length} podcasts, ${pages.length} pages.`,
+    `${conferences.length} conferences, ${formerPodcasts.length} former podcast pages, ${pages.length} pages.`,
 );

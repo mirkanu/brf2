@@ -66,7 +66,6 @@ proposal and approval.
 | `journal` | `src/content/journal/*.json` | base + `issueNumber`, `issueYear?`, `pdfLink?` | (none) |
 | `journalIssues` | `src/content/journal-issues/*.json` | `issueNumber`, `coverImage` | `issueDate?`, `pdfUrl?`, `legacyPath?` |
 | `conferences` | `src/content/conferences/*.json` | base + `year` | `venue?`, `subtitle?`, `theme?`, `dates?`, `description?` |
-| `podcasts` | `src/content/podcasts/*.json` | base | `duration?` |
 | `pages` | `src/content/pages/*.json` | base | (none — rendered as a content collection) |
 
 Base schema (`src/content.config.ts`): `title`, `legacyPath`, `datePublished`, `authors[]`, `tags[]`, `rawCategories[]`, `primaryCategory?`, `section`. Articles with `section !== 'journal-article'` are excluded from journal routes.
@@ -75,7 +74,7 @@ Base schema (`src/content.config.ts`): `title`, `legacyPath`, `datePublished`, `
 
 | Path | Source | Notes |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Hero + upcoming conference + latest journal + podcasts + past conferences |
+| `/` | `src/pages/index.astro` | Hero + upcoming conference + latest journal + past conferences |
 | `/about/`, `/beliefs/`, `/contact/`, `/donate/` | top-level pages | Static editorial |
 | `/journal/` | `src/pages/journal/index.astro` | Issue grid (newest first) |
 | `/journal/issue/issue-NN/` | `src/pages/journal/issue/[issue]/index.astro` | Articles in issue, sorted oldest first; JSON-LD `Article` w/ `hasPart` |
@@ -84,9 +83,10 @@ Base schema (`src/content.config.ts`): `title`, `legacyPath`, `datePublished`, `
 | `/conferences/` | `src/pages/conferences/index.astro` | Upcoming + past by decade |
 | `/conferences/[year]/` | `src/pages/conferences/[year].astro` | Year page, JSON-LD `Event` w/ parsed `startDate` |
 | `/conferences/[...slug]/` | `src/pages/conferences/[...slug].astro` | Spread pages for non-year entries (reviews, group items) |
-| `/podcasts/`, `/podcasts/[...slug]/` | `src/pages/podcasts/` | JSON-LD `PodcastEpisode` only when `duration` parses |
+| `/conference-audio.xml` | `src/pages/conference-audio.xml.ts` | The conference audio: one season per conference year, the episode number set to the recording's place in that year |
+| `/speeches/` | `src/pages/speeches.astro` | The feed and the podcast platforms |
 | `/literature/`, `/literature/[slug]/` | `src/pages/literature/` | Literature collection |
-| `/rss.xml` | `src/pages/rss.xml.ts` | Single RSS, three categories (journal / conferences / podcasts) |
+| `/rss.xml` | `src/pages/rss.xml.ts` | Single RSS, two categories (journal / conferences) |
 | `/sitemap-index.xml` + `/sitemap-N.xml` | `scratch/phase-2/gen-sitemaps.mjs` (postbuild) | Generated from `dist/` |
 | `/404` | `src/pages/404.astro` | Friendly not-found |
 
@@ -95,7 +95,16 @@ Redirect rule (binding): redirects are only built **from `britishreformed.org` (
 ### Assets
 
 - `src/assets/issue-covers/issue-NN.svg` — placeholder covers. Replace when real covers arrive.
-- PDFs and audio live on Cloudflare R2 under prefixes `pdfs/issues/` and `pdfs/articles/` (path documented in `scratch/phase-2/r2-upload.md`). Until R2 wiring lands, `pdfUrl` is `null` and the article/issue "Read PDF" button is rendered `disabled`.
+- PDFs and audio live on Cloudflare R2, bucket `brf2-assets`: `pdfs/issues/issue-NN.pdf`,
+  `pdfs/articles/{slug}.pdf`, `pdfs/conferences/{year}/BRF-{year}-Programme.pdf`,
+  `images/conferences/{year}-{venue}.jpg` and
+  `audio/conferences/{year}/{nn}-{title-slug}.mp3`. The key scheme, the scripts
+  that write to the bucket and how to read its credentials are in
+  `docs/agent-handbook/references/r2-and-assets.md`.
+- Every conference recording is a `recordings[]` entry on its conference; there
+  is no podcast collection. One feed, `/conference-audio.xml`, carries them all
+  with a season per conference year and the episode number set to the
+  recording's place in that year.
 
 ### Full-text pipeline
 
