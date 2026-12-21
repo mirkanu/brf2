@@ -10,7 +10,6 @@ const home = pages.find(p => p.id === 'home');
 const { Content: HomeBody } = home ? await render(home) : { Content: null };
 
 const journal = await getCollection('journal');
-const podcasts = await getCollection('podcasts');
 const conferences = await getCollection('conferences');
 
 // Only journal articles that are published under an issue: the literature
@@ -19,11 +18,6 @@ const latestJournal = journal
   .filter((j) => isPublishedArticle(j) && j.data.datePublished)
   .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
   .slice(0, 5);
-
-const latestPodcasts = podcasts
-  .filter(p => p.data.datePublished)
-  .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
-  .slice(0, 4);
 
 const currentYear = new Date().getFullYear();
 const upcoming = conferences
@@ -59,7 +53,7 @@ function fmtDate(iso: string | undefined): string {
       <div class="mt-10 flex flex-wrap gap-3">
         <a href="/conferences" class="inline-flex items-center rounded-md bg-brand-ink px-5 py-3 font-medium text-white hover:bg-brand-ink/90">Conferences</a>
         <a href="/journal" class="inline-flex items-center rounded-md border border-brand-ink/30 px-5 py-3 font-medium text-brand-ink hover:bg-brand-ink/5">The Journal</a>
-        <a href="/podcasts" class="inline-flex items-center rounded-md border border-brand-ink/30 px-5 py-3 font-medium text-brand-ink hover:bg-brand-ink/5">Podcasts</a>
+        <a href="/speeches/" class="inline-flex items-center rounded-md border border-brand-ink/30 px-5 py-3 font-medium text-brand-ink hover:bg-brand-ink/5">Speeches</a>
       </div>
     </div>
   </section>
@@ -89,27 +83,6 @@ function fmtDate(iso: string | undefined): string {
       </ul>
     </div>
   </section>
-
-  <!-- Latest Podcasts -->
-  {latestPodcasts.length > 0 && (
-    <section class="bg-brand-cream border-b border-brand-ink/10">
-      <div class="max-w-5xl mx-auto px-6 py-14">
-        <div class="flex items-end justify-between border-b border-brand-ink/20 pb-4">
-          <h2 class="font-serif text-2xl md:text-3xl text-brand-ink">Recent Podcasts</h2>
-          <a href="/podcasts" class="text-sm font-medium text-brand-ink/70 hover:text-brand-ink underline underline-offset-4">All podcasts →</a>
-        </div>
-        <ul class="mt-8 grid gap-6 md:grid-cols-2">
-          {latestPodcasts.map(p => (
-            <li class="rounded-lg border border-brand-ink/15 bg-white p-5">
-              <p class="font-serif text-lg text-brand-ink">{p.data.title}</p>
-              {p.data.authors?.[0] && <p class="mt-1 text-sm text-muted">{p.data.authors[0]}</p>}
-              {p.data.datePublished && <p class="mt-1 text-xs text-muted">{fmtDate(p.data.datePublished)}</p>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
 
   {pastConfs.length > 0 && (
     <section class="bg-brand-parchment">

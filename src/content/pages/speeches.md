@@ -6,8 +6,13 @@ authors:
   - ""
 ---
 
-Audio and video from past conferences are available to download below.
+Audio and video from past conferences are available on each conference's own
+page, and every recording is published as one podcast with a season for each
+conference year.
 
-**These are now available as podcasts:**
+**The conference-audio feed:** [conference-audio.xml](/conference-audio.xml)
 
-[BRF podcasts](/podcasts/)
+**These are available as podcasts:**
+
+- [Apple Podcasts](https://podcasts.apple.com/us/podcast/british-reformed-podcast/id1763502517)
+- [Spotify](https://open.spotify.com/show/3FaA6nLw2Xo2r8dEpQT1xm)

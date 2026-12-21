@@ -3,7 +3,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import { fmtDate } from '../lib/format';
 import type { CollectionEntry } from 'astro:content';
 
-type AnyEntry = CollectionEntry<'journal'> | CollectionEntry<'conferences'> | CollectionEntry<'podcasts'>;
+type AnyEntry = CollectionEntry<'journal'> | CollectionEntry<'conferences'>;
 
 // Reading-time estimate: 225 wpm is a comfortable pace for long-form prose.
 // We measure the rendered body via the slot-less snapshot is not available,
@@ -22,7 +22,6 @@ function estimateMinutes(html: string | undefined): number | null {
 interface Props {
   entry: AnyEntry;
   breadcrumbs?: { label: string; href?: string }[];
-  showAudio?: boolean;
   /** Overrides the eyebrow's kind label. */
   kindLabel?: string;
   /** Hide the "Filed under" line — for entries whose category says nothing. */
@@ -34,7 +33,6 @@ interface Props {
 const {
   entry,
   breadcrumbs,
-  showAudio = false,
   kindLabel,
   hideFiledUnder = false,
   hidePrimaryCategory = false,
@@ -47,16 +45,11 @@ const authorNames: string[] = Array.isArray((entry.data as any).authors)
   ? (entry.data as any).authors.filter((s: string) => s && s.trim().length > 0)
   : [];
 
-const sectionLabel = kindLabel ?? ((entry.collection === 'conferences') ? 'Conference' : (entry.collection === 'podcasts' ? 'Podcast' : 'Article'));
+const sectionLabel = kindLabel ?? ((entry.collection === 'conferences') ? 'Conference' : 'Article');
 const bc = breadcrumbs ?? (entry.collection === 'conferences'
   ? [
       { label: 'Home', href: '/' },
       { label: 'Conferences', href: '/conferences' },
-    ]
-  : entry.collection === 'podcasts'
-  ? [
-      { label: 'Home', href: '/' },
-      { label: 'Podcasts', href: '/podcasts' },
     ]
   : [
       { label: 'Home', href: '/' },
@@ -90,16 +83,6 @@ const bc = breadcrumbs ?? (entry.collection === 'conferences'
     )}
   </div>
 </section>
-
-{showAudio && (
-  <section class="bg-brand-parchment border-b border-brand-ink/10">
-    <div class="max-w-3xl mx-auto px-6 py-6">
-      <div class="bg-[var(--paper)] border border-brand-ink/15 rounded-md p-4 font-sans text-sm text-brand-ink/70">
-        Audio player placeholder — the original podcast MP3 lives at the linked archive.
-      </div>
-    </div>
-  </section>
-)}
 
 <section class="bg-[var(--paper)]">
   <div class="max-w-3xl mx-auto px-6 py-10">

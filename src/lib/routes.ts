@@ -9,7 +9,6 @@ import type { CollectionEntry } from 'astro:content';
  *   literature entry                /literature/<slug>/
  *   conference (has a year)         /conferences/<year>/
  *   conference (no year)            /conferences/<slug>/
- *   podcast                         /podcasts/<slug>/
  *   page                            the path its legacyPath names
  *
  * The rule that decides whether a piece of content is published at all lives
@@ -21,9 +20,8 @@ import type { CollectionEntry } from 'astro:content';
 
 export type JournalEntry = CollectionEntry<'journal'>;
 export type ConferenceEntry = CollectionEntry<'conferences'>;
-export type PodcastEntry = CollectionEntry<'podcasts'>;
 export type PageEntry = CollectionEntry<'pages'>;
-export type RoutableEntry = JournalEntry | ConferenceEntry | PodcastEntry | PageEntry;
+export type RoutableEntry = JournalEntry | ConferenceEntry | PageEntry;
 
 /** The entry's own name: its filename without the extension. */
 export function entrySlug(entry: { id: string }): string {
@@ -70,8 +68,6 @@ export function entryUrl(entry: RoutableEntry): string | null {
       if (year > 0) return `/conferences/${year}/`;
       return `/conferences/${entrySlug(entry)}/`;
     }
-    case 'podcasts':
-      return `/podcasts/${entrySlug(entry)}/`;
     case 'pages':
       return entry.data.legacyPath;
     default:

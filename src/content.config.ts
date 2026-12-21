@@ -26,6 +26,8 @@ const recordingSpeech = z.object({
   youtubeId: z.string().nullable().default(null),
   mp3Url: z.string().nullable().default(null),
   mp3DurationSeconds: z.number().int().nullable().default(null),
+  /** The size of the audio file on R2, in bytes: the podcast feed's enclosure length. */
+  mp3Bytes: z.number().int().nullable().default(null),
 });
 
 const conferences = defineCollection({
@@ -77,13 +79,6 @@ const conferences = defineCollection({
     // Conference-level redirect hint for past category-* entries
     // that should 404 rather than appearing as their own page.
     deprecatedRedirect: z.string().nullable().default(null),
-  }),
-});
-
-const podcasts = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/podcasts' }),
-  schema: baseSchema.extend({
-    duration: z.string().nullable().default(null),
   }),
 });
 
@@ -157,4 +152,4 @@ const pagesBodies = defineCollection({
   schema: z.object({}),
 });
 
-export const collections = { journal, journalBodies, journalIssues, conferences, podcasts, pages, pagesBodies };
+export const collections = { journal, journalBodies, journalIssues, conferences, pages, pagesBodies };

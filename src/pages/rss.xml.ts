@@ -32,10 +32,9 @@ function toDate(value: unknown): Date | null {
 }
 
 export async function GET(context: APIContext) {
-  const [journal, conferences, podcasts] = await Promise.all([
+  const [journal, conferences] = await Promise.all([
     getCollection("journal"),
     getCollection("conferences"),
-    getCollection("podcasts"),
   ]);
 
   const items: Item[] = [];
@@ -65,18 +64,6 @@ export async function GET(context: APIContext) {
       pubDate: pub,
       description: `BRF Conference — ${entry.data.year}`,
       categories: ["conference", String(entry.data.year)],
-    });
-  }
-
-  for (const entry of podcasts) {
-    const pub = toDate(entry.data.datePublished);
-    if (!pub) continue;
-    items.push({
-      title: entry.data.title,
-      link: `/podcasts/${entry.id.replace(/\.json$/, "")}/`,
-      pubDate: pub,
-      description: `Podcast — ${(entry.data.rawCategories ?? []).join(", ")}`.trim(),
-      categories: ["podcast"],
     });
   }
 
@@ -119,7 +106,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "British Reformed Fellowship",
     description:
-      "Articles, conference sessions, and podcasts from the British Reformed Fellowship.",
+      "Articles and conference sessions from the British Reformed Fellowship.",
     site: context.site ?? "https://brf2.pages.dev",
     items: itemsWithAuthor,
     customData: "<language>en-gb</language>",
